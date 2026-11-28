@@ -139,12 +139,12 @@ h1, h2, h3, h4 { margin: 0; }
 }
 .hero::before {
   content: ""; position: absolute; z-index: 0; pointer-events: none;
-  width: clamp(320px, 25vw, 450px); aspect-ratio: 210 / 175;
-  top: clamp(-150px, -7.8vw, -100px); right: clamp(-55px, -3vw, -30px);
-  background: radial-gradient(ellipse 78% 80% at 70% 47%, rgba(224, 174, 186, .95) 0%, rgba(224, 174, 186, .72) 44%, transparent 96%);
-  -webkit-mask: url("./assets/hero-vayk-botanical.png") center / 100% 100% no-repeat;
-  mask: url("./assets/hero-vayk-botanical.png") center / 100% 100% no-repeat;
-  opacity: .38;
+  width: clamp(460px, 38vw, 620px); aspect-ratio: 1;
+  top: clamp(-230px, -15vw, -145px); right: clamp(-180px, -9vw, -100px);
+  background: #e4d1b6;
+  -webkit-mask: url("./assets/hero-wiwi-vine-mask.webp") center / contain no-repeat;
+  mask: url("./assets/hero-wiwi-vine-mask.webp") center / contain no-repeat;
+  opacity: .09;
 }
 .hero-layout {
   position: relative; z-index: 1;
