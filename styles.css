@@ -134,7 +134,13 @@ h1, h2, h3, h4 { margin: 0; }
 .langs a[aria-current="true"] { color: #fff; box-shadow: inset 0 -1px 0 #fff; }
 
 /* ---------- hero ---------- */
-.hero { overflow: clip; color: var(--paper); background: var(--deep-2); }
+.hero {
+  overflow: clip; color: var(--paper); background-color: var(--deep-2);
+  background-image: url("./assets/hero-vine-watermark.svg");
+  background-repeat: no-repeat;
+  background-position: right clamp(24px, 3vw, 60px) top 8px;
+  background-size: clamp(180px, 17vw, 250px) auto;
+}
 .hero-layout {
   display: grid; grid-template-columns: clamp(290px, 22.6vw, 350px) minmax(0, 1fr) min(46.5vw, 700px);
   align-items: center; max-width: none; min-height: clamp(350px, 29vw, 460px);
@@ -487,6 +493,7 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
   .hero-pin-label { display: none; }
 }
 @media (max-width: 999px) {
+  .hero { background-image: none; }
   .topnav { display: none; }
   .hero-map { display: none; }
   .hero-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 350px; padding-inline: 24px; }
