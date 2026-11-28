@@ -80,12 +80,13 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal(await page.locator(".hero-visual figcaption").count(), 0);
       assert.ok(await page.locator(".hero-copy").evaluate((el) => el.scrollWidth === el.clientWidth), "hero copy fits");
       const copy = await page.locator(".hero-copy").boundingBox();
-      const brand = await page.locator(".topbar .brand").boundingBox();
-      assert.ok(Math.abs(copy.x - brand.x) < 1, "hero copy aligns with the header brand");
       assert.doesNotMatch(await page.locator(".hero-lead").innerText(), /\.$/);
       if (w >= 1000) {
         const map = await page.locator(".hero-map").boundingBox();
         const visual = await page.locator(".hero-visual").boundingBox();
+        // The outline in hero-map.svg reaches x=955.8 of its 1000-unit viewBox.
+        const visibleMapRightInset = w - (map.x + map.width * 0.956);
+        assert.ok(Math.abs(copy.x - visibleMapRightInset) < 4, "hero text and visible map have balanced edge spacing");
         const previousWidth = { 1280: 488, 1440: 543, 1920: 569 }[w];
         assert.ok(map.width >= previousWidth * 1.2 && map.width <= previousWidth * 1.25, "map is 20–25% larger");
         assert.ok(map.x >= visual.x + visual.width - 1 && Math.abs(map.y + map.height / 2 - copy.y - copy.height / 2) < 1, "hero shares a horizontal centerline");
