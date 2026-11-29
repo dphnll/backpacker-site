@@ -135,13 +135,19 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* ---------- hero ---------- */
 .hero {
-  overflow: clip; color: var(--paper); background-color: var(--deep-2);
-  background-image: url("./assets/hero-vine-watermark.svg");
-  background-repeat: no-repeat;
-  background-position: right clamp(24px, 3vw, 60px) top 8px;
-  background-size: clamp(180px, 17vw, 250px) auto;
+  position: relative; overflow: clip; color: var(--paper); background-color: var(--deep-2);
+}
+.hero::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: clamp(460px, 38vw, 620px); aspect-ratio: 1;
+  top: clamp(-230px, -15vw, -145px); right: clamp(-180px, -9vw, -100px);
+  background: #e4d1b6;
+  -webkit-mask: url("./assets/hero-wiwi-vine-mask.webp") center / contain no-repeat;
+  mask: url("./assets/hero-wiwi-vine-mask.webp") center / contain no-repeat;
+  opacity: .09;
 }
 .hero-layout {
+  position: relative; z-index: 1;
   display: grid; grid-template-columns: clamp(290px, 22.6vw, 350px) minmax(0, 1fr) min(46.5vw, 700px);
   align-items: center; max-width: none; min-height: clamp(350px, 29vw, 460px);
   /* Balance the text inset against the visible map inset on the right. */
@@ -493,7 +499,7 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
   .hero-pin-label { display: none; }
 }
 @media (max-width: 999px) {
-  .hero { background-image: none; }
+  .hero::before { display: none; }
   .topnav { display: none; }
   .hero-map { display: none; }
   .hero-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 350px; padding-inline: 24px; }
