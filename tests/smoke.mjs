@@ -126,65 +126,40 @@ async function tapPin(page, placeName) {
     assert.ok(await page.locator("#route").isVisible(), "browser Forward reopens the tour");
   });
 
-  await check("hero regions: pin → region + name, region → its pins, leave → reset, keyboard, 3 languages", async () => {
+  await check("hero map shows two journey areas without day markers in 3 languages", async () => {
     await page.goto(BASE, { waitUntil: "load" });
     await page.waitForTimeout(300);
-    const state = () => page.evaluate(() => ({
-      label: document.querySelector("#heroRegionLabel").hidden ? null : document.querySelector("#heroRegionLabel").textContent,
-      regions: [...document.querySelectorAll(".hero-regions path.is-region")].map((e) => e.dataset.region),
-      pins: [...document.querySelectorAll(".hero-pin.is-region")].map((e) => e.dataset.heroPlace).sort(),
-    }));
-    // Pin → its region and name
-    await page.locator('.hero-pin[data-hero-place="obcha"]').hover();
-    await page.waitForTimeout(150);
-    let st = await state();
-    assert.deepEqual(st.regions, ["imereti"]);
-    assert.equal(st.label, "Imereti");
-    assert.deepEqual(st.pins, ["kutaisi", "obcha"]);
-    // Region territory (away from pins) → its pins
-    const samegrelo = page.locator('#heroRegions path[data-region="samegrelo"]');
-    await samegrelo.dispatchEvent("pointerover");
-    await page.waitForTimeout(150);
-    st = await state();
-    assert.deepEqual(st.regions, ["samegrelo"]);
-    assert.deepEqual(st.pins, ["argvani"]);
-    assert.equal(st.label, "Samegrelo");
-    // Leave → original appearance
-    await page.mouse.move(5, 500);
-    await page.waitForTimeout(150);
-    st = await state();
-    assert.deepEqual(st, { label: null, regions: [], pins: [] });
-    // Keyboard focus on a pin tells the region too
-    await page.locator('.hero-pin[data-hero-place="mtskheta"]').focus();
-    st = await state();
-    assert.equal(st.label, "Mtskheta-Mtianeti");
-    await page.locator('.hero-pin[data-hero-place="mtskheta"]').blur();
-    assert.equal((await state()).label, null);
-    // Localized names
-    for (const [code, name] of [["ka", "სამეგრელო"], ["ru", "Самегрело"], ["en", "Samegrelo"]]) {
+    assert.equal(await page.locator(".hero-areas .hero-area").count(), 2);
+    assert.equal(await page.locator(".hero-map .hero-pin, .hero-map .pin-dot").count(), 0);
+    for (const [code, west, east, mapLabel] of [
+      ["en", "Western Georgia", "Eastern Georgia", "Journey areas in Georgia"],
+      ["ka", "დასავლეთ საქართველო", "აღმოსავლეთ საქართველო", "მოგზაურობის მიმართულებები საქართველოში"],
+      ["ru", "Западная Грузия", "Восточная Грузия", "Направления путешествий по Грузии"],
+    ]) {
       await page.evaluate((c) => window.WIWI_PROTOTYPE.setLanguage(c), code);
-      await page.locator('.hero-pin[data-hero-place="argvani"]').hover();
-      await page.waitForTimeout(150);
-      assert.equal((await state()).label, name, code);
-      await page.mouse.move(5, 500);
+      assert.equal(await page.locator(".hero-journey-west").innerText(), west, code);
+      assert.equal(await page.locator(".hero-journey-east").innerText(), east, code);
+      assert.equal(await page.locator(".hero-map").getAttribute("aria-label"), mapLabel, code);
     }
-    // Regions never sit over the hero button
+    // Decorative areas never sit over the hero button.
     const cta = await page.locator(".hero-actions .btn").boundingBox();
     const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest(".btn")?.className || "", [cta.x + cta.width / 2, cta.y + cta.height / 2]);
     assert.match(hit, /btn/);
   });
 
-  await check("hero pin opens the tour at that stop", async () => {
+  await check("hero journey links lead to their cards; eastern route remains unpublished", async () => {
     await page.goto(BASE, { waitUntil: "load" }); // home page
     await page.waitForTimeout(300);
-    await page.locator('.hero-pin[data-hero-place="argvani"]').click();
+    await page.locator(".hero-journey-east").click();
     await settle(page);
-    assert.equal(new URL(page.url()).searchParams.get("tour"), "west");
-    assert.equal(await page.locator("#day-3 .day-toggle").getAttribute("aria-expanded"), "true");
-    assert.ok(await page.locator("#activity-d3-argvani").evaluate((el) => el.classList.contains("is-active")));
-    assert.ok(await page.locator("#activity-d3-argvani").isVisible());
-    const [lat, lng] = await mapCenter(page);
-    assert.ok(near(lat, 42.39) && near(lng, 42.36), `map at ${lat},${lng}`);
+    assert.equal(new URL(page.url()).hash, "#tour-east");
+    assert.ok(await page.locator(".tour-east").isVisible());
+    assert.equal(await page.locator(".tour-east [data-tour]").count(), 0);
+    assert.ok(await page.locator("#route").isHidden());
+    await page.locator(".hero-journey-west").click();
+    await settle(page);
+    assert.equal(new URL(page.url()).hash, "#tour-west");
+    assert.ok(await page.locator(".tour-west").isVisible());
     // Reload the tour page so the next checks start from the calm collapsed overview.
     await page.goto(BASE + "?tour=west", { waitUntil: "load" });
     await page.waitForTimeout(300);

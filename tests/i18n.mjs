@@ -90,10 +90,12 @@ for (const [code, e] of Object.entries(EXPECT)) {
         const previousWidth = { 1280: 488, 1440: 543, 1920: 569 }[w];
         assert.ok(map.width >= previousWidth * 1.2 && map.width <= previousWidth * 1.25, "map is 20–25% larger");
         assert.ok(map.x >= visual.x + visual.width - 1 && Math.abs(map.y + map.height / 2 - copy.y - copy.height / 2) < 1, "hero shares a horizontal centerline");
-        assert.ok(await page.locator(".hero-pin").evaluateAll((pins) => pins.length > 0 && pins.every((pin) => {
-          const rect = pin.getBoundingClientRect();
-          return pin.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
-        })), "no pins are covered");
+        assert.equal(await page.locator(".hero-area").count(), 2, "two journey areas");
+        assert.equal(await page.locator(".hero-pin").count(), 0, "no numbered route markers in the Hero");
+        assert.ok(await page.locator(".hero-journey").evaluateAll((links) => links.length === 2 && links.every((link) => {
+          const rect = link.getBoundingClientRect();
+          return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })), "both journey links are unobstructed");
       } else assert.ok(await page.locator(".hero-map").isHidden());
       assert.ok(await page.locator("#route").isHidden(), "no day-by-day route on the home page");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "no horizontal scroll");

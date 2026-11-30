@@ -38,12 +38,22 @@
           <figure class="hero-visual">
             <img src="./assets/hero-georgian-table.webp" width="1536" height="1024" alt="" fetchpriority="high" />
           </figure>
-          <div class="hero-map" role="group" aria-label="Map of approximate stop locations" data-i18n-aria="map.label">
+          <div class="hero-map" role="group" aria-label="Journey areas in Georgia" data-i18n-aria="hero.mapLabel">
             <div class="hero-map-frame">
               <img src="./assets/hero-map.svg" alt="" />
-              <svg class="hero-regions" id="heroRegions" viewBox="0 0 1000 587" aria-hidden="true"></svg>
-              <span id="heroPins"></span>
-              <span class="hero-region-label" id="heroRegionLabel" aria-live="polite" hidden></span>
+              <svg class="hero-areas" viewBox="0 0 1000 587" aria-hidden="true">
+                <defs>
+                  <radialGradient id="hero-area-glow">
+                    <stop offset="0" stop-color="#e9d9b8" stop-opacity=".24" />
+                    <stop offset=".62" stop-color="#e9d9b8" stop-opacity=".12" />
+                    <stop offset="1" stop-color="#e9d9b8" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse class="hero-area hero-area-west" cx="390" cy="365" rx="155" ry="125" />
+                <ellipse class="hero-area hero-area-east" cx="780" cy="390" rx="118" ry="92" />
+              </svg>
+              <a class="hero-journey hero-journey-west" href="#tour-west" data-i18n="hero.west">Western Georgia</a>
+              <a class="hero-journey hero-journey-east" href="#tour-east" data-i18n="hero.east">Eastern Georgia</a>
             </div>
           </div>
         </div>
@@ -150,7 +160,6 @@
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./data.js"></script>
     <script src="./i18n.js"></script>
-    <script src="./hero-regions.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

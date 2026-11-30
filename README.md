@@ -45,7 +45,7 @@ Racha, Lechkhumi, Miranda, Khvanchkara and Tariel Lomtadze are not part of this 
 | `data.js` | Tours, six-day route, places, host profiles, links and open questions in EN/KA/RU |
 | `i18n.js` | Interface copy and shared terms in EN/KA/RU |
 | `index.html`, `styles.css`, `app.js` | Static structure, visual system and interactions |
-| `hero-regions.js` | Pre-generated Natural Earth region shapes for the hero map |
+| `assets/hero-map.svg` | Georgia outline beneath the two journey areas in the Hero |
 | `assets/hosts/` | Founder-provided preview assets; see `ASSET_LEDGER.md` |
 | `assets/places/` | Sight photos from Wikimedia Commons with recorded licences; see `ASSET_LEDGER.md` |
 | `tests/` | Content, browser, locale and navigation checks |
