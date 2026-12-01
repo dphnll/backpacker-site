@@ -80,7 +80,7 @@ A sight is a place with `sight: true`, a one-line `summary` for its photo card, 
 - The route and host/place dialogs continue to work when map tiles are unavailable.
 - UVAMO wine links appear only for validated public tasting URLs; none are supplied in this draft.
 - `west.clavelo.url` links to the existing Clavelo sample trip. The public share was verified without sign-in against the updated six-day, 15-event programme with the budget hidden.
-- Footer links to WIWI Association and UVAMO, plus the Datum Space authorship credit, remain intact.
+- The footer retains WIWI Association and the Datum Space credit; its approved UVAMO! logo links to the app.
 
 ## Tests
 

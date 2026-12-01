@@ -1024,7 +1024,6 @@ window.WIWI_DATA = {
 
   footerLinks: [
     { label: "footer.wiwi", url: "https://wiwi.ge/en" },
-    { label: "footer.uvamo", url: "https://uvamo.cc/" },
   ],
   footerCredit: { label: "footer.credit", url: "https://digital.datumspace.cc/" },
   partners: [],
