@@ -53,3 +53,11 @@ The founder later supplied `пейзаж.jpg` in the private `2 Sarishvili Winer
 ## ChkhaValley mandarin orchard (28 November 2026)
 
 `assets/hosts/chkhavalley-mandarins.webp` was made from the founder-provided `мандарины.jpg` in the private `ФОТО НА ЛЕНД` folder. The founder confirmed on 28 November 2026 that the image shows the ChkhaValley orchard and that WIWI has the right to publish it. The photographer was not identified; no author or licence is claimed. The image was resized from 1636 × 1033 to 1200 × 758 pixels and encoded as WebP without changing its composition. The same asset appears in the Day 2 seasonal place card and detail, and in the ChkhaValley profile story.
+## Eastern Georgia review preview
+
+| Place | Local asset | Photographer | Licence | Source | Changes |
+| --- | --- | --- | --- | --- | --- |
+| Alaverdi Monastery | `assets/places/alaverdi.webp` | Vladimir Pankratov | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alaverdi_Monastery.jpg) | Resized to 1200 px wide and encoded as WebP under the same licence |
+| Batonis Tsikhe, Telavi | `assets/places/telavi-fortress.webp` | shankar s. | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Remains_of_the_old_fortress_at_Telavi_(31134073816).jpg) | Resized to 1200 px wide and encoded as WebP |
+
+Winery portraits, logos and galleries are awaiting original files with permission. The social profiles are research sources.

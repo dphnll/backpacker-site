@@ -180,6 +180,8 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-pin:is([data-hero-place="batumi"], [data-hero-place="kutaisi"], [data-hero-place="mtskheta"]) { margin-left: -10px; margin-top: -4px; }
 .hero-pin:is([data-hero-place="chkhavalley"], [data-hero-place="obcha"], [data-hero-place="tbilisi"]) { margin-left: 10px; margin-top: 4px; }
 .hero-pin[data-hero-place="argvani"] { margin-top: -15px; }
+.hero-pin[data-hero-place="babaneuris-marani"] { margin-top: -8px; }
+.hero-pin[data-hero-place="alaverdi"] { margin-top: 8px; }
 .hero-pin .pin-dot { transition: transform 0.15s, box-shadow 0.15s; }
 .hero-pin:hover .pin-dot, .hero-pin:focus-visible .pin-dot { transform: scale(1.45); }
 .hero-pin:hover, .hero-pin:focus-visible { z-index: 3; }
@@ -228,6 +230,7 @@ h1, h2, h3, h4 { margin: 0; }
 .route-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 76%; }
 .route-head { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: center; gap: 24px; margin-bottom: 24px; }
 .route-head #route-title { margin: 0; font-size: clamp(29px, 3.3vw, 46px); text-wrap: balance; }
+.route-summary { max-width: 62ch; margin: 12px 0 0; }
 .clavelo-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 30px; padding: 18px 0; border-block: 1px solid var(--line); width: 100%; }
 .clavelo-preview > div { flex: 1 1 260px; display: grid; gap: 6px; }
 .clavelo-preview p { margin: 0; color: var(--ink); }
