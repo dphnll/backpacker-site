@@ -103,12 +103,14 @@ h1, h2, h3, h4 { margin: 0; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; padding: 10px 18px; border-radius: 2px;
   border: 1px solid var(--deep); background: var(--deep); color: #fff;
-  font-size: 14px; font-weight: 650; text-decoration: none;
+  font-size: 14px; line-height: 1.25; font-weight: 650; text-align: center; text-decoration: none;
   transition: background 0.15s;
 }
 .btn:hover { background: var(--deep-2); }
 .btn-light { background: var(--paper); color: var(--deep); border-color: var(--paper); }
 .btn-light:hover { background: #fff; }
+.btn-outline-light { background: transparent; border-color: rgba(255, 253, 248, .65); color: var(--paper); }
+.btn-outline-light:hover { background: rgba(255, 253, 248, .09); }
 .btn-ghost { background: transparent; color: var(--deep); }
 .btn-ghost:hover { background: rgba(96, 39, 53, 0.06); }
 .btn-small { min-height: 36px; padding: 6px 12px; font-size: 13px; }
@@ -187,7 +189,8 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-pin-label { position: absolute; left: 30px; pointer-events: none; white-space: nowrap; font-size: 14px; font-weight: 650; color: #f3ead7; }
 .hero h1 { font: 620 clamp(32px, 3.7vw, 54px)/1.06 var(--serif); margin-bottom: 14px; text-wrap: balance; }
 .hero-lead { max-width: 42ch; font-size: clamp(16px, 1.36vw, 18px); margin: 0 0 22px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions { display: grid; grid-auto-rows: 1fr; width: min(100%, 260px); gap: 8px; }
+.hero-actions .btn { width: 100%; }
 
 /* ---------- sections ---------- */
 .section { padding: 64px 0; }
@@ -198,11 +201,20 @@ h1, h2, h3, h4 { margin: 0; }
 .tour { display: flex; min-width: 0; border-block: 1px solid var(--line); background: var(--paper); }
 .tour-body { width: 100%; padding: clamp(16px, 2vw, 26px); display: flex; flex-direction: column; gap: 12px; }
 .tour-body > .btn { align-self: flex-start; margin-top: auto; }
+.tour-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin-top: auto; }
+.tour-actions .btn { width: 100%; }
 .tour-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .tour-region { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tour-duration { color: var(--muted); font-size: 13px; font-weight: 650; }
 .tour h3 { font: 610 clamp(24px, 2.6vw, 36px)/1.15 var(--serif); color: var(--deep); }
 .tour p { margin: 0; color: var(--ink); max-width: 52ch; }
+
+/* ---------- enquiry entry points ---------- */
+.enquiry-band { padding: 22px 0 36px; }
+.enquiry-band-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+.enquiry-band-inner p { margin: 0; font-size: 18px; font-weight: 600; color: var(--deep); }
+.enquiry-band-inner > .btn { width: min(100%, 260px); }
+.enquiry-route { margin-top: 28px; }
 
 /* ---------- status chips ---------- */
 .status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; }
@@ -472,6 +484,31 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 .photo-view-content img { width: 100%; max-height: calc(100dvh - 150px); object-fit: contain; }
 .photo-view-content figcaption { margin-top: 8px; font-size: 14px; }
 
+/* Enquiry uses the same flat dialog and controls as the existing details. */
+#enquiry-dialog { width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 1px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+#enquiry-dialog::backdrop { background: rgba(28, 22, 19, .6); }
+.enquiry-dialog-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.enquiry-dialog-head > div { flex: 1; min-width: 0; }
+.enquiry-dialog-head h2 { font: 620 clamp(23px, 3vw, 30px)/1.15 var(--serif); color: var(--deep); }
+.enquiry-dialog-head p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+#enquiry-form { display: grid; gap: 16px; padding: 20px 24px 24px; }
+.enquiry-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 16px; }
+.enquiry-field { display: grid; align-content: start; gap: 5px; min-width: 0; font-size: 13px; font-weight: 650; }
+.enquiry-field:first-child, .enquiry-field-wide { grid-column: 1 / -1; }
+.enquiry-field input, .enquiry-field select, .enquiry-field textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 1px; background: #fff; color: var(--ink); font: 400 15px/1.4 var(--sans); }
+.enquiry-field textarea { min-height: 105px; resize: vertical; }
+.enquiry-field [aria-invalid="true"] { border-color: var(--wine); outline: 1px solid var(--wine); }
+.enquiry-privacy, .enquiry-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.enquiry-note { padding-top: 10px; border-top: 1px solid var(--line); }
+.enquiry-status { margin: 0; font-size: 13px; color: var(--muted); }
+.enquiry-status.is-error { color: var(--deep); font-weight: 600; }
+.enquiry-turnstile { min-height: 0; }
+.enquiry-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#enquiry-submit { justify-self: start; }
+#enquiry-submit:disabled, #enquiry-close:disabled { opacity: .55; cursor: wait; }
+.enquiry-success { padding: 24px; }
+.enquiry-success p { margin: 0 0 20px; }
+
 /* ---------- Georgian typography ----------
    Mkhedruli has no capitals: uppercase would switch labels to Mtavruli, which
    reads as shouting. Labels stay in normal script; long words may break. */
@@ -522,6 +559,7 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 }
 @media (max-width: 700px) {
   .tour-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .tour-actions { grid-template-columns: minmax(0, min(100%, 260px)); }
   .people-grid { grid-template-columns: 1fr; gap: 5px; }
 }
 @media (max-width: 560px) {
@@ -539,7 +577,11 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
     inset-inline: -10px -16px; width: calc(100% + 26px); object-position: 48% 51%;
     mask-image: radial-gradient(circle at 50% 48%, #000 0%, rgba(0, 0, 0, .96) 22.5%, rgba(0, 0, 0, .8) 36%, rgba(0, 0, 0, .5) 47.7%, rgba(0, 0, 0, .18) 56.7%, rgba(0, 0, 0, .04) 61.2%, transparent 64.8%);
   }
-  .hero-actions .btn { min-width: 0; padding-inline: 9px; font-size: 13px; }
+  .hero-actions .btn { min-width: 0; padding-inline: 9px; }
+  .enquiry-band-inner p { font-size: 16px; }
+  .enquiry-dialog-head { padding: 14px 14px 12px; }
+  #enquiry-form, .enquiry-success { padding: 16px 14px; }
+  .enquiry-fields { grid-template-columns: 1fr; gap: 12px; }
   .section { padding: 33px 0; }
   .route { padding: 14px 0 36px; }
   .back-link { margin-bottom: 10px; }

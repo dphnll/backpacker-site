@@ -169,7 +169,7 @@ async function tapPin(page, placeName) {
       await page.mouse.move(5, 500);
     }
     // Regions never sit over the hero button
-    const cta = await page.locator(".hero-actions .btn").boundingBox();
+    const cta = await page.locator(".hero-actions [data-tour]").boundingBox();
     const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest(".btn")?.className || "", [cta.x + cta.width / 2, cta.y + cta.height / 2]);
     assert.match(hit, /btn/);
   });
