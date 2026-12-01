@@ -17,8 +17,9 @@ const LANGS = sandbox.window.WIWI_LANGS.map((l) => l.code);
 const problems = [];
 const STATUSES = ["draft", "to-confirm", "placeholder", "confirmed"];
 const TYPES = ["wine", "food", "transport", "stay", "excursion", "other"];
-const UVAMO_SET = /^https:\/\/[a-z0-9.-]+\/tasting\/[A-Za-z0-9_-]+\/?$/;
-const UVAMO_WINE = /^https:\/\/[a-z0-9.-]+\/tasting\/[A-Za-z0-9_-]+\/wine\/\d+\/?$/;
+const UVAMO_ID = "[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}";
+const UVAMO_SET = new RegExp(`^https://app\\.uvamo\\.cc/tasting/${UVAMO_ID}/?$`, "i");
+const UVAMO_WINE = new RegExp(`^https://app\\.uvamo\\.cc/tasting/${UVAMO_ID}/wine/(0|[1-9]\\d*)/?$`, "i");
 
 // ---------- interface dictionaries ----------
 const keys = Object.keys(UI.en);
@@ -171,6 +172,21 @@ for (const [id, p] of Object.entries(D.people)) {
   for (const [kind, url] of Object.entries(p.links || {})) {
     if (!["website", "instagram", "facebook", "wiwi"].includes(kind)) problems.push(`${where}: unknown link kind "${kind}"`);
     if (!/^https:\/\/[^\s"]+$/.test(url || "")) problems.push(`${where}: ${kind} must be a complete https URL`);
+  }
+  if (p.uvamo?.set && !UVAMO_SET.test(p.uvamo.set)) problems.push(`${where}: uvamo.set must be a public UVAMO! tasting URL`);
+  const wineUrls = new Set();
+  for (const [i, wine] of (p.uvamo?.wines || []).entries()) {
+    const label = `${where} UVAMO! wine ${i + 1}`;
+    text(`${label} name`, wine.name);
+    text(`${label} type`, wine.type, { optional: true });
+    if (!/^(?:19|20)\d{2}$|^NV$/.test(String(wine.vintage || ""))) problems.push(`${label}: vintage must be an exact year or NV`);
+    if (!UVAMO_WINE.test(wine.url || "")) problems.push(`${label}: url must be a public UVAMO! wine URL`);
+    if (wineUrls.has(wine.url)) problems.push(`${label}: duplicate wine URL`);
+    wineUrls.add(wine.url);
+    if (wine.image && (!/^\.\/assets\/[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp)$/i.test(wine.image) || !existsSync(new URL(`../${wine.image.slice(2)}`, import.meta.url)))) {
+      problems.push(`${label}: image must be an existing approved local asset`);
+    }
+    if (wine.imageAlt) text(`${label} image alt`, wine.imageAlt);
   }
 }
 for (const p of D.partners) if (!(p.role in UI.en)) problems.push(`partner ${p.name}: role must be an i18n.js key`);

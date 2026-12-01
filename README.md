@@ -76,10 +76,11 @@ A sight is a place with `sight: true`, a one-line `summary` for its photo card, 
 ## Maps and integrations
 
 - All map coordinates are city/village-level approximations, not venue addresses.
+- The Hero map reads collection coverage from journeys with a populated itinerary and a status other than `in-development`. Each journey has one `mapColor` in `data.js`; only the Western route currently meets the publication condition. Kakheti geometry is prepared in `hero-regions.js` but is not displayed until an approved Eastern itinerary is added. The detailed Leaflet route retains its day markers.
 - The route and host/place dialogs continue to work when map tiles are unavailable.
 - UVAMO wine links appear only for validated public tasting URLs; none are supplied in this draft.
 - `west.clavelo.url` links to the existing Clavelo sample trip. The public share was verified without sign-in against the updated six-day, 15-event programme with the budget hidden.
-- Footer links to WIWI Association and UVAMO, plus the Datum Space authorship credit, remain intact.
+- The footer retains WIWI Association and the Datum Space credit; its approved UVAMO! logo links to the app.
 
 ## Tour enquiries
 
@@ -105,6 +106,7 @@ No keys or personal enquiry contents belong in the repository or browser. Config
 ```bash
 node tests/data-check.mjs
 node tests/enquiry-function.mjs
+node tests/collection-map.mjs http://127.0.0.1:4300/ artifacts/collection-map
 
 # With the local server running and Playwright available:
 node tests/navigation.mjs http://127.0.0.1:4300/

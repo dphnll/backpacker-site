@@ -34,7 +34,7 @@ async function open(width, height, { patchData = "", blockLeaflet = false, query
   await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
   if (blockLeaflet) await page.route(/leaflet\.js$/, (route) => route.abort());
   if (patchData) {
-    await page.route(/data\.js$/, async (route) => {
+    await page.route(/data\.js(?:\?.*)?$/, async (route) => {
       const res = await route.fetch();
       route.fulfill({ response: res, body: (await res.text()) + "\n" + patchData });
     });
@@ -405,19 +405,19 @@ async function tapPin(page, placeName) {
   const patch = `
     const day2 = window.WIWI_DATA.tours[0].days[1].activities;
     const byId = (id) => day2.find((x) => x.id === id);
-    byId("d2-chkhavalley").links = { uvamoWine: "https://uvamo.example/tasting/snap_01/wine/2", uvamoSet: "https://uvamo.example/tasting/snap_01" };
-    byId("d2-sarishvili").links = { uvamoWine: "https://uvamo.example/somewhere-else", uvamoSet: "javascript:alert(1)" };`;
+    byId("d2-chkhavalley").links = { uvamoWine: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2", uvamoSet: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" };
+    byId("d2-sarishvili").links = { uvamoWine: "https://uvamo.example/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/0", uvamoSet: "javascript:alert(1)" };`;
   const { page, context } = await open(1440, 900, { patchData: patch, query: "?tour=west" });
   await check("5b. a valid UVAMO! URL shows the wine card from UVAMO!, an invalid one is dropped", async () => {
-    await page.route(/uvamo\.example/, (route) => route.fulfill({ contentType: "text/html", body: "<h1>UVAMO wine card</h1>" }));
+    await page.route(/app\.uvamo\.cc\/tasting\//, (route) => route.fulfill({ contentType: "text/html", body: "<h1>UVAMO wine card</h1>" }));
     await page.locator("#day-2 .day-toggle").click();
     await page.locator("#activity-d2-chkhavalley .action-see-wine").click();
-    assert.equal(await page.locator("#detail iframe").getAttribute("src"), "https://uvamo.example/tasting/snap_01/wine/2");
+    assert.equal(await page.locator("#detail iframe").getAttribute("src"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");
     const links = page.locator("#detail .action-wine");
     assert.equal(await links.count(), 2);
-    assert.equal(await links.nth(0).getAttribute("href"), "https://uvamo.example/tasting/snap_01/wine/2");
+    assert.equal(await links.nth(0).getAttribute("href"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");
     assert.equal(await links.nth(0).getAttribute("target"), "_blank");
-    assert.equal(await links.nth(1).getAttribute("href"), "https://uvamo.example/tasting/snap_01");
+    assert.equal(await links.nth(1).getAttribute("href"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
     await page.keyboard.press("Escape");
     await page.locator("#activity-d2-sarishvili .action-see-wine").click();
     assert.equal(await page.locator("#detail iframe").count(), 0);
@@ -468,22 +468,45 @@ for (const [label, url, shown] of [
 }
 
 // ---------- footer links and the developer credit ----------
-{
-  const { page, context } = await open(390, 844);
-  await check("footer: WIWI and UVAMO! links, localized, open in a new tab", async () => {
+for (const w of [1440, 390, 320]) {
+  const { page, context } = await open(w, 900);
+  await check(`footer: WIWI and branded UVAMO! links, localized, ${w}px`, async () => {
     const links = page.locator("#footerLinks a");
-    assert.equal(await links.count(), 2);
-    assert.deepEqual(
-      await links.evaluateAll((els) => els.map((a) => a.getAttribute("href"))),
-      ["https://wiwi.ge/en", "https://uvamo.cc/"],
-    );
-    assert.deepEqual(await links.allInnerTexts(), ["WIWI Association", "Wine experiences by UVAMO!"]);
-    assert.equal(await links.nth(1).getAttribute("target"), "_blank");
+    const brand = page.locator(".footer-uvamo-link");
+    assert.deepEqual(await links.allInnerTexts(), ["WIWI Association"]);
+    assert.equal(await links.first().getAttribute("href"), "https://wiwi.ge/en");
+    assert.equal(await brand.getAttribute("href"), "https://app.uvamo.cc/");
+    assert.equal(await brand.getAttribute("target"), "_blank");
+    assert.equal(await brand.getAttribute("aria-label"), "UVAMO! — Your personal wine memory");
+    assert.equal(await page.locator(".footer-uvamo [data-i18n='footer.uvamoIntro']").innerText(), "Keep your Georgian wine discoveries");
+    assert.equal(await page.locator(".footer-uvamo [data-i18n='footer.uvamoSubline']").innerText(), "Your personal wine memory");
+    assert.ok(await brand.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0), "the graphic logo loads");
+    const geo = await page.evaluate(() => {
+      const logo = document.querySelector(".footer-uvamo-link").getBoundingClientRect();
+      const footer = document.querySelector(".footer-top").getBoundingClientRect();
+      return { centered: Math.abs((logo.left + logo.right) / 2 - (footer.left + footer.right) / 2) < 2, tap: logo.height >= 44, overflow: document.documentElement.scrollWidth - innerWidth };
+    });
+    assert.ok(geo.centered && geo.tap, "logo link is centered with a usable target");
+    assert.equal(geo.overflow, 0);
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ka"));
-    assert.deepEqual(await links.allInnerTexts(), ["ასოციაცია WIWI", "ღვინის გამოცდილება UVAMO!-სგან"]);
+    assert.deepEqual(await links.allInnerTexts(), ["ასოციაცია WIWI"]);
+    assert.equal(await brand.getAttribute("aria-label"), "UVAMO! — თქვენი პირადი ღვინის მოგონებები");
+    assert.equal(await page.locator(".footer-uvamo [data-i18n='footer.uvamoIntro']").innerText(), "შეინახეთ საქართველოში აღმოჩენილი ღვინოები");
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ru"));
-    assert.deepEqual(await links.allInnerTexts(), ["Ассоциация WIWI", "Винные впечатления от UVAMO!"]);
+    assert.deepEqual(await links.allInnerTexts(), ["Ассоциация WIWI"]);
+    assert.equal(await brand.getAttribute("aria-label"), "UVAMO! — ваша личная винная память");
+    assert.equal(await page.locator(".footer-uvamo [data-i18n='footer.uvamoSubline']").innerText(), "Ваша личная винная память");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  });
+  if (w === 1440) await check("footer: UVAMO! link opens with keyboard", async () => {
+    const brand = page.locator(".footer-uvamo-link");
+    await brand.focus();
+    assert.ok(await brand.evaluate((el) => el === document.activeElement));
+    const popup = page.waitForEvent("popup");
+    await brand.press("Enter");
+    const opened = await popup;
+    assert.ok(opened.url().startsWith("https://app.uvamo.cc/"));
+    await opened.close();
   });
   await context.close();
 }
@@ -515,7 +538,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
 }
 {
   // A per-language destination, a link without URL, and a credit without URL.
-  const patch = 'window.WIWI_DATA.footerLinks[0].url = { en: "https://wiwi.example/en/", ka: "https://wiwi.example/ka/", ru: "https://wiwi.example/ru/" }; window.WIWI_DATA.footerLinks[1].url = null; window.WIWI_DATA.footerCredit.url = null;';
+  const patch = 'window.WIWI_DATA.footerLinks[0].url = { en: "https://wiwi.example/en/", ka: "https://wiwi.example/ka/", ru: "https://wiwi.example/ru/" }; window.WIWI_DATA.footerLinks.push({ label: "footer.wiwi", url: null }); window.WIWI_DATA.footerCredit.url = null;';
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     const { page, context } = await open(w, h, { patchData: patch });
     await check(`footer: per-language URL follows the language; a link or credit without URL is hidden, ${w}px`, async () => {
