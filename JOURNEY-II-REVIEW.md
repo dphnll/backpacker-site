@@ -24,6 +24,8 @@ Batonis Tsikhe is a suggestion for the Telavi walk. Confirm the cellar and host 
 
 ## Logistics for Manana
 
+The [OpenStreetMap car router](https://routing.openstreetmap.de/) returned connected routes for every leg of Days 2–4 using the mapped stops. The check uses approximate pins where noted. Driver and host checks are still needed for road conditions, entrances and timing.
+
 - Day 2 follows the Alazani Valley road network. The second stop near Kvareli takes the group east of Telavi before it returns west for the overnight. Confirm the river crossing and approach to Zinobiani with the driver before committing to visit lengths.
 - Day 3 heads west from Telavi to Akhmeta, then east to Alaverdi and north to Babaneuri. Keep the Telavi suggestion flexible to allow time for both hosts and check-in. Check road conditions, access to the monastery and vehicle access at the winery.
 - On Day 4, confirm the Brotseula address before choosing the road back to Tbilisi. No final overnight or airport transfer is in the supplied programme.

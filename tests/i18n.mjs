@@ -109,6 +109,11 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal(new URL(page.url()).searchParams.get("tour"), "west");
     });
 
+    // Keep the itinerary checks independent of failures on the collection page.
+    if (new URL(page.url()).searchParams.get("tour") !== "west") {
+      await page.goto(`${BASE}?tour=west&lang=${code}`);
+    }
+
     if (code !== "en") {
       await check(`${label}: no untranslated text (all days open)`, async () => {
         await page.locator("#toggleAll").click();
