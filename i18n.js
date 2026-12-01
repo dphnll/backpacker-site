@@ -117,7 +117,9 @@ window.WIWI_I18N = {
     "footer.note": "Preliminary itinerary. Bookings are not open",
     "footer.links": "Links",
     "footer.wiwi": "WIWI Association",
-    "footer.uvamo": "Wine experiences by UVAMO!",
+    "footer.uvamoIntro": "Keep your Georgian wine discoveries",
+    "footer.uvamoSubline": "Your personal wine memory",
+    "footer.uvamoLink": "UVAMO! — Your personal wine memory",
     "footer.credit": "Designed & developed by Datum Space",
 
     "topic.arrival": "Arrival",
@@ -250,7 +252,9 @@ window.WIWI_I18N = {
     "footer.note": "მარშრუტი წინასწარია. ჯავშნები ჯერ არ მიიღება",
     "footer.links": "ბმულები",
     "footer.wiwi": "ასოციაცია WIWI",
-    "footer.uvamo": "ღვინის გამოცდილება UVAMO!-სგან",
+    "footer.uvamoIntro": "შეინახეთ საქართველოში აღმოჩენილი ღვინოები",
+    "footer.uvamoSubline": "თქვენი პირადი ღვინის მოგონებები",
+    "footer.uvamoLink": "UVAMO! — თქვენი პირადი ღვინის მოგონებები",
     "footer.credit": "დიზაინი და შემუშავება – Datum Space",
 
     "topic.arrival": "ჩამოსვლა",
@@ -383,7 +387,9 @@ window.WIWI_I18N = {
     "footer.note": "Маршрут предварительный. Бронирование пока закрыто",
     "footer.links": "Ссылки",
     "footer.wiwi": "Ассоциация WIWI",
-    "footer.uvamo": "Винные впечатления от UVAMO!",
+    "footer.uvamoIntro": "Сохраните свои винные открытия в Грузии",
+    "footer.uvamoSubline": "Ваша личная винная память",
+    "footer.uvamoLink": "UVAMO! — ваша личная винная память",
     "footer.credit": "Дизайн и разработка – Datum Space",
 
     "topic.arrival": "Прибытие",
