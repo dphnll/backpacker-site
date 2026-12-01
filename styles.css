@@ -165,26 +165,37 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-map { position: relative; z-index: 1; min-width: 0; overflow: clip; }
 .hero-map-frame { position: relative; width: 100%; aspect-ratio: 1000 / 587; }
 .hero-map-frame img { width: 100%; height: 100%; display: block; }
-/* Regions of the route: invisible until a pin or the region itself is hovered or focused. */
+/* Quiet collection coverage; interaction strengthens the same journey colour. */
 .hero-regions { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hero-regions path { fill: rgba(246, 196, 208, 0); stroke: rgba(250, 214, 222, 0); stroke-width: 1.4; stroke-linejoin: round; pointer-events: fill; transition: fill 0.15s, stroke 0.15s; }
-.hero-regions path.is-region { fill: rgba(246, 196, 208, 0.3); stroke: rgba(250, 214, 222, 0.9); }
-.hero-pin.is-region .pin-dot { background: var(--paper); transform: scale(1.18); }
+.hero-regions path { fill: var(--journey-color); fill-opacity: 0; stroke: var(--journey-color); stroke-opacity: 0; stroke-width: 1.2; stroke-linejoin: round; pointer-events: fill; cursor: pointer; transition: fill-opacity 0.15s, stroke-opacity 0.15s; }
+.hero-regions path.is-covered { fill-opacity: .13; stroke-opacity: .28; }
+.hero-regions path.is-region, .hero-regions path.is-journey { fill-opacity: .3; stroke-opacity: .72; }
+.hero-regions path.is-softened { fill-opacity: .04; stroke-opacity: .12; }
+.hero-regions path.is-shared:not(.is-region, .is-journey) { fill-opacity: 0; stroke-opacity: .2; }
+.hero-pin.is-region .pin-dot, .hero-pin.is-journey .pin-dot { transform: scale(1.28); }
+.hero-pin.is-softened { opacity: .48; }
 .hero-region-label { position: absolute; z-index: 4; transform: translate(-50%, -50%); padding: 5px 11px; border-radius: 1px; background: rgba(71, 25, 35, 0.9); color: #fbe1e7; font-size: 12.5px; font-weight: 650; letter-spacing: 0.01em; white-space: nowrap; pointer-events: none; }
-.hero-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; padding: 2px; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 50%; }
+.hero-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; padding: 8px; border: 0; background: none; cursor: pointer; pointer-events: auto; border-radius: 50%; }
 /* Separate the three nearest pairs on the overview at its narrower scale. */
 .hero-pin:is([data-hero-place="batumi"], [data-hero-place="kutaisi"], [data-hero-place="mtskheta"]) { margin-left: -10px; margin-top: -4px; }
 .hero-pin:is([data-hero-place="chkhavalley"], [data-hero-place="obcha"], [data-hero-place="tbilisi"]) { margin-left: 10px; margin-top: 4px; }
 .hero-pin[data-hero-place="argvani"] { margin-top: -15px; }
 .hero-pin .pin-dot { transition: transform 0.15s, box-shadow 0.15s; }
-.hero-pin:hover .pin-dot, .hero-pin:focus-visible .pin-dot { transform: scale(1.25); }
+.hero-pin:hover .pin-dot, .hero-pin:focus-visible .pin-dot { transform: scale(1.45); }
 .hero-pin:hover, .hero-pin:focus-visible { z-index: 3; }
 .hero-pin-label:not(.is-shown) { opacity: 0; transition: opacity 0.15s; }
 .hero-pin:hover .hero-pin-label, .hero-pin:focus-visible .hero-pin-label { opacity: 1; }
 .hero-pin:hover .hero-pin-label:not(.is-shown), .hero-pin:focus-visible .hero-pin-label:not(.is-shown) { padding: 3px 8px; border-radius: 1px; background: rgba(71, 25, 35, 0.92); }
-.hero-pin .pin-dot { width: 25px; height: 25px; font-size: 11px; background: var(--sand); color: var(--deep); border: 0; }
-.hero-pin-label.is-left { left: auto; right: 30px; }
-.hero-pin-label { position: absolute; left: 30px; pointer-events: none; white-space: nowrap; font-size: 14px; font-weight: 650; color: #f3ead7; }
+.hero-pin .pin-dot { width: 12px; height: 12px; font-size: 0; background: var(--journey-color); color: var(--deep); border: 0; }
+.hero-pin-label.is-left { left: auto; right: 23px; }
+.hero-pin-label { position: absolute; left: 23px; pointer-events: none; white-space: nowrap; font-size: 14px; font-weight: 650; color: #f3ead7; }
+.hero-legend { position: absolute; z-index: 5; left: 4%; bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.hero-legend-item { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 1px; border: 0; border-bottom: 1px solid transparent; background: transparent; color: var(--paper); font-size: 12px; cursor: pointer; }
+.hero-legend-item:hover, .hero-legend-item[aria-pressed="true"] { border-bottom-color: currentColor; }
+.hero-legend-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--journey-color); }
+.hero-choices { position: absolute; z-index: 6; right: 3%; bottom: 1%; display: grid; gap: 4px; max-width: min(260px, 74%); padding: 9px 12px; background: rgba(71, 25, 35, .96); border: 1px solid rgba(232, 216, 167, .35); color: var(--paper); font-size: 12px; }
+.hero-choices[hidden] { display: none; }
+.hero-choices button { min-height: 30px; border: 0; background: none; color: var(--paper); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hero h1 { font: 620 clamp(32px, 3.7vw, 54px)/1.06 var(--serif); margin-bottom: 14px; text-wrap: balance; }
 .hero-lead { max-width: 42ch; font-size: clamp(16px, 1.36vw, 18px); margin: 0 0 22px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -196,6 +207,7 @@ h1, h2, h3, h4 { margin: 0; }
 /* ---------- tour cards ---------- */
 .tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 22px; }
 .tour { display: flex; min-width: 0; border-block: 1px solid var(--line); background: var(--paper); }
+.tour.has-hero-map { border-top: 2px solid var(--journey-color); }
 .tour-body { width: 100%; padding: clamp(16px, 2vw, 26px); display: flex; flex-direction: column; gap: 12px; }
 .tour-body > .btn { align-self: flex-start; margin-top: auto; }
 .tour-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }

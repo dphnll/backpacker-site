@@ -6,6 +6,7 @@ window.WIWI_DATA = {
     {
       id: "west",
       status: "draft",
+      mapColor: "#E8D8A7", // White wine; Rosé #D393A0 and Red #B65368 remain reserved.
       title: {
         en: "Visiting Women Winemakers · Western Georgia",
         ka: "ქალი მეღვინეების სტუმრად · დასავლეთ საქართველო",
@@ -306,7 +307,7 @@ window.WIWI_DATA = {
     },
 
     {
-      id: "east", status: "in-development",
+      id: "east", status: "in-development", mapColor: "#C68A43", // Amber wine; hidden until an approved itinerary exists.
       title: {
         en: "Visiting Women Winemakers · Eastern Georgia",
         ka: "ქალი მეღვინეების სტუმრად · აღმოსავლეთ საქართველო",

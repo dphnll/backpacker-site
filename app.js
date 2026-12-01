@@ -153,8 +153,9 @@
     const action = hasRoute
       ? `<a class="btn" href="${esc(urlWith({ tour: x.id }).search)}#route" data-tour="${esc(x.id)}">${esc(t("tours.open"))}</a>`
       : "";
+    const mapped = heroJourneys.find((journey) => journey.tour.id === x.id);
     return `
-      <article class="tour tour-${esc(x.id)}" id="tour-${esc(x.id)}" aria-labelledby="tour-${esc(x.id)}-title">
+      <article class="tour tour-${esc(x.id)}${mapped ? " has-hero-map" : ""}" ${mapped ? `style="--journey-color:${mapped.tour.mapColor}"` : ""} id="tour-${esc(x.id)}" aria-labelledby="tour-${esc(x.id)}-title">
         <div class="tour-body">
           <div class="tour-top">
             <span class="tour-region">${esc(L(x.region))}</span>
@@ -436,51 +437,117 @@
     .map((id) => `<button type="button" class="stop" data-stop="${esc(id)}"><span class="stop-days">${esc(daysLabel(id))}</span>${esc(L(DATA.places[id].name))}</button>`)
     .join("");
 
-  // Hero regions (hero-regions.js, generated from Natural Earth admin-1): highlight the
-  // region of a pin, or the pins of a region, with its name in the current language.
+  // Collection coverage comes from itineraries with actual mapped stops. An
+  // in-development tour has no Hero layer until its route data and status change.
   const HERO_REGIONS = window.WIWI_HERO_REGIONS || [];
-  const regionOfPlace = (placeId) => HERO_REGIONS.find((r) => r.places.includes(placeId))?.id;
-  const renderHeroRegions = () => HERO_REGIONS
-    .filter((r) => r.places.some((p) => mappedPlaces.includes(p)))
-    .map((r) => `<path data-region="${esc(r.id)}" d="${r.d}"></path>`)
-    .join("");
-  function highlightRegion(id) {
-    const frame = $(".hero-map-frame");
-    const region = HERO_REGIONS.find((r) => r.id === id);
-    for (const el of frame.querySelectorAll("[data-region]")) el.classList.toggle("is-region", !!id && el.dataset.region === id);
+  const regionOfPlace = (placeId) => HERO_REGIONS.find((r) => r.places.includes(placeId))?.id
+    || HERO_REGIONS.find((r) => r.id === DATA.places[placeId]?.region)?.id;
+  const heroJourneys = DATA.tours.map((item) => {
+    if (item.status === "in-development" || !/^#[0-9a-f]{6}$/i.test(item.mapColor || "") || !item.days?.length) return null;
+    const places = [...new Set(item.days.flatMap((day) => day.activities || []).map((a) => a.place))]
+      .filter((id) => Array.isArray(DATA.places[id]?.coord) && regionOfPlace(id));
+    return places.length ? { tour: item, places, regions: new Set(places.map(regionOfPlace)) } : null;
+  }).filter(Boolean);
+  const heroJourneyById = new Map(heroJourneys.map((journey) => [journey.tour.id, journey]));
+  const heroRegionOwners = (id) => heroJourneys.filter((journey) => journey.regions.has(id));
+  const heroMarkers = new Map();
+  for (const journey of heroJourneys) for (const placeId of journey.places) {
+    const coord = DATA.places[placeId].coord;
+    const key = coord.map((n) => n.toFixed(5)).join(",");
+    if (!heroMarkers.has(key)) heroMarkers.set(key, { coord, members: [] });
+    heroMarkers.get(key).members.push({ journeyId: journey.tour.id, placeId });
+  }
+  let heroSelectedJourney = null;
+  let heroHover = null;
+  let heroChoiceOpener = null;
+  const renderHeroRegions = () => HERO_REGIONS.filter((r) => heroRegionOwners(r.id).length)
+    .map((r) => {
+      const owners = heroRegionOwners(r.id);
+      return `<path data-region="${esc(r.id)}" data-hero-journeys="${esc(owners.map((j) => j.tour.id).join(","))}" class="${owners.length === 1 ? "is-covered" : "is-shared"}" style="--journey-color:${owners[0].tour.mapColor}" d="${r.d}" role="button" tabindex="0" aria-label="${esc(region(r.id))} · ${esc(owners.map((j) => L(j.tour.region)).join(" / "))}"></path>`;
+    }).join("");
+  const heroMarkerList = [...heroMarkers.values()];
+  const renderHeroPins = () => heroMarkerList.map((marker, index) => {
+    const names = [...new Set(marker.members.map(({ placeId }) => L(DATA.places[placeId].name)))];
+    const journeys = [...new Set(marker.members.map(({ journeyId }) => journeyId))];
+    const place = DATA.places[marker.members[0].placeId];
+    const x = ((marker.coord[1] - HERO_MAP.west) / (HERO_MAP.east - HERO_MAP.west)) * 100;
+    const y = ((HERO_MAP.north - marker.coord[0]) / (HERO_MAP.north - HERO_MAP.south)) * 100;
+    const side = place.heroLabel === "left" ? " is-left" : "";
+    const shown = place.heroLabel ? " is-shown" : "";
+    const namesOfJourneys = journeys.map((id) => L(heroJourneyById.get(id).tour.region)).join(" / ");
+    const color = journeys.length === 1 ? heroJourneyById.get(journeys[0]).tour.mapColor : "#F3EAD7";
+    return `<button type="button" class="hero-pin" data-hero-marker="${index}" data-hero-place="${esc(marker.members[0].placeId)}" data-region="${esc(regionOfPlace(marker.members[0].placeId))}" data-hero-journeys="${esc(journeys.join(","))}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--journey-color:${color}" aria-label="${esc(names.join(" / "))} · ${esc(namesOfJourneys)}"><span class="pin-dot" aria-hidden="true"></span><span class="hero-pin-label${side}${shown}">${esc(names.join(" / "))}</span></button>`;
+  }).join("");
+  const renderHeroLegend = () => heroJourneys.map((journey) => `<button type="button" class="hero-legend-item" data-hero-journey="${esc(journey.tour.id)}" style="--journey-color:${journey.tour.mapColor}" aria-pressed="false"><span class="hero-legend-dot" aria-hidden="true"></span>${esc(L(journey.tour.region))}</button>`).join("");
+  function updateHeroMap() {
+    const focusedJourney = heroHover?.journeyId || heroSelectedJourney;
+    const focusedRegion = heroHover?.regionId;
+    for (const path of $$("#heroRegions path")) {
+      const owners = path.dataset.heroJourneys.split(",");
+      const focused = focusedJourney && owners.includes(focusedJourney);
+      path.classList.toggle("is-region", !!focusedRegion && path.dataset.region === focusedRegion);
+      path.classList.toggle("is-journey", !!focused);
+      path.classList.toggle("is-softened", !!focusedJourney && !focused);
+      if (focused && owners.length > 1) path.style.setProperty("--journey-color", heroJourneyById.get(focusedJourney).tour.mapColor);
+    }
+    for (const pin of $$("#heroPins .hero-pin")) {
+      const owners = pin.dataset.heroJourneys.split(",");
+      const focused = focusedJourney && owners.includes(focusedJourney);
+      pin.classList.toggle("is-region", !!focusedRegion && pin.dataset.region === focusedRegion);
+      pin.classList.toggle("is-journey", !!focused);
+      pin.classList.toggle("is-softened", !!focusedJourney && !focused);
+      if (focused && owners.length > 1) pin.style.setProperty("--journey-color", heroJourneyById.get(focusedJourney).tour.mapColor);
+    }
+    for (const item of $$("#heroLegend .hero-legend-item")) item.setAttribute("aria-pressed", String(item.dataset.heroJourney === heroSelectedJourney));
     const label = $("#heroRegionLabel");
-    label.hidden = !region;
-    if (!region) return;
-    label.textContent = region ? t(`region.${region.id}`) : "";
-    label.style.left = `${region.label[0]}%`;
-    label.style.top = `${region.label[1]}%`;
+    const regionData = HERO_REGIONS.find((r) => r.id === focusedRegion);
+    label.hidden = !regionData;
+    if (regionData) {
+      label.textContent = region(focusedRegion);
+      label.style.left = `${regionData.label[0]}%`;
+      label.style.top = `${regionData.label[1]}%`;
+    }
+  }
+  function highlightRegion(id) {
+    heroHover = id ? { regionId: id } : null;
+    updateHeroMap();
+  }
+  function showHeroChoices(members, opener) {
+    const unique = [...new Map(members.map((member) => [member.journeyId, member])).values()];
+    const panel = $("#heroJourneyChoices");
+    heroChoiceOpener = opener;
+    panel.innerHTML = `<span>${esc(t("map.chooseJourney"))}</span>${unique.map(({ journeyId, placeId }) => `<button type="button" data-hero-choice="${esc(journeyId)}" data-choice-place="${esc(placeId || "")}">${esc(L(heroJourneyById.get(journeyId).tour.region))} · ${esc(t("tours.open"))}</button>`).join("")}`;
+    panel.hidden = false;
+    panel.querySelector("button")?.focus();
   }
   const heroFrame = $(".hero-map-frame");
   heroFrame.addEventListener("pointerover", (event) => {
+    const legend = event.target.closest("[data-hero-journey]");
     const el = event.target.closest("[data-region]");
-    if (el) highlightRegion(el.dataset.region);
+    if (legend) { heroHover = { journeyId: legend.dataset.heroJourney }; updateHeroMap(); }
+    else if (el) highlightRegion(el.dataset.region);
   });
   heroFrame.addEventListener("pointerout", (event) => {
-    if (!event.relatedTarget || !heroFrame.contains(event.relatedTarget) || !event.relatedTarget.closest("[data-region]")) highlightRegion(null);
+    if (!event.relatedTarget || !heroFrame.contains(event.relatedTarget) || !event.relatedTarget.closest("[data-region], [data-hero-journey]")) highlightRegion(null);
   });
   heroFrame.addEventListener("focusin", (event) => {
-    const pin = event.target.closest(".hero-pin");
-    if (pin) highlightRegion(pin.dataset.region);
+    const legend = event.target.closest("[data-hero-journey]");
+    const el = event.target.closest("[data-region]");
+    if (legend) { heroHover = { journeyId: legend.dataset.heroJourney }; updateHeroMap(); }
+    else if (el) highlightRegion(el.dataset.region);
   });
   heroFrame.addEventListener("focusout", () => highlightRegion(null));
-
   // Hero illustration: assets/hero-map.svg is drawn for these bounds (plain lon/lat scaling).
   const HERO_MAP = { west: 39.6, east: 47.0, south: 40.9, north: 44.1 };
-  const renderHeroPins = () => mappedPlaces
-    .map((id) => {
-      const p = DATA.places[id];
-      const x = ((p.coord[1] - HERO_MAP.west) / (HERO_MAP.east - HERO_MAP.west)) * 100;
-      const y = ((HERO_MAP.north - p.coord[0]) / (HERO_MAP.north - HERO_MAP.south)) * 100;
-      const side = p.heroLabel === "left" ? " is-left" : "";
-      const shown = p.heroLabel ? " is-shown" : ""; // other names appear on hover / focus
-      return `<button type="button" class="hero-pin" data-hero-place="${esc(id)}" data-region="${esc(regionOfPlace(id) || "")}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" aria-label="${esc(L(p.name))} · ${esc(t("day.label", { n: daysLabel(id) }))}"><span class="pin-dot">${esc(daysLabel(id))}</span><span class="hero-pin-label${side}${shown}">${esc(L(p.name))}</span></button>`;
-    })
-    .join("");
+  function renderHeroMap() {
+    $("#heroRegions").innerHTML = renderHeroRegions();
+    $("#heroPins").innerHTML = renderHeroPins();
+    $("#heroLegend").setAttribute("aria-label", t("map.legend"));
+    $("#heroLegend").innerHTML = renderHeroLegend();
+    $("#heroJourneyChoices").hidden = true;
+    heroHover = null;
+    updateHeroMap();
+  }
 
   // Optional sample programme in Clavelo: only a published public share link is shown.
   const CLAVELO_SHARE = /^https:\/\/app\.(clavelo\.cc|backpackerapp\.cc)\/(\?share=|#share=)[A-Za-z0-9._~%-]+$/;
@@ -514,9 +581,7 @@
     $("#people").innerHTML = renderPeople();
     $(".people").hidden = !$("#people").children.length;
     $("#stops").innerHTML = renderStops();
-    $("#heroRegions").innerHTML = renderHeroRegions();
-    $("#heroPins").innerHTML = renderHeroPins();
-    highlightRegion(null);
+    renderHeroMap();
     markActive(keep && byId.has(keep.activeId) ? keep.activeId : null);
     renderMarkers();
     if (keep && keep.mapView && map) {
@@ -639,13 +704,13 @@
       location.href = (open || home).href;
     }
   });
-  // A pin in the hero opens the tour at that stop: day open, activity selected, map on the place.
-  $("#heroPins").addEventListener("click", (event) => {
-    const pin = event.target.closest("[data-hero-place]");
-    if (!pin) return;
-    const placeId = pin.dataset.heroPlace;
+  // A Hero stop retains its original route navigation, now bound to its own journey.
+  function openHeroPlace(journeyId, placeId) {
+    const journey = heroJourneyById.get(journeyId);
+    if (!journey) return;
+    openTour(journeyId);
+    if (!placeId) return;
     const first = activitiesAt(placeId)[0];
-    openTour(tour.id);
     if (!first) return;
     selectActivity(first.id);
     if (map && !narrow.matches) {
@@ -653,6 +718,38 @@
       highlightPin(placeId);
       markers.get(placeId)?.openPopup();
     }
+  }
+  $("#heroPins").addEventListener("click", (event) => {
+    const pin = event.target.closest("[data-hero-place]");
+    if (!pin) return;
+    const members = heroMarkerList[Number(pin.dataset.heroMarker)]?.members || [];
+    if (new Set(members.map((member) => member.journeyId)).size > 1) showHeroChoices(members, pin);
+    else if (members[0]) openHeroPlace(members[0].journeyId, members[0].placeId);
+  });
+  heroFrame.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-hero-choice]");
+    if (choice) return openHeroPlace(choice.dataset.heroChoice, choice.dataset.choicePlace || null);
+    const legend = event.target.closest("[data-hero-journey]");
+    if (legend) {
+      heroSelectedJourney = heroSelectedJourney === legend.dataset.heroJourney ? null : legend.dataset.heroJourney;
+      $("#heroJourneyChoices").hidden = true;
+      updateHeroMap();
+      return;
+    }
+    const regionPath = event.target.closest("#heroRegions [data-region]");
+    if (regionPath) showHeroChoices(heroRegionOwners(regionPath.dataset.region).map((journey) => ({ journeyId: journey.tour.id })), regionPath);
+  });
+  heroFrame.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("#heroJourneyChoices").hidden) {
+      $("#heroJourneyChoices").hidden = true;
+      heroChoiceOpener?.focus();
+      return;
+    }
+    if (!["Enter", " "].includes(event.key)) return;
+    const regionPath = event.target.closest("#heroRegions [data-region]");
+    if (!regionPath) return;
+    event.preventDefault();
+    showHeroChoices(heroRegionOwners(regionPath.dataset.region).map((journey) => ({ journeyId: journey.tour.id })), regionPath);
   });
   addEventListener("popstate", () => {
     const id = new URLSearchParams(location.search).get("tour");
