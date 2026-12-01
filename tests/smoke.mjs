@@ -34,7 +34,7 @@ async function open(width, height, { patchData = "", blockLeaflet = false, query
   await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
   if (blockLeaflet) await page.route(/leaflet\.js$/, (route) => route.abort());
   if (patchData) {
-    await page.route(/data\.js$/, async (route) => {
+    await page.route(/data\.js(?:\?.*)?$/, async (route) => {
       const res = await route.fetch();
       route.fulfill({ response: res, body: (await res.text()) + "\n" + patchData });
     });

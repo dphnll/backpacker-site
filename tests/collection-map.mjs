@@ -28,7 +28,7 @@ async function open(width, lang = "en", withFixture = false) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
-  if (withFixture) await page.route(/data\.js$/, async (route) => {
+  if (withFixture) await page.route(/data\.js(?:\?.*)?$/, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, body: `${await response.text()}\n${fixture}` });
   });
