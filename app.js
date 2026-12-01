@@ -52,9 +52,10 @@
     return url;
   }
 
-  // Only complete public UVAMO! tasting URLs are shown; anything else is dropped.
-  const UVAMO_SET = /^https:\/\/[a-z0-9.-]+\/tasting\/[A-Za-z0-9_-]+\/?$/;
-  const UVAMO_WINE = /^https:\/\/[a-z0-9.-]+\/tasting\/[A-Za-z0-9_-]+\/wine\/\d+\/?$/;
+  // Public snapshot routes on the verified UVAMO! origin only.
+  const UVAMO_ID = "[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}";
+  const UVAMO_SET = new RegExp(`^https://app\\.uvamo\\.cc/tasting/${UVAMO_ID}/?$`, "i");
+  const UVAMO_WINE = new RegExp(`^https://app\\.uvamo\\.cc/tasting/${UVAMO_ID}/wine/(0|[1-9]\\d*)/?$`, "i");
 
   // ---------- icons (inline, no icon font) ----------
   const ICONS = {
@@ -174,9 +175,12 @@
   // UVAMO! links of an activity, kept only when they are complete public tasting URLs.
   const uvamoLinks = (a) => {
     const links = a.links || {};
+    const host = a.people?.length === 1 ? DATA.people[a.people[0]] : null;
+    const hostSet = host?.uvamo?.set;
+    const set = [links.uvamoSet, hostSet].find((url) => url && UVAMO_SET.test(url));
     return {
       wine: links.uvamoWine && UVAMO_WINE.test(links.uvamoWine) ? links.uvamoWine : null,
-      set: links.uvamoSet && UVAMO_SET.test(links.uvamoSet) ? links.uvamoSet : null,
+      set: set || null,
     };
   };
 
@@ -382,6 +386,20 @@
         ${icon("zoom")}
       </button>`;
     }).join("")}</div>`;
+  }
+
+  // Profiles carry only founder-approved public references. Without them, nothing is rendered.
+  function profileUvamo(p) {
+    const wines = (p.uvamo?.wines || []).filter((wine) => UVAMO_WINE.test(wine.url));
+    const set = p.uvamo?.set && UVAMO_SET.test(p.uvamo.set) ? p.uvamo.set : null;
+    if (!wines.length && !set) return "";
+    return `<section class="profile-uvamo" aria-label="${esc(t("profile.uvamoTitle"))}">
+      <h4 class="detail-sub">${esc(t("profile.uvamoTitle"))}</h4>
+      ${wines.length ? `<div class="profile-uvamo-grid">${wines.map((wine) => `<a class="profile-uvamo-wine" href="${esc(wine.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("profile.uvamoOpen", { wine: L(wine.name), vintage: wine.vintage }))}">
+        ${wine.image ? `<img src="${esc(wine.image)}" alt="${esc(L(wine.imageAlt || wine.name))}" loading="lazy" />` : ""}
+        <span class="profile-uvamo-copy"><strong>${esc(L(wine.name))}</strong><span>${esc(wine.vintage)}${wine.type ? ` · ${esc(L(wine.type))}` : ""}</span><span class="profile-uvamo-action">${esc(t("profile.uvamoAction"))} ↗</span></span>
+      </a>`).join("")}</div>` : `<a class="action profile-uvamo-set" href="${esc(set)}" target="_blank" rel="noopener noreferrer">${esc(t("profile.uvamoSet"))} ↗</a>`}
+    </section>`;
   }
 
   function seasonalFigure(p, className = "") {
@@ -892,6 +910,7 @@
       ${p.story ? L(p.story).split(/\n\s*\n/).map((paragraph) => `<p class="detail-text profile-story">${esc(paragraph)}</p>`).join("") : ""}
       ${seasonalFigure(p)}
       ${p.wines ? `<p class="profile-wines"><strong>${esc(t("profile.wines"))}</strong> ${esc(L(p.wines))}</p>` : ""}
+      ${profileUvamo(p)}
       ${profileMedia(p)}
       ${appears.length ? `<h4 class="detail-sub">${esc(t("person.appears"))}</h4>${activityLinks(appears)}` : ""}
       ${placeIds.length ? `<div class="actions">${placeIds.map((pid) => {
