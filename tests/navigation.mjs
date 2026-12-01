@@ -67,7 +67,7 @@ for (const tourId of ["west", "east"]) for (const lang of ["en", "ka", "ru"]) {
             await page.waitForTimeout(300);
             await page.locator(`.tour-${tourId} [data-tour]`).click();
           }
-          await page.waitForTimeout(400);
+          await page.locator("#route").waitFor({ state: "visible" });
           const journey = await state(page);
           assert.equal(journey.tour, tourId, "Journey is open");
           assert.ok(journey.route && !journey.hero, "Journey shows the route");
@@ -83,7 +83,7 @@ for (const tourId of ["west", "east"]) for (const lang of ["en", "ka", "ru"]) {
           assert.equal(home.y, 0, "at the very top");
 
           await page.goBack({ waitUntil: "load" });
-          await page.waitForTimeout(500);
+          await page.locator("#route").waitFor({ state: "visible" });
           const back = await state(page);
           assert.equal(back.tour, tourId, "Back returns to the Journey");
           assert.ok(back.route && !back.hero, "Journey route visible after Back");
