@@ -436,7 +436,7 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 .footer-uvamo { display: grid; justify-items: center; gap: 3px; min-width: 0; text-align: center; }
 .footer .footer-uvamo p { color: #f0e2e5; font-size: 13px; line-height: 1.35; }
 .footer .footer-uvamo .footer-uvamo-subline { color: #d6b8c0; font-size: 12px; }
-.footer-uvamo-link { display: flex; justify-content: center; align-items: center; width: min(294px, 100%); min-height: 64px; padding: 6px 12px; border-radius: 2px; transition: background-color .15s ease; }
+.footer-uvamo-link { display: flex; justify-content: center; align-items: center; width: min(224px, 100%); min-height: 52px; padding: 6px 12px; border-radius: 2px; transition: background-color .15s ease; }
 .footer-uvamo-link img { display: block; width: 100%; height: auto; }
 .footer-uvamo-link:hover { background: rgba(255, 255, 255, .07); }
 .footer-uvamo-link:focus-visible { outline: 2px solid #f8f3ec; outline-offset: 2px; }
