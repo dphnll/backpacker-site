@@ -405,19 +405,19 @@ async function tapPin(page, placeName) {
   const patch = `
     const day2 = window.WIWI_DATA.tours[0].days[1].activities;
     const byId = (id) => day2.find((x) => x.id === id);
-    byId("d2-chkhavalley").links = { uvamoWine: "https://uvamo.example/tasting/snap_01/wine/2", uvamoSet: "https://uvamo.example/tasting/snap_01" };
-    byId("d2-sarishvili").links = { uvamoWine: "https://uvamo.example/somewhere-else", uvamoSet: "javascript:alert(1)" };`;
+    byId("d2-chkhavalley").links = { uvamoWine: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2", uvamoSet: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" };
+    byId("d2-sarishvili").links = { uvamoWine: "https://uvamo.example/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/0", uvamoSet: "javascript:alert(1)" };`;
   const { page, context } = await open(1440, 900, { patchData: patch, query: "?tour=west" });
   await check("5b. a valid UVAMO! URL shows the wine card from UVAMO!, an invalid one is dropped", async () => {
-    await page.route(/uvamo\.example/, (route) => route.fulfill({ contentType: "text/html", body: "<h1>UVAMO wine card</h1>" }));
+    await page.route(/app\.uvamo\.cc\/tasting\//, (route) => route.fulfill({ contentType: "text/html", body: "<h1>UVAMO wine card</h1>" }));
     await page.locator("#day-2 .day-toggle").click();
     await page.locator("#activity-d2-chkhavalley .action-see-wine").click();
-    assert.equal(await page.locator("#detail iframe").getAttribute("src"), "https://uvamo.example/tasting/snap_01/wine/2");
+    assert.equal(await page.locator("#detail iframe").getAttribute("src"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");
     const links = page.locator("#detail .action-wine");
     assert.equal(await links.count(), 2);
-    assert.equal(await links.nth(0).getAttribute("href"), "https://uvamo.example/tasting/snap_01/wine/2");
+    assert.equal(await links.nth(0).getAttribute("href"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");
     assert.equal(await links.nth(0).getAttribute("target"), "_blank");
-    assert.equal(await links.nth(1).getAttribute("href"), "https://uvamo.example/tasting/snap_01");
+    assert.equal(await links.nth(1).getAttribute("href"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
     await page.keyboard.press("Escape");
     await page.locator("#activity-d2-sarishvili .action-see-wine").click();
     assert.equal(await page.locator("#detail iframe").count(), 0);
