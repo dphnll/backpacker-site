@@ -188,6 +188,7 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-pin[data-hero-place="babaneuris-marani"] { margin-top: -8px; }
 .hero-pin[data-hero-place="alaverdi"] { margin-top: 8px; }
 .hero-pin[data-hero-place="telavi"] { margin-left: 10px; margin-top: 5px; }
+.hero-pin[data-hero-place="brotseula-winery"] { margin-left: 17px; margin-top: -10px; }
 .hero-pin .pin-dot { transition: transform 0.15s, box-shadow 0.15s; }
 .hero-pin:hover .pin-dot, .hero-pin:focus-visible .pin-dot { transform: scale(1.45); }
 .hero-pin:hover, .hero-pin:focus-visible { z-index: 3; }

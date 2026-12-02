@@ -44,7 +44,7 @@ async function open(width, height, query = "") {
 
 // Words allowed to stay in Latin script on KA / RU pages: brands, the Leaflet
 // credit, Manana's quoted English title and the source spelling of a name.
-const ALLOWED_LATIN = /Grenoble École de Management|WSET Level 3|MBA|WIWI|Tours|UVAMO!?|Clavelo|ChkhaValley|Winery|Women in Wine Industry Georgia|Leaflet|OpenStreetMap|contributors|Simonika|Simonica|Argvani|Exponati|Sisters|Three Sisters|Baia.?s Wine|Sarishvili|Sarajishvili|Instagram|Facebook|Datum Space/gi;
+const ALLOWED_LATIN = /Grenoble École de Management|WSET Level 3|MBA|WIWI|Tours|Powered by|UVAMO!?|Clavelo|ChkhaValley|Winery|Women in Wine Industry Georgia|Leaflet|OpenStreetMap|contributors|Simonika|Simonica|Argvani|Exponati|Sisters|Three Sisters|Baia.?s Wine|Sarishvili|Sarajishvili|Instagram|Facebook|Datum Space/gi;
 const latinWords = (s) => (s.replace(ALLOWED_LATIN, "").match(/\b[A-Za-z]{3,}\b/g) || []);
 
 const EXPECT = {

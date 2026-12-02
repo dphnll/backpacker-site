@@ -89,6 +89,9 @@ try {
     return !pin.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
   }).map((pin) => pin.dataset.heroPlace)), [], "all pins can be clicked at their centres");
   assert.equal(await page.locator('#heroPins [data-hero-place="tbilisi"]').count(), 1, "shared coordinate has one marker");
+  assert.equal(await page.locator('#heroPins [data-hero-place="mtskheta"]').count(), 1, "Mtskheta has one shared marker");
+  assert.equal(await page.locator('#heroPins [data-hero-place="brotseula-winery"]').count(), 1);
+  assert.equal(await page.locator('#heroRegions [data-region="kvemo-kartli"]').count(), 1);
   assert.equal(await page.locator('#heroRegions [data-region="tbilisi"].is-shared').count(), 1);
   assert.equal(await page.locator('#heroRegions [data-region="tbilisi"].is-covered').count(), 0, "shared region defaults to neutral");
   if (shots) await page.screenshot({ path: `${shots}/two-journeys.png` });

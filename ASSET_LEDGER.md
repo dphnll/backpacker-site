@@ -68,4 +68,5 @@ On 2 December 2026, Irina supplied images and requested public release for the e
 | Terrace Zinobiani | Portrait, logo, food, winery and landscape |
 | Lagvani Marani | Portrait, logo, food, wine and landscape |
 | Babaneuris Marani | Portrait, logo, winery, wine and landscape |
-| Exponati | Reuses the portrait, logo and three gallery photos from the first tour. |
+| Demi’s Marani | Official WIWI and Natural Wine Association sources verify the host and cellar. Authorised image files were unavailable in the supplied set. |
+| Exponati | Both journeys reuse the supplied logo and gallery photos. The existing portrait came from a folder labelled “Exponati Nato” and is held pending confirmation that it depicts Gvantsa Bochorishvili. |

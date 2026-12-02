@@ -315,26 +315,19 @@ window.WIWI_DATA = {
         ru: "В гостях у женщин-виноделов. Восточная Грузия",
       },
       region: { en: "Eastern Georgia · Kakheti", ka: "აღმოსავლეთ საქართველო · კახეთი", ru: "Восточная Грузия · Кахетия" },
-      tagline: {
-        "en": "Four days from Tbilisi through Kakheti, with family cellars, Udi and Tushetian cooking, and a visit to Alaverdi",
-        "ka": "ოთხი დღე თბილისიდან კახეთისკენ: საოჯახო მარნები, უდიური და თუშური სამზარეულო და ალავერდის მონახულება",
-        "ru": "Четыре дня из Тбилиси по Кахетии: семейные погреба, удинская и тушинская кухня и визит в Алаверди"
-      },
-      summary: {
-        "en": "Four days from Tbilisi through Kakheti, with family cellars, Udi and Tushetian cooking, and a visit to Alaverdi",
-        "ka": "ოთხი დღე თბილისიდან კახეთისკენ: საოჯახო მარნები, უდიური და თუშური სამზარეულო და ალავერდის მონახულება",
-        "ru": "Четыре дня из Тбилиси по Кахетии: семейные погреба, удинская и тушинская кухня и визит в Алаверди"
-      },
+      tagline: { en: "Five days with six women winemakers, from Tbilisi through Kakheti to Brotseula and Mtskheta.", ka: "ხუთი დღე ექვს მეღვინე ქალთან ერთად — თბილისიდან კახეთის გავლით ბროწეულასა და მცხეთამდე.", ru: "Пять дней с шестью женщинами-виноделами: из Тбилиси через Кахетию в Броцеула и Мцхету." },
+      summary: { en: "Family cellars, Udi and Tushetian cooking, Alaverdi Monastery and a final visit to Exponati in Mtskheta.", ka: "საოჯახო მარნები, უდიური და თუშური სამზარეულო, ალავერდის მონასტერი და ბოლო ვიზიტი მცხეთაში, Exponati-ში.", ru: "Семейные погреба, удинская и тушинская кухня, монастырь Алаверди и финальный визит в Exponati в Мцхете." },
       focus: [
         "kakheti",
-        "tbilisi-mtskheta"
+        "tbilisi-mtskheta",
+        "kvemo-kartli"
       ],
       facts: [
         {
           "label": {
-            "en": "4-day working route",
-            "ka": "4-დღიანი სამუშაო მარშრუტი",
-            "ru": "Рабочий маршрут на 4 дня"
+            "en": "5 days · 6 hosts",
+            "ka": "5 დღე · 6 მასპინძელი",
+            "ru": "5 дней · 6 участниц"
           }
         }
       ],
@@ -539,34 +532,84 @@ window.WIWI_DATA = {
           ]
         },
         {
-          "n": 4,
-          "title": {
-            "en": "Exponati in Mtskheta",
-            "ka": "Exponati მცხეთაში",
-            "ru": "Exponati в Мцхете"
-          },
-          "route": {
-            "en": "Babaneuri → Mtskheta → return to Tbilisi",
-            "ka": "ბაბანეური → მცხეთა → დაბრუნება თბილისში",
-            "ru": "Бабанеури → Мцхета → возвращение в Тбилиси"
-          },
-          "activities": [
+          n: 4,
+          title: { en: "Brotseula · Tbilisi", ka: "ბროწეულა · თბილისი", ru: "Броцеула · Тбилиси" },
+          route: { en: "Kakheti → Brotseula → Tbilisi", ka: "კახეთი → ბროწეულა → თბილისი", ru: "Кахетия → Броцеула → Тбилиси" },
+          activities: [
             {
-              "id": "east-exponati",
-              "type": "wine",
-              "place": "mtskheta",
-              "title": {
-                "en": "Exponati cellar, museum and shop",
-                "ka": "Exponati-ის მარანი, მუზეუმი და მაღაზია",
-                "ru": "Винный погреб, музей и магазин Exponati"
-              },
-              "summary": { "en": "A chance to taste wine and see the exhibits", "ka": "ღვინის დაგემოვნება და ექსპონატების ნახვა", "ru": "Дегустация и знакомство с экспонатами" },
-              "topics": ["wine", "heritage"],
-              "status": "to-confirm",
-              "people": ["exponati-host"]
-            }
-          ]
-        }
+              id: "east-brotseula-transfer",
+              type: "transport",
+              place: "brotseula-winery",
+              title: { en: "Travel from Kakheti to Brotseula", ka: "კახეთიდან ბროწეულაში გამგზავრება", ru: "Переезд из Кахетии в Броцеула" },
+              status: "draft",
+            },
+            {
+              id: "east-brotseula-winery",
+              type: "wine",
+              place: "brotseula-winery",
+              title: { en: "Demi’s Marani (Château Demi)", ka: "დემის მარანი (შატო დემი)", ru: "Марани Деми (Шато Деми)" },
+              summary: { en: "Take a break after the drive, taste wine with Guliko Panchulidze and meet Manana Akhvlediani, who will introduce Women in Wine Industry Georgia.", ka: "გზის შემდეგ დაისვენებთ, გულიკო ფანჩულიძესთან ღვინოს დააგემოვნებთ და შეხვდებით მანანა ახვლედიანს, რომელიც გაგაცნობთ ასოციაციას „ქალები ღვინის ინდუსტრიაში“.", ru: "После дороги отдохнём, попробуем вина Гулико Панчулидзе и познакомимся с Мананой Ахвледиани, которая представит ассоциацию «Женщины в винной индустрии Грузии»." },
+              topics: ["wine"],
+              people: ["brotseula-winery"],
+              flags: [{ en: "An optional joint tasting with other WIWI members can be arranged in advance.", ka: "WIWI-ის სხვა წევრებთან ერთად დეგუსტაცია სურვილისამებრ, წინასწარი შეთანხმებით იმართება.", ru: "По предварительной договорённости возможна совместная дегустация с другими участницами WIWI." }],
+              status: "confirmed",
+            },
+            {
+              id: "east-day4-tbilisi-transfer",
+              type: "transport",
+              place: "tbilisi",
+              title: { en: "Continue to Tbilisi", ka: "თბილისისკენ გამგზავრება", ru: "Переезд в Тбилиси" },
+              status: "draft",
+            },
+            {
+              id: "east-day4-tbilisi-stay",
+              type: "stay",
+              place: "tbilisi",
+              title: { en: "Overnight in Tbilisi", ka: "ღამისთევა თბილისში", ru: "Ночёвка в Тбилиси" },
+              status: "draft",
+            },
+          ],
+        },
+        {
+          n: 5,
+          title: { en: "Tbilisi · Mtskheta", ka: "თბილისი · მცხეთა", ru: "Тбилиси · Мцхета" },
+          route: { en: "Tbilisi → Mtskheta → Tbilisi area", ka: "თბილისი → მცხეთა → თბილისის მიდამოები", ru: "Тбилиси → Мцхета → район Тбилиси" },
+          activities: [
+            {
+              id: "east-day5-tbilisi",
+              type: "excursion",
+              place: "tbilisi",
+              title: { en: "Explore Tbilisi", ka: "თბილისის გაცნობა", ru: "Знакомство с Тбилиси" },
+              topics: ["heritage"],
+              status: "draft",
+            },
+            {
+              id: "east-day5-mtskheta",
+              type: "excursion",
+              place: "mtskheta",
+              title: { en: "Explore Mtskheta", ka: "მცხეთის გაცნობა", ru: "Знакомство с Мцхетой" },
+              topics: ["heritage"],
+              status: "draft",
+            },
+            {
+              id: "east-exponati",
+              type: "wine",
+              place: "exponati",
+              title: { en: "Exponati Wine Cellar", ka: "ღვინის მარანი Exponati", ru: "Винный погреб Exponati" },
+              summary: { en: "Visit Gvantsa Bochorishvili at the wine cellar, museum and shop.", ka: "ღვინის მარანში, მუზეუმსა და მაღაზიაში გვანცა ბოჭორიშვილს შეხვდებით.", ru: "В винном погребе, музее и магазине нас встретит Гванца Бочоришвили." },
+              topics: ["wine","heritage"],
+              people: ["exponati-host"],
+              status: "confirmed",
+            },
+            {
+              id: "east-day5-finish",
+              type: "transport",
+              place: "tbilisi",
+              title: { en: "Conclude the journey in the Tbilisi area", ka: "მოგზაურობის დასრულება თბილისის მიდამოებში", ru: "Завершение поездки в районе Тбилиси" },
+              status: "draft",
+            },
+          ],
+        },
       ],
     },
   ],
@@ -649,26 +692,11 @@ window.WIWI_DATA = {
       ]
     },
     "brotseula-winery": {
-      "name": {
-        "en": "Winery in Brotseula",
-        "ka": "მარანი ბროწეულაში",
-        "ru": "Винодельня в Броцеуле"
-      },
-      "region": "kvemo-kartli",
-      "description": {
-        "en": "A proposed cellar visit on the way back to Tbilisi",
-        "ka": "თბილისისკენ დაბრუნებისას მარანში სტუმრობა იგეგმება",
-        "ru": "Возможный визит в винный погреб по дороге в Тбилиси"
-      },
-      "locationLabel": {
-        "en": "Brotseula, near Martkopi · approximate",
-        "ka": "ბროწეულა, მარტყოფთან · დაახლოებით",
-        "ru": "Броцеула, рядом с Марткопи · приблизительно"
-      },
-      "coord": [
-        41.714,
-        45.0204
-      ]
+      name: { en: "Demi’s Marani (Château Demi)", ka: "დემის მარანი (შატო დემი)", ru: "Марани Деми (Шато Деми)" },
+      region: "kvemo-kartli",
+      description: { en: "Guliko Panchulidze’s family cellar in Brotseula.", ka: "გულიკო ფანჩულიძის საოჯახო მარანი ბროწეულაში.", ru: "Семейный винный погреб Гулико Панчулидзе в Броцеула." },
+      locationLabel: { en: "Brotseula · approximate village location", ka: "ბროწეულა · სოფლის სავარაუდო მდებარეობა", ru: "Броцеула · приблизительная точка в селе" },
+      coord: [41.714, 45.0204],
     },
     telavi: {
       "name": {
@@ -1259,39 +1287,23 @@ window.WIWI_DATA = {
       }
     },
     "brotseula-winery": {
-      "name": {
-        "en": "Host to be confirmed",
-        "ka": "მასპინძელი დასაზუსტებელია",
-        "ru": "Хозяйку уточняем"
+      name: { en: "Guliko Panchulidze", ka: "გულიკო ფანჩულიძე", ru: "Гулико Панчулидзе" },
+      business: { en: "Demi’s Marani (Château Demi)", ka: "დემის მარანი (შატო დემი)", ru: "Марани Деми (Шато Деми)" },
+      location: { en: "Brotseula, Kvemo Kartli", ka: "ბროწეულა, ქვემო ქართლი", ru: "Броцеула, Квемо-Картли" },
+      region: "kvemo-kartli",
+      role: { en: "Winemaker", ka: "მეღვინე", ru: "Винодел" },
+      status: "confirmed",
+      story: {
+        en: "Guliko founded Château Demi in Brotseula. She and her husband have made wine from the family vineyards since 2015. At their cellar, Georgian qvevri are used for varieties such as Chinuri, Tavkveri and Shavkapito.",
+        ka: "გულიკომ შატო დემი ბროწეულაში დააარსა. 2015 წლიდან ის და მისი მეუღლე საოჯახო ვენახის ყურძნისგან ღვინოს ამზადებენ. მარანში ქართულ ქვევრებში აყენებენ ღვინოს ისეთი ჯიშებისგან, როგორებიცაა ჩინური, თავკვერი და შავკაპიტო.",
+        ru: "Гулико основала Шато Деми в Броцеула. С 2015 года она и её муж делают вино из винограда с семейных участков. В погребе в грузинских квеври выдерживают вина из таких сортов, как чинури, тавквери и шавкапито.",
       },
-      "business": {
-        "en": "Winery in Brotseula",
-        "ka": "მარანი ბროწეულაში",
-        "ru": "Винодельня в Броцеуле"
+      cardStory: {
+        en: "Guliko makes qvevri wine from the family vineyards in Brotseula",
+        ka: "გულიკო ბროწეულაში საოჯახო ვენახის ყურძნისგან ქვევრის ღვინოს ამზადებს",
+        ru: "Гулико делает вина в квеври из винограда с семейных участков в Броцеула",
       },
-      "location": {
-        "en": "Brotseula, near Martkopi · approximate",
-        "ka": "ბროწეულა, მარტყოფთან · დაახლოებით",
-        "ru": "Броцеула, рядом с Марткопи · приблизительно"
-      },
-      "region": "kvemo-kartli",
-      "role": {
-        "en": "Host",
-        "ka": "მასპინძელი",
-        "ru": "Хозяйка"
-      },
-      "status": "to-confirm",
-      "story": {
-        "en": "The working itinerary includes a cellar visit in Brotseula on the way back to Tbilisi. The WIWI Association lists Château Demi in this locality and names Guliko Panchulidze as its founder. The host name in our itinerary differs, so the winery and host for this visit need confirmation.",
-        "ka": "სამუშაო მარშრუტში თბილისისკენ დაბრუნებისას ბროწეულაში ერთ მარანს ვესტუმრებით. WIWI-ის ასოციაცია ამ ადგილას „შატო დემი“-ს ასახელებს, დამფუძნებლად კი გულიკო ფანჩულიძეს უთითებს. ჩვენს პროგრამაში სხვა სახელია, ამიტომ მარანიც და მასპინძელიც დასაზუსტებელია.",
-        "ru": "На обратном пути в Тбилиси запланирован визит в винный погреб в Броцеуле. В этом посёлке ассоциация WIWI указывает «Шато Деми» и называет его основательницей Гулико Панчулидзе. В программе указано другое имя, поэтому винодельню и хозяйку визита ещё нужно подтвердить."
-      },
-      "cardStory": {
-        "en": "A proposed cellar visit on the way back to Tbilisi",
-        "ka": "თბილისისკენ დაბრუნებისას მარანში სტუმრობა იგეგმება",
-        "ru": "Возможный визит в винный погреб по дороге в Тбилиси"
-      },
-      "links": {}
+      links: { wiwi: "https://www.wiwi.ge/en/members_details/16/gogona-fanchulidze" },
     },
     "maka-tedoradze": {
       "name": {
@@ -1604,9 +1616,9 @@ window.WIWI_DATA = {
     },
     "exponati-host": {
       "name": {
-        "en": "Exponati",
-        "ka": "Exponati",
-        "ru": "Exponati"
+        "en": "Gvantsa Bochorishvili",
+        "ka": "გვანცა ბოჭორიშვილი",
+        "ru": "Гванца Бочоришвили"
       },
       "role": {
         "en": "Wine cellar",
@@ -1627,16 +1639,15 @@ window.WIWI_DATA = {
       "wines": null,
       "status": "to-confirm",
       "story": {
-        "en": "In the historic heart of Mtskheta, close to Svetitskhoveli Cathedral, Exponati brings a tasting cellar and wine shop together in one space.\n\nWhat distinguishes the place is the opportunity to explore several approaches to winemaking. Its wines include those made by the traditional Georgian method in clay qvevri, alongside wines made using European methods and barrel ageing.\n\nA visit to Exponati continues the introduction to Georgian wine culture after visiting family wineries along the route. Here, guests can compare wine styles and learn more about how they are made.\n\nIts location in Georgia’s ancient capital brings wine and Mtskheta’s historic heritage into the same visit.",
-        "ka": "მცხეთის ისტორიულ ნაწილში, სვეტიცხოვლის ტაძრის მახლობლად, ღვინის სივრცე Exponati მდებარეობს, რომელიც სადეგუსტაციო მარანსა და ღვინის მაღაზიას აერთიანებს.\n\nამ ადგილის თავისებურება მეღვინეობის რამდენიმე მიდგომის გაცნობის შესაძლებლობაა. აქ წარმოდგენილია როგორც ტრადიციული ქართული ტექნოლოგიით, თიხის ქვევრებში დაყენებული ღვინოები, ისე ევროპული მეთოდებითა და კასრში დაძველებით შექმნილი ღვინოები.\n\nExponati-ში სტუმრობა ქართული ღვინის კულტურის გაცნობას აგრძელებს მარშრუტზე საოჯახო მარნების მონახულების შემდეგ. აქ სხვადასხვა სტილის ღვინის შედარება და მათი დამზადების გზების უკეთ გაცნობა შეიძლება.\n\nსაქართველოს ძველ დედაქალაქში მდებარეობა ღვინის გაცნობასა და მცხეთის ისტორიული მემკვიდრეობის მონახულებას ერთ ვიზიტში აერთიანებს.",
-        "ru": "В исторической части Мцхеты, неподалёку от собора Светицховели, находится винное пространство Exponati, объединяющее дегустационный погреб и магазин вина.\n\nОсобенность этого места — возможность познакомиться с несколькими подходами к виноделию. Здесь представлены вина, изготовленные по традиционной грузинской технологии в глиняных квеври, а также вина, созданные с применением европейских методов и выдержки в бочках.\n\nПосещение Exponati станет продолжением знакомства с винной культурой Грузии после посещения семейных хозяйств по маршруту. Здесь можно будет сопоставить разные стили вина и узнать больше о способах его изготовления.\n\nРасположение в древней столице Грузии позволяет объединить знакомство с вином и историческим наследием Мцхеты."
+        "en": "Gvantsa Bochorishvili welcomes guests at Exponati. In the historic heart of Mtskheta, close to Svetitskhoveli Cathedral, Exponati brings a tasting cellar and wine shop together in one space.\n\nWhat distinguishes the place is the opportunity to explore several approaches to winemaking. Its wines include those made by the traditional Georgian method in clay qvevri, alongside wines made using European methods and barrel ageing.\n\nA visit to Exponati continues the introduction to Georgian wine culture after visiting family wineries along the route. Here, guests can compare wine styles and learn more about how they are made.\n\nIts location in Georgia’s ancient capital brings wine and Mtskheta’s historic heritage into the same visit.",
+        "ka": "Exponati-ში სტუმრებს გვანცა ბოჭორიშვილი მასპინძლობს. მცხეთის ისტორიულ ნაწილში, სვეტიცხოვლის ტაძრის მახლობლად, ღვინის სივრცე Exponati მდებარეობს, რომელიც სადეგუსტაციო მარანსა და ღვინის მაღაზიას აერთიანებს.\n\nამ ადგილის თავისებურება მეღვინეობის რამდენიმე მიდგომის გაცნობის შესაძლებლობაა. აქ წარმოდგენილია როგორც ტრადიციული ქართული ტექნოლოგიით, თიხის ქვევრებში დაყენებული ღვინოები, ისე ევროპული მეთოდებითა და კასრში დაძველებით შექმნილი ღვინოები.\n\nExponati-ში სტუმრობა ქართული ღვინის კულტურის გაცნობას აგრძელებს მარშრუტზე საოჯახო მარნების მონახულების შემდეგ. აქ სხვადასხვა სტილის ღვინის შედარება და მათი დამზადების გზების უკეთ გაცნობა შეიძლება.\n\nსაქართველოს ძველ დედაქალაქში მდებარეობა ღვინის გაცნობასა და მცხეთის ისტორიული მემკვიდრეობის მონახულებას ერთ ვიზიტში აერთიანებს.",
+        "ru": "В Exponati гостей встречает Гванца Бочоришвили. В исторической части Мцхеты, неподалёку от собора Светицховели, находится винное пространство Exponati, объединяющее дегустационный погреб и магазин вина.\n\nОсобенность этого места — возможность познакомиться с несколькими подходами к виноделию. Здесь представлены вина, изготовленные по традиционной грузинской технологии в глиняных квеври, а также вина, созданные с применением европейских методов и выдержки в бочках.\n\nПосещение Exponati станет продолжением знакомства с винной культурой Грузии после посещения семейных хозяйств по маршруту. Здесь можно будет сопоставить разные стили вина и узнать больше о способах его изготовления.\n\nРасположение в древней столице Грузии позволяет объединить знакомство с вином и историческим наследием Мцхеты."
       },
       "cardStory": {
         "en": "A wine cellar near Svetitskhoveli, where different traditions of Georgian winemaking meet in the glass",
         "ka": "ღვინის მარანი სვეტიცხოველთან — ადგილი ქართული მეღვინეობის სხვადასხვა ტრადიციის გასაცნობად",
         "ru": "Винный погреб рядом со Светицховели, где знакомятся с разными традициями грузинского виноделия"
       },
-      "photo": "./assets/hosts/exponati-portrait.webp",
       "logo": "./assets/hosts/exponati-logo.webp",
       "gallery": [
         {

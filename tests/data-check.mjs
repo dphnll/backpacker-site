@@ -240,20 +240,21 @@ const eastStops = [
   ["tbilisi", "tbilisi"],
   ["kardanakhi-estate", "terrace-zinobiani", "telavi", "telavi"],
   ["telavi", "lagvani-marani", "alaverdi", "babaneuris-marani", "babaneuris-marani"],
-  ["mtskheta"],
+  ["brotseula-winery", "brotseula-winery", "tbilisi", "tbilisi"],
+  ["tbilisi", "mtskheta", "exponati", "tbilisi"],
 ];
 if (JSON.stringify(east?.days.map((day) => day.activities.map((item) => item.place))) !== JSON.stringify(eastStops)) {
-  problems.push("east route: expected the four-day stop sequence ending in Mtskheta");
+  problems.push("east route: expected the five-day stop sequence through Brotseula, Mtskheta and Tbilisi");
 }
 const eastStays = east?.days.flatMap((day) => day.activities.filter((item) => item.type === "stay").map((item) => [day.n, item.place, item.status]));
-if (JSON.stringify(eastStays) !== JSON.stringify([[1, "tbilisi", "draft"], [2, "telavi", "draft"], [3, "babaneuris-marani", "to-confirm"]])) {
+if (JSON.stringify(eastStays) !== JSON.stringify([[1, "tbilisi", "draft"], [2, "telavi", "draft"], [3, "babaneuris-marani", "to-confirm"], [4, "tbilisi", "draft"]])) {
   problems.push("east route: overnight stops or availability changed");
 }
-if (east?.days.flatMap((day) => day.activities).filter((item) => item.type === "wine").length !== 5) {
-  problems.push("east route: expected five host visits");
+if (east?.days.flatMap((day) => day.activities).filter((item) => item.type === "wine").length !== 6) {
+  problems.push("east route: expected six host visits");
 }
-if (east?.days.at(-1)?.activities.at(-1)?.people?.[0] !== "exponati-host") {
-  problems.push("east route: the last visit must link to the shared Exponati profile");
+if (east?.days.at(-1)?.activities.find((item) => item.type === "wine")?.people?.[0] !== "exponati-host") {
+  problems.push("east route: the last wine visit must link to the shared Exponati profile");
 }
 if (!/^https:\/\/app\.clavelo\.cc\/\?share=[a-f0-9]{64}$/.test(west?.clavelo?.url || "")) {
   problems.push("west route: expected the verified public Clavelo share URL");
