@@ -69,4 +69,4 @@ On 2 December 2026, Irina supplied images and requested public release for the e
 | Lagvani Marani | Portrait, logo, food, wine and landscape |
 | Babaneuris Marani | Portrait, logo, winery, wine and landscape |
 | Demi’s Marani | Irina supplied Guliko’s portrait, the logo, and photographs of the winery, wine and harvest for the site. The preview uses resized WebP copies with metadata removed. |
-| Exponati | Both journeys reuse the supplied logo and gallery photos. The existing portrait came from a folder labelled “Exponati Nato” and is held pending confirmation that it depicts Gvantsa Bochorishvili. |
+| Exponati | Both journeys use the portrait of Gvantsa Bochorishvili supplied by Irina on 2 December 2026, resized to WebP with metadata removed, alongside the existing logo and gallery photos. |

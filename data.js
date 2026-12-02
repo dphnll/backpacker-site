@@ -1655,6 +1655,7 @@ window.WIWI_DATA = {
         "ka": "ღვინის მარანი სვეტიცხოველთან — ადგილი ქართული მეღვინეობის სხვადასხვა ტრადიციის გასაცნობად",
         "ru": "Винный погреб рядом со Светицховели, где знакомятся с разными традициями грузинского виноделия"
       },
+      "photo": "./assets/hosts/exponati-gvantsa-portrait.webp",
       "logo": "./assets/hosts/exponati-logo.webp",
       "gallery": [
         {

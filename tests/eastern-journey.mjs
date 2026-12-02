@@ -47,6 +47,8 @@ try {
       await page.locator("#day-5 button[aria-expanded]").click();
       await page.locator('#activity-east-exponati [data-person="exponati-host"]').click();
       assert.equal(await page.locator("#detail[open] .profile-host").count(), 1);
+      assert.equal(await page.locator("#detail[open] .profile-portrait").getAttribute("src"), "./assets/hosts/exponati-gvantsa-portrait.webp");
+      await page.locator("#detail[open] .profile-portrait").evaluate((img) => img.decode());
       if (shots) await page.screenshot({ path: `${shots}/exponati-${lang}-${width}.png` });
       await page.keyboard.press("Escape");
 
@@ -68,7 +70,7 @@ try {
           has: page.locator(`.profile-gallery img[src*="/${assetPrefix}-"]`),
         });
         const images = profile.locator(".profile-portrait, .profile-gallery img");
-        const expectedImages = id === "exponati-host" ? 3 : 4;
+        const expectedImages = 4;
         assert.equal(await images.count(), expectedImages);
         await page.waitForFunction(({ prefix, count }) => {
           const items = [...document.querySelectorAll("#detail[open] .profile-portrait, #detail[open] .profile-gallery img")];
