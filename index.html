@@ -7,7 +7,7 @@
     <meta name="description" content="Small-group journeys through Georgia with women winemakers, family cellars and local cooking." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="./styles.css?v=uvamo-wines-1" />
+    <link rel="stylesheet" href="./styles.css?v=journey-east-2" />
   </head>
   <body>
     <a class="skip" href="#route" data-i18n="skip">Skip to the route</a>
@@ -70,7 +70,10 @@
         <div class="wrap">
           <a class="back-link" href="./" data-home><span data-i18n="route.back">All journeys</span></a>
           <div class="route-head">
-            <h2 id="route-title"></h2>
+            <div>
+              <h2 id="route-title"></h2>
+              <p id="route-summary" class="route-summary" hidden></p>
+            </div>
             <figure class="route-cover" aria-hidden="true">
               <img src="./assets/hosts/chkhavalley-table.jpg" alt="" />
             </figure>
@@ -132,9 +135,12 @@
           </div>
           <div class="footer-uvamo">
             <p data-i18n="footer.uvamoIntro">Keep your Georgian wine discoveries</p>
-            <a class="footer-uvamo-link" href="https://app.uvamo.cc/" target="_blank" rel="noopener" aria-label="UVAMO! — Your personal wine memory" data-i18n-aria="footer.uvamoLink">
-              <img src="./assets/brand/uvamo-wordmark-inverse@2x.png" width="519" height="96" alt="UVAMO!" />
-            </a>
+            <div class="footer-uvamo-brand-row">
+              <span class="footer-uvamo-powered">Powered by Uvamo</span>
+              <a class="footer-uvamo-link" href="https://app.uvamo.cc/" target="_blank" rel="noopener" aria-label="UVAMO! — Your personal wine memory" data-i18n-aria="footer.uvamoLink">
+                <img src="./assets/brand/uvamo-wordmark-inverse@2x.png" width="519" height="96" alt="UVAMO!" />
+              </a>
+            </div>
             <p class="footer-uvamo-subline" data-i18n="footer.uvamoSubline">Your personal wine memory</p>
           </div>
           <nav class="footer-links" id="footerLinks" aria-label="Links" data-i18n-aria="footer.links"></nav>
@@ -221,9 +227,9 @@
     </dialog>
 
     <script src="./vendor/leaflet/leaflet.js"></script>
-    <script src="./data.js?v=uvamo-footer-1"></script>
-    <script src="./i18n.js?v=uvamo-wines-1"></script>
+    <script src="./data.js?v=journey-east-1"></script>
+    <script src="./i18n.js?v=journey-east-1"></script>
     <script src="./hero-regions.js?v=5b23ffa"></script>
-    <script src="./app.js?v=uvamo-wines-1"></script>
+    <script src="./app.js?v=journey-east-1"></script>
   </body>
 </html>

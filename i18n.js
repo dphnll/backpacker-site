@@ -187,6 +187,7 @@ window.WIWI_I18N = {
     "region.kartli": "Kartli",
     "region.racha-lechkhumi-kvemo-svaneti": "Racha-Lechkhumi and Kvemo Svaneti",
     "region.kakheti": "Kakheti",
+    "region.kvemo-kartli": "Kvemo Kartli",
   },
 
   ka: {
@@ -357,6 +358,7 @@ window.WIWI_I18N = {
     "region.kartli": "ქართლი",
     "region.racha-lechkhumi-kvemo-svaneti": "რაჭა-ლეჩხუმი და ქვემო სვანეთი",
     "region.kakheti": "კახეთი",
+    "region.kvemo-kartli": "ქვემო ქართლი",
   },
 
   ru: {
@@ -527,5 +529,6 @@ window.WIWI_I18N = {
     "region.kartli": "Картли",
     "region.racha-lechkhumi-kvemo-svaneti": "Рача-Лечхуми и Квемо-Сванети",
     "region.kakheti": "Кахетия",
+    "region.kvemo-kartli": "Квемо-Картли",
   },
 };
