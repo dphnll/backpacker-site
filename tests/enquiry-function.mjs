@@ -3,6 +3,7 @@ import { onRequestGet, onRequestPost } from "../functions/api/enquiry.js";
 
 const env = {
   WIWI_ENQUIRY_ENABLED: "true",
+  WIWI_ENQUIRY_HOST: "preview.example",
   WIWI_ENQUIRY_RESEND_API_KEY: "test-only-key",
   WIWI_ENQUIRY_FROM: "hello@uvamo.cc",
   WIWI_ENQUIRY_TO: "hello@uvamo.cc",
@@ -15,7 +16,7 @@ const data = () => ({
   turnstileToken: "test-token", requestId: "9b5c8232-cfa2-4a62-b45c-44b385ea4629",
   submittedAt: new Date().toISOString(),
 });
-const request = (body, origin = "https://preview.example") => new Request("https://preview.example/api/enquiry", {
+const request = (body, origin = "https://preview.example", host = "preview.example") => new Request(`https://${host}/api/enquiry`, {
   method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify(body),
 });
 let calls = [];
@@ -27,10 +28,21 @@ globalThis.fetch = async (url, options) => {
 };
 
 try {
-  let result = await onRequestGet({ env: {} });
+  const get = (config, hostname = "preview.example") => onRequestGet({ request: new Request(`https://${hostname}/api/enquiry`), env: config });
+  let result = await get({});
   assert.deepEqual(await result.json(), { enabled: false, siteKey: null });
-  result = await onRequestGet({ env });
+  result = await get(env);
   assert.deepEqual(await result.json(), { enabled: true, siteKey: env.WIWI_TURNSTILE_SITE_KEY });
+  for (const host of ["wiwitours.uvamo.cc", "other.preview.example", "hash.backpacker-site.pages.dev"]) {
+    assert.deepEqual(await get(env, host).json(), { enabled: false, siteKey: null });
+    result = await onRequestPost({ request: request(data(), `https://${host}`, host), env });
+    assert.equal(result.status, 503);
+  }
+  const { WIWI_ENQUIRY_HOST: _, ...missingHost } = env;
+  assert.deepEqual(await get(missingHost).json(), { enabled: false, siteKey: null });
+  result = await onRequestPost({ request: request(data()), env: missingHost });
+  assert.equal(result.status, 503);
+  assert.equal(calls.length, 0, "other hosts and missing host configuration never call either provider");
 
   result = await onRequestPost({ request: request(data()), env: {} });
   assert.equal(result.status, 503);

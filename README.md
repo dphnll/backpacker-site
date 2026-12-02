@@ -84,7 +84,7 @@ A sight is a place with `sight: true`, a one-line `summary` for its photo card, 
 
 ## Tour enquiries
 
-The Hero, journey cards, end of the Western programme and collection page footer all open the same localized form. A journey-specific action preselects its journey. The form is an enquiry, not a booking or payment flow.
+The Hero, journey cards, end of each programme and collection page footer all open the same localized form. A journey-specific action preselects its journey. The form is an enquiry, not a booking or payment flow.
 
 `functions/api/enquiry.js` sends a plain-text email through Resend using the verified UVAMO sender domain. The destination and sender are Pages environment settings; the visitor's validated address becomes `Reply-To`. The endpoint is **disabled by default** and cannot report success without a provider receipt. The form shows an unavailable state until it is configured and enabled.
 
@@ -94,12 +94,17 @@ Preview environment settings required before real delivery:
 |---|---|
 | `WIWI_ENQUIRY_RESEND_API_KEY` | Dedicated WIWI-scoped Resend API key, stored as a secret |
 | `WIWI_ENQUIRY_FROM` | Authorized sender address on `uvamo.cc` |
-| `WIWI_ENQUIRY_TO` | Operator inbox, initially proposed as `hello@uvamo.cc` |
+| `WIWI_ENQUIRY_TO` | Founder-confirmed operator inbox, `hello@uvamo.cc` |
+| `WIWI_ENQUIRY_HOST` | A single exact request hostname, without scheme or path |
 | `WIWI_TURNSTILE_SITE_KEY` | Turnstile site key for the preview hostname |
 | `WIWI_TURNSTILE_SECRET` | Matching Turnstile secret, stored as a secret |
-| `WIWI_ENQUIRY_ENABLED` | Set to `true` only after the exact PR receives independent backend/security review |
+| `WIWI_ENQUIRY_ENABLED` | Off by default; enable only for the approved test or production deployment |
 
-No keys or personal enquiry contents belong in the repository or browser. Configure the preview environment separately from production. Verify an actual delivery and direct reply before accepting the flow. Do not enable the public endpoint before the review by `@kaleushev-cell` required in the enquiry brief.
+Keep the Resend key and Turnstile secret in Pages secrets. Use an exact-host widget for `wiwi-enquiry-uat.backpacker-site.pages.dev` for delivery testing. Its site key is public by design. Keep the production site disabled during that test and verify real arrival and the Reply-To address before founder acceptance.
+
+Cloudflare classifies both the WIWI public site's branch and the test branch as Preview. Preview bindings may be shared. The function requires an exact host match for both GET and POST, and checks the hostname from Turnstile against the request again. Use the [branch alias](https://developers.cloudflare.com/pages/configuration/preview-deployments/) for testing. Hash aliases and unrelated branches must be disabled. Cloudflare only creates GitHub PR previews for PRs from this repository. Keep repository write access and any deployment credentials limited to trusted operators.
+
+For production, use a separate exact-host widget for `wiwitours.uvamo.cc` at cutover. Keep `WIWI_ENQUIRY_ENABLED=false` until approved. Apply binding changes via a new deployment, then check the public GET returns the intended state. Old deployment URLs can remain live. For an immediate mail stop across older deployments, revoke the dedicated Resend key. In a Cloudflare-managed public zone, a targeted WAF block for `POST /api/enquiry` can also stop new submissions while the disabled build is deployed.
 
 ## Tests
 

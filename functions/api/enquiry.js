@@ -16,13 +16,14 @@ function json(body, status = 200) {
   });
 }
 
-function configured(env) {
-  return env.WIWI_ENQUIRY_ENABLED === "true" && ["WIWI_ENQUIRY_RESEND_API_KEY", "WIWI_ENQUIRY_FROM", "WIWI_ENQUIRY_TO", "WIWI_TURNSTILE_SITE_KEY", "WIWI_TURNSTILE_SECRET"]
+function configured(env, hostname) {
+  return env.WIWI_ENQUIRY_HOST === hostname
+    && env.WIWI_ENQUIRY_ENABLED === "true" && ["WIWI_ENQUIRY_RESEND_API_KEY", "WIWI_ENQUIRY_FROM", "WIWI_ENQUIRY_TO", "WIWI_TURNSTILE_SITE_KEY", "WIWI_TURNSTILE_SECRET"]
     .every((key) => typeof env[key] === "string" && env[key].trim());
 }
 
-export function onRequestGet({ env }) {
-  const enabled = configured(env);
+export function onRequestGet({ request, env }) {
+  const enabled = configured(env, new URL(request.url).hostname);
   return json({ enabled, siteKey: enabled ? env.WIWI_TURNSTILE_SITE_KEY : null });
 }
 
@@ -86,8 +87,9 @@ function validate(body) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!configured(env) || !EMAIL.test(env.WIWI_ENQUIRY_FROM) || !EMAIL.test(env.WIWI_ENQUIRY_TO)) return json({ ok: false, code: "unavailable" }, 503);
-  if (request.headers.get("Origin") !== new URL(request.url).origin) return json({ ok: false, code: "forbidden" }, 403);
+  const url = new URL(request.url);
+  if (!configured(env, url.hostname) || !EMAIL.test(env.WIWI_ENQUIRY_FROM) || !EMAIL.test(env.WIWI_ENQUIRY_TO)) return json({ ok: false, code: "unavailable" }, 503);
+  if (request.headers.get("Origin") !== url.origin) return json({ ok: false, code: "forbidden" }, 403);
   const parsed = await readJson(request);
   if (parsed.error) return json({ ok: false, code: parsed.error }, parsed.status);
   const result = validate(parsed.body);
@@ -107,7 +109,7 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ ok: false, code: "verification_unavailable" }, 503);
   }
-  if (verified.success !== true || verified.action !== "wiwi_enquiry" || verified.hostname !== new URL(request.url).hostname) {
+  if (verified.success !== true || verified.action !== "wiwi_enquiry" || verified.hostname !== url.hostname) {
     return json({ ok: false, code: "verification" }, 403);
   }
 
