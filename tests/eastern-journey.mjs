@@ -55,9 +55,10 @@ try {
         ["terrace-zinobiani", true],
         ["lagvani-marani", false],
         ["babaneuris-marani", true],
+        ["brotseula-winery", true],
         ["exponati-host", false],
       ]) {
-        const assetPrefix = id === "exponati-host" ? "exponati" : id;
+        const assetPrefix = { "exponati-host": "exponati", "brotseula-winery": "demis-marani" }[id] || id;
         const card = page.locator(`#people [data-profile="${id}"]`);
         const logo = card.locator(".profile-card-logo img");
         assert.equal(await logo.getAttribute("src"), `./assets/hosts/${assetPrefix}-logo.webp`);

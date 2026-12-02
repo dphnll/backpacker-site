@@ -1304,6 +1304,13 @@ window.WIWI_DATA = {
         ru: "Гулико делает вина в квеври из винограда с семейных участков в Броцеула",
       },
       links: { wiwi: "https://www.wiwi.ge/en/members_details/16/gogona-fanchulidze" },
+      photo: "./assets/hosts/demis-marani-portrait.webp",
+      logo: "./assets/hosts/demis-marani-logo.webp",
+      gallery: [
+        { kind: "winery", src: "./assets/hosts/demis-marani-winery.webp", alt: { en: "The winery at Château Demi", ka: "შატო დემის მარანი", ru: "Винодельня Шато Деми" } },
+        { kind: "wine", src: "./assets/hosts/demis-marani-wine.webp", alt: { en: "Wines from Château Demi", ka: "შატო დემის ღვინოები", ru: "Вина Шато Деми" } },
+        { kind: "atmosphere", src: "./assets/hosts/demis-marani-harvest.webp", alt: { en: "Grape harvest at Château Demi", ka: "რთველი შატო დემიში", ru: "Сбор винограда в Шато Деми" } },
+      ],
     },
     "maka-tedoradze": {
       "name": {
