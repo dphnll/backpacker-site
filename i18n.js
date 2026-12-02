@@ -20,8 +20,8 @@ window.WIWI_LANGS = [
 
 window.WIWI_I18N = {
   en: {
-    "meta.title": "WIWI Tours — Journeys with Georgian women winemakers",
-    "meta.description": "Small-group journeys through Georgia with women winemakers, family cellars and local cooking.",
+    "meta.title": "WIWI Tours — Journeys with Georgian Women Winemakers",
+    "meta.description": "Small-group journeys through Georgia with Women Winemakers, family cellars and local cooking.",
     "brand.sub": "Women in Wine Industry Georgia",
     "nav.label": "Sections",
     "nav.journeys": "Journeys",
@@ -30,7 +30,7 @@ window.WIWI_I18N = {
     "clavelo.cta": "Explore in Clavelo",
     "skip": "Skip to content",
     "route.back": "All journeys",
-    "hero.title": "Visiting Georgia’s women winemakers",
+    "hero.title": "Visiting Georgia’s Women Winemakers",
     "hero.illustration": "AI-generated illustration",
     "hero.lead": "There’s a place for you at the table",
     "hero.cta": "Explore Western Georgia",
