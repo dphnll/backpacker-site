@@ -460,13 +460,14 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 
 .footer { background: var(--deep); color: #f0e2e5; padding: 30px 0; }
 .footer-inner { display: grid; gap: 20px; }
-.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 294px) minmax(0, 1fr); align-items: center; gap: 20px; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(294px, 42vw, 408px)) minmax(0, 1fr); align-items: center; gap: 20px; }
 .footer-brand-block small { display: block; margin-top: 3px; color: #d6b8c0; font-size: 11px; letter-spacing: .01em; }
 .footer-uvamo { display: grid; justify-items: center; gap: 3px; min-width: 0; text-align: center; }
 .footer .footer-uvamo p { color: #f0e2e5; font-size: 13px; line-height: 1.35; }
-.footer .footer-uvamo .footer-uvamo-subline { color: #d6b8c0; font-size: 12px; }
-.footer-uvamo-brand-row { position: relative; align-self: center; }
-.footer-uvamo-powered { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); color: #d6b8c0; font-size: 12px; white-space: nowrap; }
+.footer-uvamo-brand-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; width: 100%; max-width: 408px; }
+.footer-uvamo-powered, .footer-uvamo-subline { color: #d6b8c0; font-size: 12px; line-height: 1.3; }
+.footer-uvamo-powered { text-align: right; }
+.footer-uvamo-subline { text-align: left; }
 .footer-uvamo-link { display: flex; justify-content: center; align-items: center; min-height: 26px; padding: 3px 10px; border-radius: 2px; transition: background-color .15s ease; }
 .footer-uvamo-link img { display: block; width: auto; height: 13px; }
 .footer-uvamo-link:hover { background: rgba(255, 255, 255, .07); }
@@ -494,7 +495,7 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
   .footer-top { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
   .footer-brand-block { text-align: center; }
   .footer-uvamo { grid-row: 2; width: 100%; }
-  .footer-uvamo-powered { font-size: 11px; }
+  .footer-uvamo-powered, .footer-uvamo-subline { font-size: 11px; }
   .footer-links { justify-self: center; }
 }
 @media (max-width: 560px) {
