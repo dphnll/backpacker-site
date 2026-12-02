@@ -31,6 +31,7 @@
   const isLang = (code) => LANGS.some((l) => l.code === code);
   const requestedLang = new URLSearchParams(location.search).get("lang");
   let lang = isLang(requestedLang) ? requestedLang : "en";
+  let enquiryStatusKey = null;
 
   function t(key, vars = {}) {
     const text = UI[lang][key] ?? UI.en[key] ?? key;
@@ -135,6 +136,8 @@
     $("#footerCredit").innerHTML = creditOk ? `<a href="${esc(creditUrl)}" target="_blank" rel="noopener">${esc(t(credit.label))}</a>` : "";
     $("#detail-close").setAttribute("aria-label", t("action.close"));
     $("#profile-photo-close").setAttribute("aria-label", t("action.close"));
+    $("#enquiry-close").setAttribute("aria-label", t("action.close"));
+    if (enquiryStatusKey) $("#enquiry-status").textContent = t(enquiryStatusKey);
     if (noticeKey) notice.textContent = t(noticeKey);
     if (map) {
       zoomControl?.remove();
@@ -164,7 +167,10 @@
           </div>
           <h3 id="tour-${esc(x.id)}-title">${esc(L(x.title))}</h3>
           <p>${esc(L(x.summary))}</p>
-          ${action}
+          <div class="tour-actions">
+            ${action}
+            <button type="button" class="btn btn-ghost" data-enquiry-open data-enquiry-journey="${esc(x.id)}">${esc(t("enquiry.cta"))}</button>
+          </div>
         </div>
       </article>`;
   }
@@ -652,6 +658,7 @@
     if (!isLang(code) || code === lang) return;
     const keep = captureContext();
     lang = code;
+    if ($("#enquiry-dialog").open) freshEnquiryId();
     history.replaceState(null, "", urlWith({ lang: code, tour: page === "tour" ? tour.id : null }));
     renderChrome();
     loadTour(tour.id, keep);
@@ -695,6 +702,7 @@
     document.body.dataset.page = next;
     $(".hero").hidden = next === "tour";
     $("#journeys").hidden = next === "tour";
+    $("#enquiryCollection").hidden = next === "tour";
     $("#route").hidden = next !== "tour";
     $(".skip").setAttribute("href", next === "tour" ? "#route" : "#journeys");
     renderChrome(); // language links carry the tour only on a tour page
@@ -1169,6 +1177,200 @@
       markers.set(id, marker);
     }
   }
+
+  // ---------- tour enquiry ----------
+  const enquiryDialog = $("#enquiry-dialog");
+  const enquiryForm = $("#enquiry-form");
+  const enquirySubmit = $("#enquiry-submit");
+  const enquiryStatus = $("#enquiry-status");
+  let enquiryOpener = null;
+  let enquiryOpenerJourney = "";
+  let enquiryBusy = false;
+  let enquiryEnabled = false;
+  let enquiryToken = "";
+  let enquiryWidget = null;
+  let enquirySiteKey = null;
+  let enquiryOpenSequence = 0;
+  let requestId = null;
+  let submittedAt = null;
+
+  function freshEnquiryId() {
+    requestId = crypto.randomUUID();
+    submittedAt = new Date().toISOString();
+  }
+  function enquiryMessage(key, error = false) {
+    enquiryStatusKey = key;
+    enquiryStatus.hidden = !key;
+    enquiryStatus.classList.toggle("is-error", error);
+    enquiryStatus.setAttribute("role", error ? "alert" : "status");
+    enquiryStatus.textContent = key ? t(key) : "";
+  }
+  function resetEnquiryToken() {
+    enquiryToken = "";
+    if (enquiryWidget != null && window.turnstile) window.turnstile.reset(enquiryWidget);
+  }
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      const timeout = setTimeout(() => {
+        script.remove();
+        reject(new Error("Verification timed out"));
+      }, 8000);
+      script.onload = () => { clearTimeout(timeout); resolve(); };
+      script.onerror = () => { clearTimeout(timeout); reject(new Error("Verification unavailable")); };
+      document.head.append(script);
+    });
+  }
+  async function openEnquiry(journey, opener) {
+    if (enquiryBusy) return;
+    const sequence = ++enquiryOpenSequence;
+    enquiryOpener = opener;
+    enquiryOpenerJourney = journey || "";
+    enquiryForm.reset();
+    for (const field of enquiryForm.querySelectorAll("[aria-invalid]")) {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+    enquiryForm.hidden = false;
+    $("#enquiry-success").hidden = true;
+    if (enquiryWidget != null) window.turnstile?.remove?.(enquiryWidget);
+    $("#enquiry-turnstile").replaceChildren();
+    enquiryWidget = null;
+    enquiryToken = "";
+    enquiryEnabled = false;
+    freshEnquiryId();
+    enquiryForm.elements.journey.value = journey === "active" ? tour.id : journey || "";
+    enquirySubmit.disabled = true;
+    enquiryMessage("enquiry.loading");
+    enquiryDialog.showModal();
+    enquiryForm.elements.journey.focus();
+    try {
+      const response = await fetch("/api/enquiry", { cache: "no-store" });
+      const config = response.ok ? await response.json() : null;
+      if (!enquiryDialog.open || sequence !== enquiryOpenSequence) return;
+      if (!config?.enabled || !config.siteKey) {
+        enquiryMessage("enquiry.unavailable", true);
+        return;
+      }
+      enquirySiteKey = config.siteKey;
+      enquiryMessage("enquiry.verificationLoading");
+      await loadTurnstile();
+      if (!enquiryDialog.open || sequence !== enquiryOpenSequence) return;
+      enquiryWidget = window.turnstile.render("#enquiry-turnstile", {
+        sitekey: enquirySiteKey,
+        action: "wiwi_enquiry",
+        callback: (token) => {
+          if (sequence !== enquiryOpenSequence) return;
+          enquiryToken = token;
+          if (["enquiry.verificationLoading", "enquiry.verificationRequired", "enquiry.verificationError"].includes(enquiryStatusKey)) enquiryMessage(null);
+        },
+        "expired-callback": () => { if (sequence === enquiryOpenSequence) { enquiryToken = ""; enquiryMessage("enquiry.verificationRequired", true); } },
+        "error-callback": () => { if (sequence === enquiryOpenSequence) { enquiryToken = ""; enquiryMessage("enquiry.verificationError", true); } },
+      });
+      enquiryEnabled = true;
+      enquirySubmit.disabled = false;
+      enquiryMessage(null);
+    } catch {
+      if (enquiryDialog.open && sequence === enquiryOpenSequence) enquiryMessage("enquiry.unavailable", true);
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const opener = event.target.closest("[data-enquiry-open]");
+    if (opener) openEnquiry(opener.dataset.enquiryJourney, opener);
+  });
+  $("#enquiry-close").addEventListener("click", () => enquiryDialog.close());
+  $("#enquiry-done").addEventListener("click", () => enquiryDialog.close());
+  enquiryDialog.addEventListener("click", (event) => {
+    if (event.target === enquiryDialog && !enquiryBusy) enquiryDialog.close();
+  });
+  enquiryDialog.addEventListener("cancel", (event) => {
+    if (enquiryBusy) event.preventDefault();
+  });
+  enquiryDialog.addEventListener("close", () => {
+    enquiryOpenSequence += 1;
+    const fallback = enquiryOpenerJourney && $(`[data-enquiry-journey="${enquiryOpenerJourney}"]`);
+    const target = enquiryOpener?.isConnected ? enquiryOpener : fallback;
+    if (target && !target.closest("[hidden]")) target.focus({ preventScroll: true });
+    enquiryOpener = null;
+  });
+  enquiryForm.addEventListener("input", (event) => {
+    event.target.removeAttribute("aria-invalid");
+    event.target.removeAttribute("aria-describedby");
+    freshEnquiryId();
+    if (enquiryEnabled && enquiryStatus.classList.contains("is-error")) enquiryMessage(null);
+  });
+  enquiryForm.addEventListener("change", () => freshEnquiryId());
+  enquiryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (enquiryBusy || !enquiryEnabled) return;
+    const fields = enquiryForm.elements;
+    const invalid = ["journey", "name", "email", "guests"].find((name) => !fields[name].checkValidity());
+    if (invalid) {
+      fields[invalid].setAttribute("aria-invalid", "true");
+      fields[invalid].setAttribute("aria-describedby", "enquiry-status");
+      const key = { journey: "enquiry.invalidJourney", name: "enquiry.invalidName", email: "enquiry.invalidEmail", guests: "enquiry.invalidGuests" }[invalid];
+      enquiryMessage(key, true);
+      fields[invalid].focus();
+      return;
+    }
+    if (!enquiryToken) {
+      enquiryMessage("enquiry.verificationRequired", true);
+      return;
+    }
+    enquiryBusy = true;
+    enquirySubmit.disabled = true;
+    $("#enquiry-close").disabled = true;
+    enquiryMessage("enquiry.sending");
+    const payload = {
+      journey: fields.journey.value,
+      period: fields.period.value,
+      guests: fields.guests.value,
+      name: fields.name.value,
+      email: fields.email.value,
+      additional: fields.additional.value,
+      website: fields.website.value,
+      language: lang,
+      turnstileToken: enquiryToken,
+      requestId,
+      submittedAt,
+    };
+    try {
+      const response = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const outcome = await response.json();
+      if (response.ok && outcome.ok === true) {
+        enquiryMessage(null);
+        enquiryForm.hidden = true;
+        $("#enquiry-success").hidden = false;
+        $("#enquiry-done").focus();
+        return;
+      }
+      if (outcome.code === "validation" && fields[outcome.field]) {
+        fields[outcome.field].setAttribute("aria-invalid", "true");
+        fields[outcome.field].setAttribute("aria-describedby", "enquiry-status");
+        fields[outcome.field].focus();
+        enquiryMessage("enquiry.invalidField", true);
+      } else if (outcome.code === "verification" || outcome.code === "verification_unavailable") {
+        enquiryMessage("enquiry.verificationError", true);
+      } else if (outcome.code === "unavailable") {
+        enquiryEnabled = false;
+        enquiryMessage("enquiry.unavailable", true);
+      } else {
+        enquiryMessage("enquiry.deliveryError", true);
+      }
+      resetEnquiryToken();
+    } catch {
+      enquiryMessage("enquiry.deliveryError", true);
+      resetEnquiryToken();
+    } finally {
+      enquiryBusy = false;
+      enquirySubmit.disabled = !enquiryEnabled;
+      $("#enquiry-close").disabled = false;
+    }
+  });
 
   // ---------- start ----------
   createMap();

@@ -11,7 +11,7 @@ python -m http.server 4300 --bind 127.0.0.1
 # http://127.0.0.1:4300/?tour=west&lang=en
 ```
 
-There is no build step, framework, CMS, database or API. The implementation is plain HTML, CSS and JavaScript with bundled Leaflet and fonts.
+There is no build step, framework, CMS or database. The site is plain HTML, CSS and JavaScript with bundled Leaflet and fonts. Cloudflare Pages serves one optional Function at `/api/enquiry` for tour requests; a plain static server cannot send requests.
 
 ## Routes
 
@@ -82,16 +82,37 @@ A sight is a place with `sight: true`, a one-line `summary` for its photo card, 
 - `west.clavelo.url` links to the existing Clavelo sample trip. The public share was verified without sign-in against the updated six-day, 15-event programme with the budget hidden.
 - The footer retains WIWI Association and the Datum Space credit; its approved UVAMO! logo links to the app.
 
+## Tour enquiries
+
+The Hero, journey cards, end of the Western programme and collection page footer all open the same localized form. A journey-specific action preselects its journey. The form is an enquiry, not a booking or payment flow.
+
+`functions/api/enquiry.js` sends a plain-text email through Resend using the verified UVAMO sender domain. The destination and sender are Pages environment settings; the visitor's validated address becomes `Reply-To`. The endpoint is **disabled by default** and cannot report success without a provider receipt. The form shows an unavailable state until it is configured and enabled.
+
+Preview environment settings required before real delivery:
+
+| Name | Purpose |
+|---|---|
+| `WIWI_ENQUIRY_RESEND_API_KEY` | Dedicated WIWI-scoped Resend API key, stored as a secret |
+| `WIWI_ENQUIRY_FROM` | Authorized sender address on `uvamo.cc` |
+| `WIWI_ENQUIRY_TO` | Operator inbox, initially proposed as `hello@uvamo.cc` |
+| `WIWI_TURNSTILE_SITE_KEY` | Turnstile site key for the preview hostname |
+| `WIWI_TURNSTILE_SECRET` | Matching Turnstile secret, stored as a secret |
+| `WIWI_ENQUIRY_ENABLED` | Set to `true` only after the exact PR receives independent backend/security review |
+
+No keys or personal enquiry contents belong in the repository or browser. Configure the preview environment separately from production. Verify an actual delivery and direct reply before accepting the flow. Do not enable the public endpoint before the review by `@kaleushev-cell` required in the enquiry brief.
+
 ## Tests
 
 ```bash
 node tests/data-check.mjs
+node tests/enquiry-function.mjs
 node tests/collection-map.mjs http://127.0.0.1:4300/ artifacts/collection-map
 
 # With the local server running and Playwright available:
 node tests/navigation.mjs http://127.0.0.1:4300/
 node tests/smoke.mjs http://127.0.0.1:4300/
 node tests/i18n.mjs http://127.0.0.1:4300/ artifacts/screenshots
+node tests/enquiry-browser.mjs http://127.0.0.1:4300/ artifacts/enquiry-visual
 ```
 
 `data-check.mjs` enforces the six-day route, required new stops, complete EN/KA/RU content, secure links and local assets. It also rejects stale Racha–Lechkhumi names and checks that the Western route has a canonical Clavelo share URL.

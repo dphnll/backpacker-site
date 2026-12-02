@@ -32,7 +32,8 @@
             <h1 data-i18n="hero.title">Visiting Georgia’s women winemakers</h1>
             <p class="hero-lead" data-i18n="hero.lead">There’s a place for you at the table</p>
             <div class="hero-actions">
-              <a class="btn btn-light" href="?tour=west" data-tour="west" data-i18n="hero.cta">Explore Western Georgia</a>
+              <button type="button" class="btn btn-light" data-enquiry-open data-i18n="enquiry.cta">Request a journey</button>
+              <a class="btn btn-outline-light" href="?tour=west" data-tour="west" data-i18n="hero.cta">Explore Western Georgia</a>
             </div>
           </div>
           <figure class="hero-visual">
@@ -55,6 +56,13 @@
         <div class="wrap">
           <h2 id="journeys-title" data-i18n="tours.title">Journeys</h2>
           <div class="tour-grid" id="tours"></div>
+        </div>
+      </section>
+
+      <section class="enquiry-band" id="enquiryCollection">
+        <div class="wrap enquiry-band-inner">
+          <p data-i18n="enquiry.collectionLead">A journey begins with a conversation</p>
+          <button type="button" class="btn" data-enquiry-open data-i18n="enquiry.cta">Request a journey</button>
         </div>
       </section>
 
@@ -107,6 +115,10 @@
             </aside>
           </div>
           <div id="claveloPreview"></div>
+          <div class="enquiry-band-inner enquiry-route">
+            <p data-i18n="enquiry.routeLead">Let's talk about your journey</p>
+            <button type="button" class="btn" data-enquiry-open data-enquiry-journey="active" data-i18n="enquiry.cta">Request a journey</button>
+          </div>
 
         </div>
       </section>
@@ -162,6 +174,55 @@
           <img id="profile-photo-image" alt="" />
           <figcaption id="profile-photo-caption"></figcaption>
         </figure>
+      </div>
+    </dialog>
+
+    <dialog id="enquiry-dialog" aria-labelledby="enquiry-title" aria-describedby="enquiry-intro">
+      <div class="enquiry-dialog-inner">
+        <div class="enquiry-dialog-head">
+          <div>
+            <h2 id="enquiry-title" data-i18n="enquiry.title">Plan your wine journey</h2>
+            <p id="enquiry-intro" data-i18n="enquiry.intro">Tell us a little about your plans. We'll get in touch to discuss your journey.</p>
+          </div>
+          <button type="button" class="detail-close" id="enquiry-close" aria-label="Close">×</button>
+        </div>
+        <form id="enquiry-form" novalidate>
+          <div class="enquiry-fields">
+            <label class="enquiry-field"><span data-i18n="enquiry.journey">Journey</span>
+              <select name="journey" required>
+                <option value="" data-i18n="enquiry.choose">Choose a journey</option>
+                <option value="west" data-i18n="enquiry.west">Western Georgia</option>
+                <option value="east" data-i18n="enquiry.east">Eastern Georgia — in development</option>
+                <option value="custom" data-i18n="enquiry.custom">Custom journey / Not sure yet</option>
+              </select>
+            </label>
+            <label class="enquiry-field"><span data-i18n="enquiry.period">Preferred dates or period (optional)</span>
+              <input name="period" type="text" maxlength="160" autocomplete="off" />
+            </label>
+            <label class="enquiry-field"><span data-i18n="enquiry.guests">Number of guests (optional)</span>
+              <input name="guests" type="number" min="1" max="99" inputmode="numeric" />
+            </label>
+            <label class="enquiry-field"><span data-i18n="enquiry.name">Name</span>
+              <input name="name" type="text" maxlength="120" autocomplete="name" required />
+            </label>
+            <label class="enquiry-field"><span data-i18n="enquiry.email">Email</span>
+              <input name="email" type="email" maxlength="254" autocomplete="email" required />
+            </label>
+            <label class="enquiry-field enquiry-field-wide"><span data-i18n="enquiry.additional">Additional information (optional)</span>
+              <textarea name="additional" rows="4" maxlength="2000"></textarea>
+            </label>
+          </div>
+          <div class="enquiry-honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div id="enquiry-turnstile" class="enquiry-turnstile"></div>
+          <p class="enquiry-privacy" data-i18n="enquiry.privacy">We use your contact details only to respond to your enquiry</p>
+          <p class="enquiry-note" data-i18n="enquiry.note">An enquiry is not a booking. Dates, availability and terms are agreed individually</p>
+          <p id="enquiry-status" class="enquiry-status" role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="btn" id="enquiry-submit" data-i18n="enquiry.send">Send my request</button>
+        </form>
+        <div id="enquiry-success" class="enquiry-success" hidden>
+          <p data-i18n="enquiry.success">Thank you for your interest in WIWI Tours. We've received your enquiry and will be in touch to discuss your journey.</p>
+          <button type="button" class="btn btn-ghost" id="enquiry-done" data-i18n="action.close">Close</button>
+        </div>
       </div>
     </dialog>
 
