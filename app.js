@@ -468,9 +468,10 @@
     || HERO_REGIONS.find((r) => r.id === DATA.places[placeId]?.region)?.id;
   const heroJourneys = DATA.tours.map((item) => {
     if (item.status === "in-development" || !/^#[0-9a-f]{6}$/i.test(item.mapColor || "") || !item.days?.length) return null;
-    const places = [...new Set(item.days.flatMap((day) => day.activities || []).map((a) => a.place))]
+    const stops = item.days.flatMap((day) => day.activities || []).map((a) => a.place)
       .filter((id) => Array.isArray(DATA.places[id]?.coord) && regionOfPlace(id));
-    return places.length ? { tour: item, places, regions: new Set(places.map(regionOfPlace)) } : null;
+    const places = [...new Set(stops)];
+    return places.length ? { tour: item, stops, places, regions: new Set(places.map(regionOfPlace)) } : null;
   }).filter(Boolean);
   const heroJourneyById = new Map(heroJourneys.map((journey) => [journey.tour.id, journey]));
   const heroRegionOwners = (id) => heroJourneys.filter((journey) => journey.regions.has(id));
@@ -482,7 +483,8 @@
     heroMarkers.get(key).members.push({ journeyId: journey.tour.id, placeId });
   }
   let heroSelectedJourney = null;
-  let heroHover = null;
+  let heroPointer = null;
+  let heroFocus = null;
   let heroChoiceOpener = null;
   const renderHeroRegions = () => HERO_REGIONS.filter((r) => heroRegionOwners(r.id).length)
     .map((r) => {
@@ -499,28 +501,58 @@
     const side = place.heroLabel === "left" ? " is-left" : "";
     const shown = place.heroLabel ? " is-shown" : "";
     const namesOfJourneys = journeys.map((id) => L(heroJourneyById.get(id).tour.region)).join(" / ");
-    const color = journeys.length === 1 ? heroJourneyById.get(journeys[0]).tour.mapColor : "#F3EAD7";
+    const colors = journeys.map((id) => heroJourneyById.get(id).tour.mapColor);
+    const color = colors.length === 1 ? colors[0] : `linear-gradient(90deg,${colors.map((color, i) => `${color} ${i * 100 / colors.length}% ${(i + 1) * 100 / colors.length}%`).join(",")})`;
     return `<button type="button" class="hero-pin" data-hero-marker="${index}" data-hero-place="${esc(marker.members[0].placeId)}" data-region="${esc(regionOfPlace(marker.members[0].placeId))}" data-hero-journeys="${esc(journeys.join(","))}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--journey-color:${color}" aria-label="${esc(names.join(" / "))} · ${esc(namesOfJourneys)}"><span class="pin-dot" aria-hidden="true"></span><span class="hero-pin-label${side}${shown}">${esc(names.join(" / "))}</span></button>`;
   }).join("");
+  function renderHeroRoutes() {
+    const frame = heroFrame.getBoundingClientRect();
+    if (!frame.width || !frame.height) return;
+    const points = new Map();
+    $$("#heroPins .hero-pin").forEach((pin, index) => {
+      const dot = pin.getBoundingClientRect();
+      const xy = `${(dot.left + dot.width / 2 - frame.left).toFixed(2)},${(dot.top + dot.height / 2 - frame.top).toFixed(2)}`;
+      for (const { placeId } of heroMarkerList[index].members) points.set(placeId, xy);
+    });
+    const segments = new Map();
+    const routes = heroJourneys.map(({ tour, stops }) => {
+      const route = stops.map((id) => points.get(id)).filter((point, i, list) => point !== list[i - 1]);
+      for (let i = 1; i < route.length; i++) {
+        const edge = [route[i - 1], route[i]].sort().join(" ");
+        if (!segments.has(edge)) segments.set(edge, new Set());
+        segments.get(edge).add(tour.mapColor);
+      }
+      return `<polyline data-hero-route="${esc(tour.id)}" stroke="${tour.mapColor}" points="${route.join(" ")}" />`;
+    });
+    // On identical segments the wider first stroke remains visible beside the later route.
+    const shared = [...segments].filter(([, colors]) => colors.size > 1)
+      .map(([edge, colors]) => `<polyline class="hero-shared-segment" stroke="${colors.values().next().value}" points="${edge}" />`);
+    $("#heroRoutes").innerHTML = shared.join("") + routes.join("");
+  }
   const renderHeroLegend = () => heroJourneys.map((journey) => `<button type="button" class="hero-legend-item" data-hero-journey="${esc(journey.tour.id)}" style="--journey-color:${journey.tour.mapColor}" aria-pressed="false"><span class="hero-legend-dot" aria-hidden="true"></span>${esc(L(journey.tour.region))}</button>`).join("");
   function updateHeroMap() {
-    const focusedJourney = heroHover?.journeyId || heroSelectedJourney;
-    const focusedRegion = heroHover?.regionId;
+    const interaction = heroPointer || heroFocus;
+    const legendJourney = interaction?.legendJourney;
+    const focusedJourney = interaction?.journeyId || legendJourney || heroSelectedJourney;
+    const focusedRegion = interaction?.regionId;
     for (const path of $$("#heroRegions path")) {
       const owners = path.dataset.heroJourneys.split(",");
-      const focused = focusedJourney && owners.includes(focusedJourney);
-      path.classList.toggle("is-region", !!focusedRegion && path.dataset.region === focusedRegion);
-      path.classList.toggle("is-journey", !!focused);
-      path.classList.toggle("is-softened", !!focusedJourney && !focused);
-      if (focused && owners.length > 1) path.style.setProperty("--journey-color", heroJourneyById.get(focusedJourney).tour.mapColor);
+      const regionJourney = owners.length === 1 ? owners[0] : owners.find((id) => id === focusedJourney);
+      const targeted = !!regionJourney && path.dataset.region === focusedRegion;
+      const inLegend = !!legendJourney && owners.includes(legendJourney);
+      path.classList.toggle("is-region", targeted);
+      path.classList.toggle("is-journey", inLegend);
+      if (targeted || inLegend) path.style.setProperty("--journey-color", heroJourneyById.get(inLegend ? legendJourney : regionJourney).tour.mapColor);
     }
     for (const pin of $$("#heroPins .hero-pin")) {
       const owners = pin.dataset.heroJourneys.split(",");
-      const focused = focusedJourney && owners.includes(focusedJourney);
-      pin.classList.toggle("is-region", !!focusedRegion && pin.dataset.region === focusedRegion);
-      pin.classList.toggle("is-journey", !!focused);
-      pin.classList.toggle("is-softened", !!focusedJourney && !focused);
-      if (focused && owners.length > 1) pin.style.setProperty("--journey-color", heroJourneyById.get(focusedJourney).tour.mapColor);
+      const inRegion = pin.dataset.region === focusedRegion;
+      const inLegend = !!legendJourney && owners.includes(legendJourney);
+      pin.classList.toggle("is-region", inRegion);
+      pin.classList.toggle("is-journey", inLegend);
+      pin.classList.toggle("is-softened", !!legendJourney && !inLegend);
+      const activeColor = (inLegend || inRegion) && owners.length > 1 && owners.includes(focusedJourney) ? heroJourneyById.get(focusedJourney).tour.mapColor : "";
+      pin.style.setProperty("--active-journey-color", activeColor);
     }
     for (const item of $$("#heroLegend .hero-legend-item")) item.setAttribute("aria-pressed", String(item.dataset.heroJourney === heroSelectedJourney));
     const label = $("#heroRegionLabel");
@@ -532,9 +564,13 @@
       label.style.top = `${regionData.label[1]}%`;
     }
   }
-  function highlightRegion(id) {
-    heroHover = id ? { regionId: id } : null;
-    updateHeroMap();
+  function heroInteraction(target) {
+    const legend = target?.closest?.("[data-hero-journey]");
+    if (legend) return { legendJourney: legend.dataset.heroJourney };
+    const el = target?.closest?.("[data-region]");
+    if (!el) return null;
+    const owners = el.dataset.heroJourneys.split(",");
+    return { regionId: el.dataset.region, journeyId: owners.length === 1 ? owners[0] : null };
   }
   function showHeroChoices(members, opener) {
     const unique = [...new Map(members.map((member) => [member.journeyId, member])).values()];
@@ -545,22 +581,30 @@
     panel.querySelector("button")?.focus();
   }
   const heroFrame = $(".hero-map-frame");
+  new ResizeObserver(renderHeroRoutes).observe(heroFrame);
   heroFrame.addEventListener("pointerover", (event) => {
-    const legend = event.target.closest("[data-hero-journey]");
-    const el = event.target.closest("[data-region]");
-    if (legend) { heroHover = { journeyId: legend.dataset.heroJourney }; updateHeroMap(); }
-    else if (el) highlightRegion(el.dataset.region);
+    if (event.pointerType === "touch") return;
+    heroPointer = heroInteraction(event.target);
+    updateHeroMap();
   });
   heroFrame.addEventListener("pointerout", (event) => {
-    if (!event.relatedTarget || !heroFrame.contains(event.relatedTarget) || !event.relatedTarget.closest("[data-region], [data-hero-journey]")) highlightRegion(null);
+    if (event.pointerType === "touch") return;
+    heroPointer = heroFrame.contains(event.relatedTarget) ? heroInteraction(event.relatedTarget) : null;
+    updateHeroMap();
   });
   heroFrame.addEventListener("focusin", (event) => {
-    const legend = event.target.closest("[data-hero-journey]");
-    const el = event.target.closest("[data-region]");
-    if (legend) { heroHover = { journeyId: legend.dataset.heroJourney }; updateHeroMap(); }
-    else if (el) highlightRegion(el.dataset.region);
+    heroFocus = event.target.matches(":focus-visible") ? heroInteraction(event.target) : null;
+    if (heroFocus) heroPointer = null;
+    updateHeroMap();
   });
-  heroFrame.addEventListener("focusout", () => highlightRegion(null));
+  heroFrame.addEventListener("focusout", () => { heroFocus = null; updateHeroMap(); });
+  document.addEventListener("pointerdown", (event) => {
+    if (!heroFrame.contains(event.target)) {
+      $("#heroJourneyChoices").hidden = true;
+      heroSelectedJourney = heroPointer = heroFocus = null;
+      updateHeroMap();
+    }
+  });
   // Hero illustration: assets/hero-map.svg is drawn for these bounds (plain lon/lat scaling).
   const HERO_MAP = { west: 39.6, east: 47.0, south: 40.9, north: 44.1 };
   function renderHeroMap() {
@@ -569,7 +613,8 @@
     $("#heroLegend").setAttribute("aria-label", t("map.legend"));
     $("#heroLegend").innerHTML = renderHeroLegend();
     $("#heroJourneyChoices").hidden = true;
-    heroHover = null;
+    heroSelectedJourney = heroPointer = heroFocus = null;
+    renderHeroRoutes();
     updateHeroMap();
   }
 
@@ -755,7 +800,11 @@
     const pin = event.target.closest("[data-hero-place]");
     if (!pin) return;
     const members = heroMarkerList[Number(pin.dataset.heroMarker)]?.members || [];
-    if (new Set(members.map((member) => member.journeyId)).size > 1) showHeroChoices(members, pin);
+    if (new Set(members.map((member) => member.journeyId)).size > 1) {
+      if (event.pointerType === "touch") heroPointer = heroInteraction(pin);
+      showHeroChoices(members, pin);
+      updateHeroMap();
+    }
     else if (members[0]) openHeroPlace(members[0].journeyId, members[0].placeId);
   });
   heroFrame.addEventListener("click", (event) => {
@@ -764,17 +813,27 @@
     const legend = event.target.closest("[data-hero-journey]");
     if (legend) {
       heroSelectedJourney = heroSelectedJourney === legend.dataset.heroJourney ? null : legend.dataset.heroJourney;
+      if (event.pointerType === "touch") heroPointer = heroSelectedJourney ? heroInteraction(legend) : null;
+      if (!heroSelectedJourney) heroPointer = heroFocus = null;
       $("#heroJourneyChoices").hidden = true;
       updateHeroMap();
       return;
     }
     const regionPath = event.target.closest("#heroRegions [data-region]");
-    if (regionPath) showHeroChoices(heroRegionOwners(regionPath.dataset.region).map((journey) => ({ journeyId: journey.tour.id })), regionPath);
+    if (regionPath) {
+      if (event.pointerType === "touch") heroPointer = heroInteraction(regionPath);
+      showHeroChoices(heroRegionOwners(regionPath.dataset.region).map((journey) => ({ journeyId: journey.tour.id })), regionPath);
+      updateHeroMap();
+    }
   });
   heroFrame.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !$("#heroJourneyChoices").hidden) {
-      $("#heroJourneyChoices").hidden = true;
-      heroChoiceOpener?.focus();
+    if (event.key === "Escape") {
+      if (!$("#heroJourneyChoices").hidden) {
+        $("#heroJourneyChoices").hidden = true;
+        heroChoiceOpener?.focus();
+      }
+      heroSelectedJourney = heroPointer = heroFocus = null;
+      updateHeroMap();
       return;
     }
     if (!["Enter", " "].includes(event.key)) return;

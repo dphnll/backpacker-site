@@ -167,13 +167,16 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-map { position: relative; z-index: 1; min-width: 0; overflow: clip; }
 .hero-map-frame { position: relative; width: 100%; aspect-ratio: 1000 / 587; }
 .hero-map-frame img { width: 100%; height: 100%; display: block; }
-/* Quiet collection coverage; interaction strengthens the same journey colour. */
+/* Schematic journey lines and transient region highlighting. */
 .hero-regions { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hero-regions path { fill: var(--journey-color); fill-opacity: 0; stroke: var(--journey-color); stroke-opacity: 0; stroke-width: 1.2; stroke-linejoin: round; pointer-events: fill; cursor: pointer; transition: fill-opacity 0.15s, stroke-opacity 0.15s; }
-.hero-regions path.is-covered { fill-opacity: .13; stroke-opacity: .28; }
 .hero-regions path.is-region, .hero-regions path.is-journey { fill-opacity: .3; stroke-opacity: .72; }
-.hero-regions path.is-softened { fill-opacity: .04; stroke-opacity: .12; }
-.hero-regions path.is-shared:not(.is-region, .is-journey) { fill-opacity: 0; stroke-opacity: .2; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-regions path { transition: none; }
+}
+.hero-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-routes polyline { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.hero-routes .hero-shared-segment { stroke-width: 4; }
 .hero-pin.is-region .pin-dot, .hero-pin.is-journey .pin-dot { transform: scale(1.28); }
 .hero-pin.is-softened { opacity: .48; }
 .hero-region-label { position: absolute; z-index: 4; transform: translate(-50%, -50%); padding: 5px 11px; border-radius: 1px; background: rgba(71, 25, 35, 0.9); color: #fbe1e7; font-size: 12.5px; font-weight: 650; letter-spacing: 0.01em; white-space: nowrap; pointer-events: none; }
@@ -191,7 +194,7 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-pin-label:not(.is-shown) { opacity: 0; transition: opacity 0.15s; }
 .hero-pin:hover .hero-pin-label, .hero-pin:focus-visible .hero-pin-label { opacity: 1; }
 .hero-pin:hover .hero-pin-label:not(.is-shown), .hero-pin:focus-visible .hero-pin-label:not(.is-shown) { padding: 3px 8px; border-radius: 1px; background: rgba(71, 25, 35, 0.92); }
-.hero-pin .pin-dot { width: 12px; height: 12px; font-size: 0; background: var(--journey-color); color: var(--deep); border: 0; }
+.hero-pin .pin-dot { width: 12px; height: 12px; font-size: 0; background: var(--active-journey-color, var(--journey-color)); color: var(--deep); border: 0; }
 .hero-pin-label.is-left { left: auto; right: 23px; }
 .hero-pin-label { position: absolute; left: 23px; pointer-events: none; white-space: nowrap; font-size: 14px; font-weight: 650; color: #f3ead7; }
 .hero-legend { position: absolute; z-index: 5; left: 4%; bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
