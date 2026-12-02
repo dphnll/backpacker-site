@@ -68,7 +68,7 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal(await page.locator(`#langs [data-lang="${code}"]`).getAttribute("aria-current"), "true");
       assert.equal(await page.locator(".tour").count(), 2);
       assert.equal(await page.locator(".tour-west h3").innerText(), e.west);
-      assert.match(await page.locator(".tour-east .tour-duration").innerText(), /4/);
+      assert.match(await page.locator(".tour-east .tour-duration").innerText(), /5/);
       assert.equal(await page.locator(".tour-east [data-tour]").count(), 1);
       const [westCard, eastCard] = await Promise.all([
         page.locator(".tour-west").boundingBox(),
@@ -374,7 +374,7 @@ for (const [vp, w, h] of [["desktop", 1440, 900], ["390", 390, 844]]) {
   await check("?tour=east&lang=ka opens the Georgian itinerary", async () => {
     assert.equal(await page.evaluate(() => document.documentElement.lang), "ka");
     assert.ok(await page.locator("#route").isVisible());
-    assert.equal(await page.locator("#days .day").count(), 4);
+    assert.equal(await page.locator("#days .day").count(), 5);
   });
   await context.close();
 }

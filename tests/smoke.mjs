@@ -77,7 +77,7 @@ async function tapPin(page, placeName) {
     assert.equal(await page.locator(".tour").count(), 2);
     assert.equal(await page.locator(".tour-west .tour-duration").innerText(), "6 days");
     assert.equal(await page.locator(".tour-west .status").count(), 0);
-    assert.equal(await page.locator(".tour-east .tour-duration").innerText(), "4 days");
+    assert.equal(await page.locator(".tour-east .tour-duration").innerText(), "5 days");
     assert.match(await page.locator(".tour-west").innerText(), /From Batumi to Tbilisi/);
     assert.equal(await page.locator(".tour-east [data-tour]").count(), 1);
     assert.equal(await page.locator(".hero-notice").count(), 0);
