@@ -1110,6 +1110,13 @@ window.WIWI_DATA = {
         "ka": "ნინას ოჯახი XIX საუკუნის მარანში ქვევრის ღვინოს ამზადებს",
         "ru": "Семья Нины делает вина в квеври в погребе XIX века"
       },
+      "photo": "./assets/hosts/kardanakhi-estate-portrait.webp",
+      "logo": "./assets/hosts/kardanakhi-estate-logo.webp",
+      "gallery": [
+        { "kind": "food", "src": "./assets/hosts/kardanakhi-estate-food.webp", "alt": {"en":"Food · Kardanakhi Estate","ka":"კერძები · კარდანახის მამული","ru":"Блюда · Карданахское поместье"} },
+        { "kind": "wine", "src": "./assets/hosts/kardanakhi-estate-wine.webp", "alt": {"en":"Wine · Kardanakhi Estate","ka":"ღვინო · კარდანახის მამული","ru":"Вино · Карданахское поместье"} },
+        { "kind": "atmosphere", "src": "./assets/hosts/kardanakhi-estate-landscape.webp", "alt": {"en":"The setting · Kardanakhi Estate","ka":"გარემო · კარდანახის მამული","ru":"Окрестности · Карданахское поместье"} },
+      ],
       "links": {
         "website": "https://kardanakhiestate.ge/",
         "facebook": "https://www.facebook.com/Kardanakhiestate",
@@ -1150,6 +1157,13 @@ window.WIWI_DATA = {
         "ka": "ანა საოჯახო სუფრასთან ზინობიანის უდიების ისტორიასა და სამზარეულოს გვაცნობს",
         "ru": "За семейным столом Ана знакомит гостей с историей и кухней удинской общины Зинобиани"
       },
+      "photo": "./assets/hosts/terrace-zinobiani-portrait.webp",
+      "logo": "./assets/hosts/terrace-zinobiani-logo.webp",
+      "gallery": [
+        { "kind": "food", "src": "./assets/hosts/terrace-zinobiani-food.webp", "alt": {"en":"Food · Terrace Zinobiani","ka":"კერძები · ზინობიანის ტერასა","ru":"Блюда · Терраса Зинобиани"} },
+        { "kind": "winery", "src": "./assets/hosts/terrace-zinobiani-winery.webp", "alt": {"en":"Winery · Terrace Zinobiani","ka":"მარანი · ზინობიანის ტერასა","ru":"Винодельня · Терраса Зинобиани"} },
+        { "kind": "atmosphere", "src": "./assets/hosts/terrace-zinobiani-landscape.webp", "alt": {"en":"The setting · Terrace Zinobiani","ka":"გარემო · ზინობიანის ტერასა","ru":"Окрестности · Терраса Зинобиани"} },
+      ],
       "links": {
         "facebook": "https://www.facebook.com/profile.php?id=100071057862907"
       },
@@ -1192,6 +1206,12 @@ window.WIWI_DATA = {
         "ka": "სანათამ ახმეტაში მარანი ოჯახის ვენახების საფუძველზე შექმნა",
         "ru": "Саната открыла погреб в Ахмете, опираясь на семейные виноградники"
       },
+      "photo": "./assets/hosts/lagvani-marani-portrait.webp",
+      "gallery": [
+        { "kind": "food", "src": "./assets/hosts/lagvani-marani-food.webp", "alt": {"en":"Food · Lagvani Marani","ka":"კერძები · მარანი ლაგვანი","ru":"Блюда · Марани Лагвани"} },
+        { "kind": "wine", "src": "./assets/hosts/lagvani-marani-wine.webp", "alt": {"en":"Wine · Lagvani Marani","ka":"ღვინო · მარანი ლაგვანი","ru":"Вино · Марани Лагвани"} },
+        { "kind": "atmosphere", "src": "./assets/hosts/lagvani-marani-landscape.webp", "alt": {"en":"The setting · Lagvani Marani","ka":"გარემო · მარანი ლაგვანი","ru":"Окрестности · Марани Лагвани"} },
+      ],
       "links": {
         "facebook": "https://www.facebook.com/lagvani.marani",
         "wiwi": "https://www.wiwi.ge/public/en/members_details/28/sanata-tsitsuashvili"
@@ -1231,6 +1251,13 @@ window.WIWI_DATA = {
         "ka": "ქვევრის ღვინო და პატარა სასტუმრო საოჯახო ვენახებში, კავკასიონის ძირში",
         "ru": "Вина из квеври и небольшой отель среди семейных виноградников у подножия Кавказа"
       },
+      "photo": "./assets/hosts/babaneuris-marani-portrait.webp",
+      "logo": "./assets/hosts/babaneuris-marani-logo.webp",
+      "gallery": [
+        { "kind": "wine", "src": "./assets/hosts/babaneuris-marani-wine.webp", "alt": {"en":"Wine · Babaneuris Marani","ka":"ღვინო · ბაბანეურის მარანი","ru":"Вино · Марани Бабанеури"} },
+        { "kind": "winery", "src": "./assets/hosts/babaneuris-marani-winery.webp", "alt": {"en":"Winery · Babaneuris Marani","ka":"მარანი · ბაბანეურის მარანი","ru":"Винодельня · Марани Бабанеури"} },
+        { "kind": "atmosphere", "src": "./assets/hosts/babaneuris-marani-landscape.webp", "alt": {"en":"The setting · Babaneuris Marani","ka":"გარემო · ბაბანეურის მარანი","ru":"Окрестности · Марани Бабанеури"} },
+      ],
       "links": {
         "website": "https://www.babaneuri.com/",
         "facebook": "https://www.facebook.com/BabaneurisMarani",

@@ -383,6 +383,10 @@
 
   function profileMedia(p) {
     const slots = ["food", "wine", "atmosphere"];
+    if (p.gallery?.some((item) => item.kind === "winery" && item.src)) {
+      const empty = slots.findIndex((kind) => !p.gallery.some((item) => item.kind === kind && item.src));
+      if (empty !== -1) slots[empty] = "winery";
+    }
     return `<div class="profile-gallery">${slots.map((kind) => {
       const item = p.gallery?.find((entry) => entry.kind === kind && entry.src);
       if (!item) return `<div class="profile-gallery-slot">${esc(t(kind === "food" ? "topic.food" : `profile.${kind}`))}</div>`;

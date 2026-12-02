@@ -35,6 +35,35 @@ try {
 
       await page.locator('#people [data-profile="lagvani-marani"]').click();
       assert.equal(await page.locator("dialog[open] .profile-story").count(), 2);
+      await page.keyboard.press("Escape");
+
+      for (const [id, hasLogo, hasWinery] of [
+        ["kardanakhi-estate", true, false],
+        ["terrace-zinobiani", true, true],
+        ["lagvani-marani", false, false],
+        ["babaneuris-marani", true, true],
+      ]) {
+        const card = page.locator(`#people [data-profile="${id}"]`);
+        assert.equal(await card.locator("img").count(), Number(hasLogo));
+        await card.click();
+        const profile = page.locator("#detail[open]").filter({
+          has: page.locator(`.profile-portrait[src$="/${id}-portrait.webp"]`),
+        });
+        const images = profile.locator(".profile-portrait, .profile-gallery img");
+        assert.equal(await images.count(), 4);
+        await page.waitForFunction((prefix) => {
+          const items = [...document.querySelectorAll("#detail[open] .profile-portrait, #detail[open] .profile-gallery img")];
+          return items.length === 4 && items.every((img) =>
+            img.src.includes(`/${prefix}-`) && img.complete && img.naturalWidth > 0);
+        }, id);
+        assert.equal(await profile.locator(".profile-gallery-winery").count(), Number(hasWinery));
+        const thumbnail = profile.locator("[data-profile-photo]").first();
+        const src = await thumbnail.locator("img").evaluate((img) => img.src);
+        await thumbnail.click();
+        assert.equal(await page.locator("#profile-photo-view[open] img").getAttribute("src"), src);
+        await page.locator("#profile-photo-close").click();
+        await page.keyboard.press("Escape");
+      }
       assert.deepEqual(errors, []);
       console.log(`PASS Eastern itinerary, profile and place navigation · ${lang.toUpperCase()} ${width}`);
       await page.close();

@@ -60,4 +60,12 @@ The founder later supplied `пейзаж.jpg` in the private `2 Sarishvili Winer
 | Alaverdi Monastery | `assets/places/alaverdi.webp` | Vladimir Pankratov | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alaverdi_Monastery.jpg) | Resized to 1200 px wide and encoded as WebP under the same licence |
 | Batonis Tsikhe, Telavi | `assets/places/telavi-fortress.webp` | shankar s. | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Remains_of_the_old_fortress_at_Telavi_(31134073816).jpg) | Resized to 1200 px wide and encoded as WebP |
 
-Winery portraits, logos and galleries are awaiting original files with permission. The social profiles are research sources.
+On 2 December 2026, Irina supplied images and requested public release for the eastern profile cards. The site uses resized WebP copies with metadata removed. The source files remain in the private workspace.
+
+| Profile | Published images |
+| --- | --- |
+| Kardanakhi Estate | Portrait, logo, food, wine and landscape |
+| Terrace Zinobiani | Portrait, logo, food, winery and landscape |
+| Lagvani Marani | Portrait, food, wine and landscape. No logo supplied. |
+| Babaneuris Marani | Portrait, logo, winery, wine and landscape |
+| Brotseula | Profile and images remain to be confirmed. |
