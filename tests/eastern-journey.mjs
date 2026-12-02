@@ -18,6 +18,7 @@ try {
       assert.equal(await days.count(), 4);
       assert.equal(await days.filter({ has: page.locator('[aria-expanded="true"]') }).count(), 0);
       assert.equal(await page.locator("#people [data-profile]").count(), 5);
+      assert.equal(await page.locator("#people [data-profile]").last().getAttribute("data-profile"), "exponati-host");
       assert.equal(await page.locator(".route-cover img").getAttribute("src"), "./assets/places/alaverdi.webp");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
       if (shots) await page.screenshot({ path: `${shots}/east-${lang}-${width}.png` });
@@ -37,17 +38,27 @@ try {
       assert.equal(await page.locator("dialog[open] .profile-story").count(), 2);
       await page.keyboard.press("Escape");
 
-      for (const [id, hasLogo, hasWinery] of [
-        ["kardanakhi-estate", true, false],
-        ["terrace-zinobiani", true, true],
-        ["lagvani-marani", false, false],
-        ["babaneuris-marani", true, true],
+      if (width < 768) await page.locator("#tab-itinerary").click();
+      await page.locator("#day-4 button[aria-expanded]").click();
+      await page.locator('#activity-east-exponati [data-person="exponati-host"]').click();
+      assert.equal(await page.locator("#detail[open] .profile-portrait").getAttribute("src"), "./assets/hosts/exponati-portrait.webp");
+      await page.keyboard.press("Escape");
+
+      for (const [id, hasWinery] of [
+        ["kardanakhi-estate", false],
+        ["terrace-zinobiani", true],
+        ["lagvani-marani", false],
+        ["babaneuris-marani", true],
+        ["exponati-host", false],
       ]) {
+        const assetPrefix = id === "exponati-host" ? "exponati" : id;
         const card = page.locator(`#people [data-profile="${id}"]`);
-        assert.equal(await card.locator("img").count(), Number(hasLogo));
+        const logo = card.locator(".profile-card-logo img");
+        assert.equal(await logo.getAttribute("src"), `./assets/hosts/${assetPrefix}-logo.webp`);
+        await logo.evaluate((img) => img.decode());
         await card.click();
         const profile = page.locator("#detail[open]").filter({
-          has: page.locator(`.profile-portrait[src$="/${id}-portrait.webp"]`),
+          has: page.locator(`.profile-portrait[src$="/${assetPrefix}-portrait.webp"]`),
         });
         const images = profile.locator(".profile-portrait, .profile-gallery img");
         assert.equal(await images.count(), 4);
@@ -55,7 +66,7 @@ try {
           const items = [...document.querySelectorAll("#detail[open] .profile-portrait, #detail[open] .profile-gallery img")];
           return items.length === 4 && items.every((img) =>
             img.src.includes(`/${prefix}-`) && img.complete && img.naturalWidth > 0);
-        }, id);
+        }, assetPrefix);
         assert.equal(await profile.locator(".profile-gallery-winery").count(), Number(hasWinery));
         const thumbnail = profile.locator("[data-profile-photo]").first();
         const src = await thumbnail.locator("img").evaluate((img) => img.src);

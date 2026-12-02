@@ -327,8 +327,7 @@ window.WIWI_DATA = {
       },
       focus: [
         "kakheti",
-        "tbilisi-mtskheta",
-        "kvemo-kartli"
+        "tbilisi-mtskheta"
       ],
       facts: [
         {
@@ -542,40 +541,29 @@ window.WIWI_DATA = {
         {
           "n": 4,
           "title": {
-            "en": "Brotseula and Tbilisi",
-            "ka": "ბროწეულა და თბილისი",
-            "ru": "Броцеула и Тбилиси"
+            "en": "Exponati in Mtskheta",
+            "ka": "Exponati მცხეთაში",
+            "ru": "Exponati в Мцхете"
           },
           "route": {
-            "en": "Babaneuri → Brotseula → Tbilisi",
-            "ka": "ბაბანეური → ბროწეულა → თბილისი",
-            "ru": "Бабанеури → Броцеула → Тбилиси"
+            "en": "Babaneuri → Mtskheta → return to Tbilisi",
+            "ka": "ბაბანეური → მცხეთა → დაბრუნება თბილისში",
+            "ru": "Бабанеури → Мцхета → возвращение в Тбилиси"
           },
           "activities": [
             {
-              "id": "east-brotseula-winery",
+              "id": "east-exponati",
               "type": "wine",
-              "place": "brotseula-winery",
+              "place": "mtskheta",
               "title": {
-                "en": "Winery in Brotseula",
-                "ka": "მარანი ბროწეულაში",
-                "ru": "Винодельня в Броцеуле"
+                "en": "Exponati cellar, museum and shop",
+                "ka": "Exponati-ის მარანი, მუზეუმი და მაღაზია",
+                "ru": "Винный погреб, музей и магазин Exponati"
               },
+              "summary": { "en": "A chance to taste wine and see the exhibits", "ka": "ღვინის დაგემოვნება და ექსპონატების ნახვა", "ru": "Дегустация и знакомство с экспонатами" },
+              "topics": ["wine", "heritage"],
               "status": "to-confirm",
-              "people": [
-                "brotseula-winery"
-              ]
-            },
-            {
-              "id": "east-return",
-              "type": "transport",
-              "place": "tbilisi",
-              "title": {
-                "en": "Return to Tbilisi",
-                "ka": "დაბრუნება თბილისში",
-                "ru": "Возвращение в Тбилиси"
-              },
-              "status": "draft"
+              "people": ["exponati-host"]
             }
           ]
         }
@@ -826,7 +814,7 @@ window.WIWI_DATA = {
     },
     mtskheta: {
       name: { en: "Mtskheta", ka: "მცხეთა", ru: "Мцхета" }, region: "mtskheta-mtianeti",
-      description: { en: "Georgia's ancient capital and the cultural destination proposed for Day 5.", ka: "საქართველოს ძველი დედაქალაქი და მეხუთე დღის შემოთავაზებული კულტურული მიმართულება.", ru: "Древняя столица Грузии и культурная точка, предложенная на пятый день." },
+      description: { en: "Georgia’s ancient capital, home to Svetitskhoveli Cathedral.", ka: "საქართველოს ძველი დედაქალაქი, სადაც სვეტიცხოვლის ტაძარი მდებარეობს.", ru: "Древняя столица Грузии, где находится собор Светицховели." },
       coord: [41.845, 44.719], locationLabel: { en: "Town centre", ka: "ქალაქის ცენტრი", ru: "Центр города" },
     },
     exponati: {
@@ -1207,6 +1195,7 @@ window.WIWI_DATA = {
         "ru": "Саната открыла погреб в Ахмете, опираясь на семейные виноградники"
       },
       "photo": "./assets/hosts/lagvani-marani-portrait.webp",
+      "logo": "./assets/hosts/lagvani-marani-logo.webp",
       "gallery": [
         { "kind": "food", "src": "./assets/hosts/lagvani-marani-food.webp", "alt": {"en":"Food · Lagvani Marani","ka":"კერძები · მარანი ლაგვანი","ru":"Блюда · Марани Лагвани"} },
         { "kind": "wine", "src": "./assets/hosts/lagvani-marani-wine.webp", "alt": {"en":"Wine · Lagvani Marani","ka":"ღვინო · მარანი ლაგვანი","ru":"Вино · Марани Лагвани"} },
@@ -1638,9 +1627,9 @@ window.WIWI_DATA = {
       "wines": null,
       "status": "to-confirm",
       "story": {
-        "en": "In the historic heart of Mtskheta, close to Svetitskhoveli Cathedral, Exponati brings a tasting cellar and wine shop together in one space.\n\nWhat distinguishes the place is the opportunity to explore several approaches to winemaking. Its wines include those made by the traditional Georgian method in clay qvevri, alongside wines made using European methods and barrel ageing.\n\nA visit to Exponati continues the introduction to Georgian wine culture after the journey through family wineries in Adjara, Guria, Samegrelo and Imereti. Here, guests can compare wine styles and learn more about how they are made.\n\nIts location in Georgia’s ancient capital brings wine and Mtskheta’s historic heritage into the same visit.",
-        "ka": "მცხეთის ისტორიულ ნაწილში, სვეტიცხოვლის ტაძრის მახლობლად, ღვინის სივრცე Exponati მდებარეობს, რომელიც სადეგუსტაციო მარანსა და ღვინის მაღაზიას აერთიანებს.\n\nამ ადგილის თავისებურება მეღვინეობის რამდენიმე მიდგომის გაცნობის შესაძლებლობაა. აქ წარმოდგენილია როგორც ტრადიციული ქართული ტექნოლოგიით, თიხის ქვევრებში დაყენებული ღვინოები, ისე ევროპული მეთოდებითა და კასრში დაძველებით შექმნილი ღვინოები.\n\nExponati-ში სტუმრობა ქართული ღვინის კულტურის გაცნობას აგრძელებს აჭარის, გურიის, სამეგრელოსა და იმერეთის საოჯახო მეურნეობების მონახულების შემდეგ. აქ სხვადასხვა სტილის ღვინის შედარება და მათი დამზადების გზების უკეთ გაცნობა შეიძლება.\n\nსაქართველოს ძველ დედაქალაქში მდებარეობა ღვინის გაცნობასა და მცხეთის ისტორიული მემკვიდრეობის მონახულებას ერთ ვიზიტში აერთიანებს.",
-        "ru": "В исторической части Мцхеты, неподалёку от собора Светицховели, находится винное пространство Exponati, объединяющее дегустационный погреб и магазин вина.\n\nОсобенность этого места — возможность познакомиться с несколькими подходами к виноделию. Здесь представлены вина, изготовленные по традиционной грузинской технологии в глиняных квеври, а также вина, созданные с применением европейских методов и выдержки в бочках.\n\nПосещение Exponati станет продолжением знакомства с винной культурой Грузии после путешествия по семейным хозяйствам Аджарии, Гурии, Самегрело и Имерети. Здесь можно будет сопоставить разные стили вина и узнать больше о способах его изготовления.\n\nРасположение в древней столице Грузии позволяет объединить знакомство с вином и историческим наследием Мцхеты."
+        "en": "In the historic heart of Mtskheta, close to Svetitskhoveli Cathedral, Exponati brings a tasting cellar and wine shop together in one space.\n\nWhat distinguishes the place is the opportunity to explore several approaches to winemaking. Its wines include those made by the traditional Georgian method in clay qvevri, alongside wines made using European methods and barrel ageing.\n\nA visit to Exponati continues the introduction to Georgian wine culture after visiting family wineries along the route. Here, guests can compare wine styles and learn more about how they are made.\n\nIts location in Georgia’s ancient capital brings wine and Mtskheta’s historic heritage into the same visit.",
+        "ka": "მცხეთის ისტორიულ ნაწილში, სვეტიცხოვლის ტაძრის მახლობლად, ღვინის სივრცე Exponati მდებარეობს, რომელიც სადეგუსტაციო მარანსა და ღვინის მაღაზიას აერთიანებს.\n\nამ ადგილის თავისებურება მეღვინეობის რამდენიმე მიდგომის გაცნობის შესაძლებლობაა. აქ წარმოდგენილია როგორც ტრადიციული ქართული ტექნოლოგიით, თიხის ქვევრებში დაყენებული ღვინოები, ისე ევროპული მეთოდებითა და კასრში დაძველებით შექმნილი ღვინოები.\n\nExponati-ში სტუმრობა ქართული ღვინის კულტურის გაცნობას აგრძელებს მარშრუტზე საოჯახო მარნების მონახულების შემდეგ. აქ სხვადასხვა სტილის ღვინის შედარება და მათი დამზადების გზების უკეთ გაცნობა შეიძლება.\n\nსაქართველოს ძველ დედაქალაქში მდებარეობა ღვინის გაცნობასა და მცხეთის ისტორიული მემკვიდრეობის მონახულებას ერთ ვიზიტში აერთიანებს.",
+        "ru": "В исторической части Мцхеты, неподалёку от собора Светицховели, находится винное пространство Exponati, объединяющее дегустационный погреб и магазин вина.\n\nОсобенность этого места — возможность познакомиться с несколькими подходами к виноделию. Здесь представлены вина, изготовленные по традиционной грузинской технологии в глиняных квеври, а также вина, созданные с применением европейских методов и выдержки в бочках.\n\nПосещение Exponati станет продолжением знакомства с винной культурой Грузии после посещения семейных хозяйств по маршруту. Здесь можно будет сопоставить разные стили вина и узнать больше о способах его изготовления.\n\nРасположение в древней столице Грузии позволяет объединить знакомство с вином и историческим наследием Мцхеты."
       },
       "cardStory": {
         "en": "A wine cellar near Svetitskhoveli, where different traditions of Georgian winemaking meet in the glass",

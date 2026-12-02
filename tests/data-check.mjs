@@ -240,10 +240,10 @@ const eastStops = [
   ["tbilisi", "tbilisi"],
   ["kardanakhi-estate", "terrace-zinobiani", "telavi", "telavi"],
   ["telavi", "lagvani-marani", "alaverdi", "babaneuris-marani", "babaneuris-marani"],
-  ["brotseula-winery", "tbilisi"],
+  ["mtskheta"],
 ];
 if (JSON.stringify(east?.days.map((day) => day.activities.map((item) => item.place))) !== JSON.stringify(eastStops)) {
-  problems.push("east route: expected Manana’s four-day stop sequence");
+  problems.push("east route: expected the four-day stop sequence ending in Mtskheta");
 }
 const eastStays = east?.days.flatMap((day) => day.activities.filter((item) => item.type === "stay").map((item) => [day.n, item.place, item.status]));
 if (JSON.stringify(eastStays) !== JSON.stringify([[1, "tbilisi", "draft"], [2, "telavi", "draft"], [3, "babaneuris-marani", "to-confirm"]])) {
@@ -251,6 +251,9 @@ if (JSON.stringify(eastStays) !== JSON.stringify([[1, "tbilisi", "draft"], [2, "
 }
 if (east?.days.flatMap((day) => day.activities).filter((item) => item.type === "wine").length !== 5) {
   problems.push("east route: expected five host visits");
+}
+if (east?.days.at(-1)?.activities.at(-1)?.people?.[0] !== "exponati-host") {
+  problems.push("east route: the last visit must link to the shared Exponati profile");
 }
 if (!/^https:\/\/app\.clavelo\.cc\/\?share=[a-f0-9]{64}$/.test(west?.clavelo?.url || "")) {
   problems.push("west route: expected the verified public Clavelo share URL");

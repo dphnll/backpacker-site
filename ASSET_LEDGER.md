@@ -66,6 +66,6 @@ On 2 December 2026, Irina supplied images and requested public release for the e
 | --- | --- |
 | Kardanakhi Estate | Portrait, logo, food, wine and landscape |
 | Terrace Zinobiani | Portrait, logo, food, winery and landscape |
-| Lagvani Marani | Portrait, food, wine and landscape. No logo supplied. |
+| Lagvani Marani | Portrait, logo, food, wine and landscape |
 | Babaneuris Marani | Portrait, logo, winery, wine and landscape |
-| Brotseula | Profile and images remain to be confirmed. |
+| Exponati | Reuses the portrait, logo and three gallery photos from the first tour. |
