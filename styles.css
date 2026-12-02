@@ -464,10 +464,10 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 .footer-uvamo { display: grid; justify-items: center; gap: 3px; min-width: 0; text-align: center; }
 .footer .footer-uvamo p { color: #f0e2e5; font-size: 13px; line-height: 1.35; }
 .footer .footer-uvamo .footer-uvamo-subline { color: #d6b8c0; font-size: 12px; }
-.footer-uvamo-brand-row { position: relative; width: min(224px, 100%); }
-.footer-uvamo-powered { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); color: #d6b8c0; font-size: 12px; white-space: nowrap; }
-.footer-uvamo-link { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 52px; padding: 6px 12px; border-radius: 2px; transition: background-color .15s ease; }
-.footer-uvamo-link img { display: block; width: 100%; height: auto; }
+.footer-uvamo-brand-row { position: relative; align-self: center; }
+.footer-uvamo-powered { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); color: #d6b8c0; font-size: 12px; white-space: nowrap; }
+.footer-uvamo-link { display: flex; justify-content: center; align-items: center; min-height: 26px; padding: 3px 10px; border-radius: 2px; transition: background-color .15s ease; }
+.footer-uvamo-link img { display: block; width: auto; height: 13px; }
 .footer-uvamo-link:hover { background: rgba(255, 255, 255, .07); }
 .footer-uvamo-link:focus-visible { outline: 2px solid #f8f3ec; outline-offset: 2px; }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 14px; border-top: 1px solid rgba(240, 226, 229, 0.18); }
@@ -480,18 +480,24 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 .footer-links a { color: #ead5da; text-decoration: none; }
 .footer-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer p { margin: 0; font-size: 13px; color: #d6b8c0; }
+@media (min-width: 701px) {
+  .footer-top { gap: 3px 20px; }
+  .footer-brand-block, .footer-uvamo { display: grid; grid-template-rows: subgrid; align-self: stretch; }
+  .footer-brand-block { grid-area: 2 / 1 / span 2; align-items: center; }
+  .footer-brand-block small { margin-top: 0; }
+  .footer-brand { justify-self: start; line-height: 1; }
+  .footer-uvamo { grid-area: 1 / 2 / span 3; gap: normal; }
+  .footer-links { grid-area: 2 / 3; }
+}
 @media (max-width: 700px) {
   .footer-top { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
   .footer-brand-block { text-align: center; }
   .footer-uvamo { grid-row: 2; width: 100%; }
-  .footer-uvamo-brand-row { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
-  .footer-uvamo-powered { position: static; transform: none; font-size: 11px; }
-  .footer-uvamo-link { flex: 0 1 190px; }
+  .footer-uvamo-powered { font-size: 11px; }
   .footer-links { justify-self: center; }
 }
-@media (max-width: 350px) {
-  .footer-uvamo-powered { font-size: 10px; }
-  .footer-uvamo-link { flex-basis: 170px; }
+@media (max-width: 560px) {
+  .footer-uvamo-link img { height: 12px; }
 }
 
 /* dialog */
