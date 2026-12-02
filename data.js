@@ -316,7 +316,7 @@ window.WIWI_DATA = {
         ru: "В гостях у женщин-виноделов. Восточная Грузия",
       },
       region: { en: "Eastern Georgia · Kakheti", ka: "აღმოსავლეთ საქართველო · კახეთი", ru: "Восточная Грузия · Кахетия" },
-      tagline: { en: "Five days with six women winemakers, from Tbilisi through Kakheti to Brotseula and Mtskheta.", ka: "ხუთი დღე ექვს მეღვინე ქალთან ერთად — თბილისიდან კახეთის გავლით ბროწეულასა და მცხეთამდე.", ru: "Пять дней с шестью женщинами-виноделами: из Тбилиси через Кахетию в Броцеула и Мцхету." },
+      tagline: { en: "Five days with six Women Winemakers, from Tbilisi through Kakheti to Brotseula and Mtskheta.", ka: "ხუთი დღე ექვს მეღვინე ქალთან ერთად — თბილისიდან კახეთის გავლით ბროწეულასა და მცხეთამდე.", ru: "Пять дней с шестью женщинами-виноделами: из Тбилиси через Кахетию в Броцеула и Мцхету." },
       summary: { en: "Family cellars, Udi and Tushetian cooking, Alaverdi Monastery and a final visit to Exponati in Mtskheta.", ka: "საოჯახო მარნები, უდიური და თუშური სამზარეულო, ალავერდის მონასტერი და ბოლო ვიზიტი მცხეთაში, Exponati-ში.", ru: "Семейные погреба, удинская и тушинская кухня, монастырь Алаверди и финальный визит в Exponati в Мцхете." },
       focus: [
         "kakheti",
