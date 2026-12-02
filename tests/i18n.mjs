@@ -58,7 +58,7 @@ for (const [code, e] of Object.entries(EXPECT)) {
     const { page, context, errors } = await open(w, h, code === "en" ? "?tour=west" : `?tour=west&lang=${code}`);
     const label = `${code.toUpperCase()} ${vp}`;
 
-    await check(`${label}: language, both tour cards, unfinished east tour`, async () => {
+    await check(`${label}: language and both journey cards`, async () => {
       // Home first: the same URL without ?tour shows the tour cards.
       await page.goto(`${BASE}${code === "en" ? "" : `?lang=${code}`}`, { waitUntil: "load" });
       await settle(page, 300);
@@ -68,8 +68,8 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal(await page.locator(`#langs [data-lang="${code}"]`).getAttribute("aria-current"), "true");
       assert.equal(await page.locator(".tour").count(), 2);
       assert.equal(await page.locator(".tour-west h3").innerText(), e.west);
-      assert.equal((await page.locator(".tour-east .status").innerText()).toLowerCase(), e.east.toLowerCase());
-      assert.equal(await page.locator(".tour-east [data-tour]").count(), 0, "east has no itinerary");
+      assert.match(await page.locator(".tour-east .tour-duration").innerText(), /4/);
+      assert.equal(await page.locator(".tour-east [data-tour]").count(), 1);
       const [westCard, eastCard] = await Promise.all([
         page.locator(".tour-west").boundingBox(),
         page.locator(".tour-east").boundingBox(),
@@ -108,6 +108,11 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal(new URL(page.url()).searchParams.get("lang"), code === "en" ? null : code);
       assert.equal(new URL(page.url()).searchParams.get("tour"), "west");
     });
+
+    // Keep the itinerary checks independent of failures on the collection page.
+    if (new URL(page.url()).searchParams.get("tour") !== "west") {
+      await page.goto(`${BASE}?tour=west&lang=${code}`);
+    }
 
     if (code !== "en") {
       await check(`${label}: no untranslated text (all days open)`, async () => {
@@ -366,10 +371,10 @@ for (const [vp, w, h] of [["desktop", 1440, 900], ["390", 390, 844]]) {
 // ---------- deep links ----------
 {
   const { page, context } = await open(1440, 900, "?tour=east&lang=ka");
-  await check("?tour=east&lang=ka: Georgian home page, east shown as unfinished (no route to open yet)", async () => {
+  await check("?tour=east&lang=ka opens the Georgian itinerary", async () => {
     assert.equal(await page.evaluate(() => document.documentElement.lang), "ka");
-    assert.equal((await page.locator(".tour-east .status").innerText()), "მზადდება");
-    assert.ok(await page.locator("#route").isHidden());
+    assert.ok(await page.locator("#route").isVisible());
+    assert.equal(await page.locator("#days .day").count(), 4);
   });
   await context.close();
 }

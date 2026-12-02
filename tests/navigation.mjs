@@ -48,11 +48,11 @@ async function clickLogo(page, which) {
   await page.waitForTimeout(300);
 }
 
-for (const lang of ["en", "ka", "ru"]) {
+for (const tourId of ["west", "east"]) for (const lang of ["en", "ka", "ru"]) {
   for (const [vp, width, height] of [["desktop", 1440, 900], ["phone", 390, 844]]) {
     for (const entry of ["deep link", "tour card"]) {
       for (const which of ["header", "footer"]) {
-        const name = `${lang.toUpperCase()} ${vp}, Journey via ${entry}, ${which} logo`;
+        const name = `${lang.toUpperCase()} ${vp}, ${tourId} via ${entry}, ${which} logo`;
         const context = await browser.newContext({ viewport: { width, height } });
         const page = await context.newPage();
         const errors = [];
@@ -61,15 +61,15 @@ for (const lang of ["en", "ka", "ru"]) {
         const q = lang === "en" ? "" : `lang=${lang}`;
         await check(name, async () => {
           if (entry === "deep link") {
-            await page.goto(`${BASE}?tour=west${q ? `&${q}` : ""}`, { waitUntil: "load" });
+            await page.goto(`${BASE}?tour=${tourId}${q ? `&${q}` : ""}`, { waitUntil: "load" });
           } else {
             await page.goto(`${BASE}${q ? `?${q}` : ""}`, { waitUntil: "load" });
             await page.waitForTimeout(300);
-            await page.locator(".tour-west [data-tour]").click();
+            await page.locator(`.tour-${tourId} [data-tour]`).click();
           }
-          await page.waitForTimeout(400);
+          await page.locator("#route").waitFor({ state: "visible" });
           const journey = await state(page);
-          assert.equal(journey.tour, "west", "Journey is open");
+          assert.equal(journey.tour, tourId, "Journey is open");
           assert.ok(journey.route && !journey.hero, "Journey shows the route");
 
           await clickLogo(page, which);
@@ -83,9 +83,9 @@ for (const lang of ["en", "ka", "ru"]) {
           assert.equal(home.y, 0, "at the very top");
 
           await page.goBack({ waitUntil: "load" });
-          await page.waitForTimeout(500);
+          await page.locator("#route").waitFor({ state: "visible" });
           const back = await state(page);
-          assert.equal(back.tour, "west", "Back returns to the Journey");
+          assert.equal(back.tour, tourId, "Back returns to the Journey");
           assert.ok(back.route && !back.hero, "Journey route visible after Back");
           assert.equal(back.lang, lang === "en" ? null : lang);
           assert.deepEqual(errors, []);

@@ -235,6 +235,23 @@ for (const [sid, count] of sightUse) if (count > 1) problems.push(`sight "${sid}
 if (/gelati|გელათ|гелати/i.test(westText) || D.places.gelati) problems.push("west route: Gelati is not part of the current programme");
 if (JSON.stringify(D).includes("Жахуа")) problems.push('spelling: Khatia Jakhua is "Хатия Джахуа" in Russian');
 if (west?.days?.length !== 6) problems.push("west route: must remain a six-day working route");
+const east = D.tours.find((tour) => tour.id === "east");
+const eastStops = [
+  ["tbilisi", "tbilisi"],
+  ["kardanakhi-estate", "terrace-zinobiani", "telavi", "telavi"],
+  ["telavi", "lagvani-marani", "alaverdi", "babaneuris-marani", "babaneuris-marani"],
+  ["brotseula-winery", "tbilisi"],
+];
+if (JSON.stringify(east?.days.map((day) => day.activities.map((item) => item.place))) !== JSON.stringify(eastStops)) {
+  problems.push("east route: expected Manana’s four-day stop sequence");
+}
+const eastStays = east?.days.flatMap((day) => day.activities.filter((item) => item.type === "stay").map((item) => [day.n, item.place, item.status]));
+if (JSON.stringify(eastStays) !== JSON.stringify([[1, "tbilisi", "draft"], [2, "telavi", "draft"], [3, "babaneuris-marani", "to-confirm"]])) {
+  problems.push("east route: overnight stops or availability changed");
+}
+if (east?.days.flatMap((day) => day.activities).filter((item) => item.type === "wine").length !== 5) {
+  problems.push("east route: expected five host visits");
+}
 if (!/^https:\/\/app\.clavelo\.cc\/\?share=[a-f0-9]{64}$/.test(west?.clavelo?.url || "")) {
   problems.push("west route: expected the verified public Clavelo share URL");
 }

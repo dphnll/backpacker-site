@@ -593,6 +593,12 @@
     }
 
     $("#route-title").textContent = L(tour.title);
+    const coverPlace = DATA.places[tour.coverPlace];
+    const coverImage = $(".route-cover img");
+    const coverSrc = coverPlace?.photo || "./assets/hosts/chkhavalley-table.jpg";
+    if (coverImage.getAttribute("src") !== coverSrc) coverImage.src = coverSrc;
+    $("#route-summary").textContent = tour.showSummary ? L(tour.summary) : "";
+    $("#route-summary").hidden = !tour.showSummary;
     $("#claveloPreview").innerHTML = renderClaveloPreview();
     $("#days").innerHTML = renderDays(keep ? keep.openDays : OPEN_BY_DEFAULT);
     syncToggleAll();
@@ -1038,7 +1044,8 @@
   }
 
   // Route stops stay above the smaller sight dots that cluster around them.
-  const baseZ = (placeId) => (DATA.places[placeId]?.sight ? -500 : 0);
+  const secondarySight = (placeId) => DATA.places[placeId]?.sight && !mappedPlaces.includes(placeId);
+  const baseZ = (placeId) => (secondarySight(placeId) ? -500 : 0);
   function highlightPin(placeId) {
     for (const [id, marker] of markers) {
       marker.getElement()?.classList.toggle("is-active", id === placeId);
@@ -1146,7 +1153,7 @@
         alt: L(place.name),
         keyboard: true,
         // Route stops carry their day numbers; sights are smaller secondary dots.
-        icon: place.sight
+        icon: secondarySight(id)
           ? L_.divIcon({ className: "pin pin-sight", html: '<span class="pin-dot"></span>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] })
           : L_.divIcon({
             className: "pin",

@@ -307,34 +307,474 @@ window.WIWI_DATA = {
     },
 
     {
-      id: "east", status: "in-development", mapColor: "#C68A43", // Amber wine; hidden until an approved itinerary exists.
+      id: "east", status: "draft", mapColor: "#C68A43",
+      coverPlace: "alaverdi", showSummary: true,
       title: {
         en: "Visiting Women Winemakers · Eastern Georgia",
         ka: "ქალი მეღვინეების სტუმრად · აღმოსავლეთ საქართველო",
         ru: "В гостях у женщин-виноделов. Восточная Грузия",
       },
       region: { en: "Eastern Georgia · Kakheti", ka: "აღმოსავლეთ საქართველო · კახეთი", ru: "Восточная Грузия · Кахетия" },
-      tagline: null,
-      summary: {
-        en: "A journey through wine country, planned with Ketino around visits with women winemakers",
-        ka: "ქეთინოსთან ერთად ვგეგმავთ მოგზაურობას და შეხვედრებს ქალ მეღვინეებთან",
-        ru: "Вместе с Кетино планируем поездку в гости к женщинам-виноделам",
+      tagline: {
+        "en": "Four days from Tbilisi through Kakheti, with family cellars, Udi and Tushetian cooking, and a visit to Alaverdi",
+        "ka": "ოთხი დღე თბილისიდან კახეთისკენ: საოჯახო მარნები, უდიური და თუშური სამზარეულო და ალავერდის მონახულება",
+        "ru": "Четыре дня из Тбилиси по Кахетии: семейные погреба, удинская и тушинская кухня и визит в Алаверди"
       },
-      focus: ["kakheti"],
+      summary: {
+        "en": "Four days from Tbilisi through Kakheti, with family cellars, Udi and Tushetian cooking, and a visit to Alaverdi",
+        "ka": "ოთხი დღე თბილისიდან კახეთისკენ: საოჯახო მარნები, უდიური და თუშური სამზარეულო და ალავერდის მონახულება",
+        "ru": "Четыре дня из Тбилиси по Кахетии: семейные погреба, удинская и тушинская кухня и визит в Алаверди"
+      },
+      focus: [
+        "kakheti",
+        "tbilisi-mtskheta",
+        "kvemo-kartli"
+      ],
       facts: [
-        { label: { en: "Route in preparation", ka: "მარშრუტი მზადდება", ru: "Маршрут готовится" } },
-        { label: { en: "No itinerary published", ka: "პროგრამა ჯერ არ გამოქვეყნებულა", ru: "Программа ещё не опубликована" } },
+        {
+          "label": {
+            "en": "4-day working route",
+            "ka": "4-დღიანი სამუშაო მარშრუტი",
+            "ru": "Рабочий маршрут на 4 дня"
+          }
+        }
       ],
       author: null,
-      openQuestions: [{
-        id: "east-route", title: { en: "Kakheti route", ka: "კახეთის მარშრუტი", ru: "Маршрут по Кахетии" },
-        text: { en: "Manana and Ketino will agree wineries, hosts and logistics before a draft exists.", ka: "მანანა და ქეთინო სამუშაო ვერსიის შექმნამდე შეათანხმებენ მარნებს, მასპინძლებსა და ლოგისტიკას.", ru: "Манана и Кетино согласуют винодельни, хозяев и логистику до появления черновика." },
-      }],
-      days: [],
+      openQuestions: [],
+      days: [
+        {
+          "n": 1,
+          "title": {
+            "en": "Arrival in Tbilisi",
+            "ka": "ჩამოსვლა თბილისში",
+            "ru": "Прибытие в Тбилиси"
+          },
+          "route": {
+            "en": "Arrival, check-in and rest",
+            "ka": "ჩამოსვლა, განთავსება და დასვენება",
+            "ru": "Прибытие, размещение и отдых"
+          },
+          "activities": [
+            {
+              "id": "east-arrival",
+              "type": "transport",
+              "place": "tbilisi",
+              "title": {
+                "en": "Arrival in Tbilisi",
+                "ka": "ჩამოსვლა თბილისში",
+                "ru": "Прибытие в Тбилиси"
+              },
+              "status": "draft"
+            },
+            {
+              "id": "east-tbilisi-stay",
+              "type": "stay",
+              "place": "tbilisi",
+              "title": {
+                "en": "Hotel check-in and rest",
+                "ka": "სასტუმროში განთავსება და დასვენება",
+                "ru": "Размещение в отеле и отдых"
+              },
+              "status": "draft"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": {
+            "en": "Across the Alazani Valley",
+            "ka": "ალაზნის ველის გავლით",
+            "ru": "Через Алазанскую долину"
+          },
+          "route": {
+            "en": "Tbilisi → Kardanakhi → Zinobiani → Telavi",
+            "ka": "თბილისი → კარდენახი → ზინობიანი → თელავი",
+            "ru": "Тбилиси → Карданахи → Зинобиани → Телави"
+          },
+          "activities": [
+            {
+              "id": "east-kardanakhi-estate",
+              "type": "wine",
+              "place": "kardanakhi-estate",
+              "title": {"en":"Kardanakhi Estate","ka":"კარდანახის მამული","ru":"Карданахское поместье"},
+              "status": "draft",
+              "people": [
+                "kardanakhi-estate"
+              ]
+            },
+            {
+              "id": "east-terrace-zinobiani",
+              "type": "wine",
+              "place": "terrace-zinobiani",
+              "title": {"en":"Terrace Zinobiani","ka":"ზინობიანის ტერასა","ru":"Терраса Зинобиани"},
+              "status": "draft",
+              "people": [
+                "terrace-zinobiani"
+              ],
+              "food": {
+                "en": "Udi cooking and conversation with Ana",
+                "ka": "უდიური სამზარეულო და საუბარი ანასთან",
+                "ru": "Удинская кухня и разговор с Аной"
+              }
+            },
+            {
+              "id": "east-telavi-transfer",
+              "type": "transport",
+              "place": "telavi",
+              "title": {
+                "en": "Continue to Telavi",
+                "ka": "გზა თელავისკენ",
+                "ru": "Переезд в Телави"
+              },
+              "status": "draft"
+            },
+            {
+              "id": "east-telavi-stay",
+              "type": "stay",
+              "place": "telavi",
+              "title": {
+                "en": "Overnight in Telavi",
+                "ka": "ღამისთევა თელავში",
+                "ru": "Ночёвка в Телави"
+              },
+              "status": "draft"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": {
+            "en": "Cellars and Alaverdi",
+            "ka": "მარნები და ალავერდი",
+            "ru": "Винодельни и Алаверди"
+          },
+          "route": {
+            "en": "Telavi → Akhmeta → Alaverdi → Babaneuri",
+            "ka": "თელავი → ახმეტა → ალავერდი → ბაბანეური",
+            "ru": "Телави → Ахмета → Алаверди → Бабанеури"
+          },
+          "activities": [
+            {
+              "id": "east-telavi-walk",
+              "type": "excursion",
+              "place": "telavi",
+              "title": {
+                "en": "Explore Telavi",
+                "ka": "გასეირნება თელავში",
+                "ru": "Прогулка по Телави"
+              },
+              "status": "draft",
+              "sights": [
+                "batonis-tsikhe"
+              ],
+              "sightNote": {
+                "en": "Suggested stop, if time allows",
+                "ka": "შესაძლო გაჩერება, თუ დრო იქნება",
+                "ru": "Возможная остановка, если позволит время"
+              }
+            },
+            {
+              "id": "east-lagvani-marani",
+              "type": "wine",
+              "place": "lagvani-marani",
+              "title": {
+                "en": "Lagvani Marani",
+                "ka": "მარანი ლაგვანი",
+                "ru": "Марани Лагвани"
+              },
+              "status": "draft",
+              "people": [
+                "lagvani-marani"
+              ],
+              "food": {
+                "en": "Traditional Tushetian cooking",
+                "ka": "ტრადიციული თუშური სამზარეულო",
+                "ru": "Традиционная тушинская кухня"
+              },
+              "wine": {
+                "en": "Local grape for the visit to be confirmed",
+                "ka": "ვიზიტისთვის შერჩეული ადგილობრივი ჯიში დასაზუსტებელია",
+                "ru": "Местный сорт для знакомства уточняется"
+              }
+            },
+            {
+              "id": "east-alaverdi",
+              "type": "excursion",
+              "place": "alaverdi",
+              "title": {
+                "en": "Alaverdi Monastery",
+                "ka": "ალავერდის მონასტერი",
+                "ru": "Монастырь Алаверди"
+              },
+              "status": "draft",
+              "sights": [
+                "alaverdi"
+              ]
+            },
+            {
+              "id": "east-babaneuris-marani",
+              "type": "wine",
+              "place": "babaneuris-marani",
+              "title": {"en":"Babaneuris Marani","ka":"ბაბანეურის მარანი","ru":"Марани Бабанеури"},
+              "status": "draft",
+              "people": [
+                "babaneuris-marani"
+              ]
+            },
+            {
+              "id": "east-babaneuri-stay",
+              "type": "stay",
+              "place": "babaneuris-marani",
+              "title": {
+                "en": "Overnight at Babaneuris Marani",
+                "ka": "ღამისთევა ბაბანეურის მარანში",
+                "ru": "Ночёвка в Марани Бабанеури"
+              },
+              "status": "to-confirm",
+              "summary": {
+                "en": "Subject to availability",
+                "ka": "თავისუფალი ადგილების მიხედვით",
+                "ru": "При наличии мест"
+              }
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": {
+            "en": "Brotseula and Tbilisi",
+            "ka": "ბროწეულა და თბილისი",
+            "ru": "Броцеула и Тбилиси"
+          },
+          "route": {
+            "en": "Babaneuri → Brotseula → Tbilisi",
+            "ka": "ბაბანეური → ბროწეულა → თბილისი",
+            "ru": "Бабанеури → Броцеула → Тбилиси"
+          },
+          "activities": [
+            {
+              "id": "east-brotseula-winery",
+              "type": "wine",
+              "place": "brotseula-winery",
+              "title": {
+                "en": "Winery in Brotseula",
+                "ka": "მარანი ბროწეულაში",
+                "ru": "Винодельня в Броцеуле"
+              },
+              "status": "to-confirm",
+              "people": [
+                "brotseula-winery"
+              ]
+            },
+            {
+              "id": "east-return",
+              "type": "transport",
+              "place": "tbilisi",
+              "title": {
+                "en": "Return to Tbilisi",
+                "ka": "დაბრუნება თბილისში",
+                "ru": "Возвращение в Тбилиси"
+              },
+              "status": "draft"
+            }
+          ]
+        }
+      ],
     },
   ],
 
   places: {
+    "kardanakhi-estate": {
+      "name": {"en":"Kardanakhi Estate","ka":"კარდანახის მამული","ru":"Карданахское поместье"},
+      "region": "kakheti",
+      "description": {
+        "en": "Nina’s family makes qvevri wines in a nineteenth-century cellar",
+        "ka": "ნინას ოჯახი XIX საუკუნის მარანში ქვევრის ღვინოს ამზადებს",
+        "ru": "Семья Нины делает вина в квеври в погребе XIX века"
+      },
+      "locationLabel": {
+        "en": "Kardanakhi, Gurjaani · approximate",
+        "ka": "კარდენახი, გურჯაანი · დაახლოებით",
+        "ru": "Карданахи, Гурджаани · приблизительно"
+      },
+      "coord": [
+        41.672,
+        45.887
+      ]
+    },
+    "terrace-zinobiani": {
+      "name": {"en":"Terrace Zinobiani","ka":"ზინობიანის ტერასა","ru":"Терраса Зинобиани"},
+      "region": "kakheti",
+      "description": {
+        "en": "At her family table, Ana shares the stories and cooking of Zinobiani’s Udi community",
+        "ka": "ანა საოჯახო სუფრასთან ზინობიანის უდიების ისტორიასა და სამზარეულოს გვაცნობს",
+        "ru": "За семейным столом Ана знакомит гостей с историей и кухней удинской общины Зинобиани"
+      },
+      "locationLabel": {
+        "en": "Zinobiani, Kvareli · approximate",
+        "ka": "ზინობიანი, ყვარელი · დაახლოებით",
+        "ru": "Зинобиани, Кварели · приблизительно"
+      },
+      "coord": [
+        41.897,
+        45.933
+      ]
+    },
+    "lagvani-marani": {
+      "name": {
+        "en": "Lagvani Marani",
+        "ka": "მარანი ლაგვანი",
+        "ru": "Марани Лагвани"
+      },
+      "region": "kakheti",
+      "description": {
+        "en": "Sanata started her cellar in Akhmeta with grapes from the family vineyards",
+        "ka": "სანათამ ახმეტაში მარანი ოჯახის ვენახების საფუძველზე შექმნა",
+        "ru": "Саната открыла погреб в Ахмете, опираясь на семейные виноградники"
+      },
+      "locationLabel": {
+        "en": "Akhmeta · approximate",
+        "ka": "ახმეტა · დაახლოებით",
+        "ru": "Ахмета · приблизительно"
+      },
+      "coord": [
+        42.0353,
+        45.2044
+      ]
+    },
+    "babaneuris-marani": {
+      "name": {"en":"Babaneuris Marani","ka":"ბაბანეურის მარანი","ru":"Марани Бабанеури"},
+      "region": "kakheti",
+      "description": {
+        "en": "Qvevri wines and a small hotel among the family vineyards at the foot of the Caucasus",
+        "ka": "ქვევრის ღვინო და პატარა სასტუმრო საოჯახო ვენახებში, კავკასიონის ძირში",
+        "ru": "Вина из квеври и небольшой отель среди семейных виноградников у подножия Кавказа"
+      },
+      "locationLabel": {
+        "en": "Babaneuri, Akhmeta",
+        "ka": "ბაბანეური, ახმეტა",
+        "ru": "Бабанеури, Ахмета"
+      },
+      "coord": [
+        42.08425,
+        45.37684
+      ]
+    },
+    "brotseula-winery": {
+      "name": {
+        "en": "Winery in Brotseula",
+        "ka": "მარანი ბროწეულაში",
+        "ru": "Винодельня в Броцеуле"
+      },
+      "region": "kvemo-kartli",
+      "description": {
+        "en": "A proposed cellar visit on the way back to Tbilisi",
+        "ka": "თბილისისკენ დაბრუნებისას მარანში სტუმრობა იგეგმება",
+        "ru": "Возможный визит в винный погреб по дороге в Тбилиси"
+      },
+      "locationLabel": {
+        "en": "Brotseula, near Martkopi · approximate",
+        "ka": "ბროწეულა, მარტყოფთან · დაახლოებით",
+        "ru": "Броцеула, рядом с Марткопи · приблизительно"
+      },
+      "coord": [
+        41.714,
+        45.0204
+      ]
+    },
+    telavi: {
+      "name": {
+        "en": "Telavi",
+        "ka": "თელავი",
+        "ru": "Телави"
+      },
+      "region": "kakheti",
+      "description": {
+        "en": "A Kakhetian town overlooking the Alazani Valley",
+        "ka": "კახეთის ქალაქი ალაზნის ველის ხედით",
+        "ru": "Кахетинский город с видом на Алазанскую долину"
+      },
+      "coord": [
+        41.919,
+        45.474
+      ],
+      "locationLabel": {
+        "en": "Telavi",
+        "ka": "თელავი",
+        "ru": "Телави"
+      }
+    },
+    "batonis-tsikhe": {
+      "name": {
+        "en": "Batonis Tsikhe",
+        "ka": "ბატონის ციხე",
+        "ru": "Батонис-цихе"
+      },
+      "region": "kakheti",
+      "description": {
+        "en": "The old royal citadel stands in the centre of Telavi. Its walls enclose the palace associated with King Erekle II and the city's history museum. The fortress is an easy landmark for a walk through central Telavi, with streets and squares to explore nearby. A visit to the museum is an option for this walk and depends on opening hours and the time available.",
+        "ka": "ძველი სამეფო ციხე თელავის ცენტრში დგას. მის კედლებში ერეკლე II-სთან დაკავშირებული სასახლე და ქალაქის ისტორიული მუზეუმია. ციხიდან ადვილად შეიძლება ცენტრალურ ქუჩებსა და მოედნებზე გასეირნება. მუზეუმში შესვლა სამუშაო საათებსა და დროზეა დამოკიდებული.",
+        "ru": "Старая царская крепость стоит в центре Телави. За её стенами находятся дворец, связанный с Ираклием II, и городской исторический музей. От крепости удобно начать прогулку по центральным улицам и площадям. В музей можно зайти, если он открыт и хватит времени."
+      },
+      "coord": [
+        41.9185,
+        45.476
+      ],
+      "locationLabel": {
+        "en": "Batonis Tsikhe",
+        "ka": "ბატონის ციხე",
+        "ru": "Батонис-цихе"
+      },
+      "mapPlace": "telavi",
+      "sight": true,
+      "summary": {
+        "en": "The old royal citadel",
+        "ka": "ძველი სამეფო ციხე",
+        "ru": "Старая царская крепость"
+      },
+      "photo": "./assets/places/telavi-fortress.webp",
+      "photoCredit": {
+        "author": "shankar s.",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Remains_of_the_old_fortress_at_Telavi_(31134073816).jpg"
+      }
+    },
+    alaverdi: {
+      "name": {
+        "en": "Alaverdi Monastery",
+        "ka": "ალავერდის მონასტერი",
+        "ru": "Монастырь Алаверди"
+      },
+      "region": "kakheti",
+      "description": {
+        "en": "Alaverdi stands in the Alazani Valley below the Greater Caucasus. The monastery traces its origins to the sixth century and to Joseph of Alaverdi, one of the Thirteen Assyrian Fathers. The cathedral of St George that stands here today was built in the eleventh century. Its tall stone silhouette is visible above the surrounding plain, with the mountains forming the backdrop to the enclosure.",
+        "ka": "ალავერდი ალაზნის ველზე, კავკასიონის ძირში დგას. მონასტრის დაარსება VI საუკუნესა და ცამეტ ასურელ მამათაგან ერთ-ერთს, იოსებ ალავერდელს უკავშირდება. დღევანდელი წმინდა გიორგის ტაძარი XI საუკუნეში აშენდა.",
+        "ru": "Алаверди стоит в Алазанской долине у подножия Большого Кавказа. Основание монастыря относят к VI веку и связывают с Иосифом Алавердским, одним из тринадцати ассирийских отцов. Нынешний собор Святого Георгия построен в XI веке."
+      },
+      "coord": [
+        42.0325,
+        45.3771
+      ],
+      "locationLabel": {
+        "en": "Alaverdi Monastery",
+        "ka": "ალავერდის მონასტერი",
+        "ru": "Монастырь Алаверди"
+      },
+      "sight": true,
+      "summary": {
+        "en": "An eleventh-century cathedral",
+        "ka": "XI საუკუნის საკათედრო ტაძარი",
+        "ru": "Собор XI века"
+      },
+      "photo": "./assets/places/alaverdi.webp",
+      "photoCredit": {
+        "author": "Vladimir Pankratov",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Alaverdi_Monastery.jpg"
+      }
+    },
     batumi: {
       heroLabel: "left", name: { en: "Batumi", ka: "ბათუმი", ru: "Батуми" }, region: "adjara",
       description: { en: "Black Sea city and the first base of the journey.", ka: "შავი ზღვის ქალაქი და მოგზაურობის პირველი ბაზა.", ru: "Черноморский город и первая база путешествия." },
@@ -641,6 +1081,202 @@ window.WIWI_DATA = {
   },
 
   people: {
+    "kardanakhi-estate": {
+      "name": {
+        "en": "Nina Kochiashvili",
+        "ka": "ნინა ქოჩიაშვილი",
+        "ru": "Нина Кочиашвили"
+      },
+      "business": {"en":"Kardanakhi Estate","ka":"კარდანახის მამული","ru":"Карданахское поместье"},
+      "location": {
+        "en": "Kardanakhi, Gurjaani · approximate",
+        "ka": "კარდენახი, გურჯაანი · დაახლოებით",
+        "ru": "Карданахи, Гурджаани · приблизительно"
+      },
+      "region": "kakheti",
+      "role": {
+        "en": "Host",
+        "ka": "მასპინძელი",
+        "ru": "Хозяйка"
+      },
+      "status": "draft",
+      "story": {
+        "en": "Nina Kochiashvili’s family is reviving winemaking at an old estate in Kardanakhi. In its nineteenth-century cellar they make qvevri wines under the Kardanakhi Estate and Blackbird labels.\n\nThe cellar is a good place to hear how the family works with Kakhetian grapes and how the estate’s history informs the wines they make today.",
+        "ka": "ნინა ქოჩიაშვილის ოჯახი კარდენახის ძველ მამულში მეღვინეობის ტრადიციას აცოცხლებს. XIX საუკუნის მარანში ოჯახი ქვევრის ღვინოს „კარდანახის მამულისა“ და „შაშვის ღვინის“ სახელებით აწარმოებს.\n\nმარანში სტუმრობისას შეიძლება გაიგოთ, როგორ მუშაობს ოჯახი კახურ ჯიშებთან და როგორ აისახება მამულის ისტორია დღევანდელ ღვინოებში.",
+        "ru": "Семья Нины Кочиашвили возрождает виноделие в старом имении в Карданахи. В погребе XIX века семья делает вина в квеври под марками «Карданахское поместье» и «Блэкбёрд».\n\nВ этом погребе можно узнать, как семья работает с кахетинскими сортами винограда и как история имения отразилась в её винах."
+      },
+      "cardStory": {
+        "en": "Nina’s family makes qvevri wines in a nineteenth-century cellar",
+        "ka": "ნინას ოჯახი XIX საუკუნის მარანში ქვევრის ღვინოს ამზადებს",
+        "ru": "Семья Нины делает вина в квеври в погребе XIX века"
+      },
+      "links": {
+        "website": "https://kardanakhiestate.ge/",
+        "facebook": "https://www.facebook.com/Kardanakhiestate",
+        "wiwi": "https://www.wiwi.ge/ge/members_details/14/nina-qochiashvili"
+      },
+      "wines": {
+        "en": "Kardanakhi Estate and Blackbird qvevri wines",
+        "ka": "„კარდანახის მამულისა“ და „შაშვის ღვინის“ ქვევრის ღვინოები",
+        "ru": "Вина «Карданахское поместье» и «Блэкбёрд» из квеври"
+      }
+    },
+    "terrace-zinobiani": {
+      "name": {
+        "en": "Ana Patchikashvili",
+        "ka": "ანა ფაჩიკაშვილი",
+        "ru": "Ана Пачикашвили"
+      },
+      "business": {"en":"Terrace Zinobiani","ka":"ზინობიანის ტერასა","ru":"Терраса Зинобиани"},
+      "location": {
+        "en": "Zinobiani, Kvareli · approximate",
+        "ka": "ზინობიანი, ყვარელი · დაახლოებით",
+        "ru": "Зинобиани, Кварели · приблизительно"
+      },
+      "region": "kakheti",
+      "role": {
+        "en": "Host",
+        "ka": "მასპინძელი",
+        "ru": "Хозяйка"
+      },
+      "status": "draft",
+      "story": {
+        "en": "Ana welcomes guests to her family guesthouse in Zinobiani. Her father’s side of the family is Udi, and she shares this part of her family history with visitors through stories and the dishes she serves.\n\nIn the UN Women culinary guide, Ana describes hospitality as a chance for guests and hosts to talk. Her table offers a personal introduction to the village and its Udi culinary traditions.",
+        "ka": "ანა სტუმრებს ზინობიანში, საოჯახო სასტუმროში მასპინძლობს. მამის მხრიდან მისი ოჯახი უდიურია. ოჯახის ამ ისტორიას ანა სტუმრებს საუბრითა და სუფრაზე მიტანილი კერძებით უზიარებს.\n\nგაეროს ქალთა ორგანიზაციის კულინარიულ გზამკვლევში ანა სტუმარმასპინძლობას საუბრის შესაძლებლობად აღწერს. მის სუფრასთან სოფელსა და უდიურ კულინარიულ ტრადიციებს გაიცნობთ.",
+        "ru": "Ана принимает гостей в семейном гостевом доме в Зинобиани. По отцовской линии её семья принадлежит к удинской общине. Об этой части семейной истории Ана рассказывает за столом, где подаёт блюда удинской кухни.\n\nВ кулинарном путеводителе «ООН-женщины» Ана говорит о гостеприимстве как о возможности для разговора. За её столом можно познакомиться с селом и узнать о местных кулинарных традициях."
+      },
+      "cardStory": {
+        "en": "At her family table, Ana shares the stories and cooking of Zinobiani’s Udi community",
+        "ka": "ანა საოჯახო სუფრასთან ზინობიანის უდიების ისტორიასა და სამზარეულოს გვაცნობს",
+        "ru": "За семейным столом Ана знакомит гостей с историей и кухней удинской общины Зинобиани"
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/profile.php?id=100071057862907"
+      },
+      "note": {
+        "en": "The wine format and producer are to be confirmed",
+        "ka": "ღვინის პროგრამა და მწარმოებელი დასაზუსტებელია",
+        "ru": "Формат винной части визита и производитель уточняются"
+      }
+    },
+    "lagvani-marani": {
+      "name": {
+        "en": "Sanata Tsitsuashvili",
+        "ka": "სანათა წიწუაშვილი",
+        "ru": "Саната Цицуа́швили"
+      },
+      "business": {
+        "en": "Lagvani Marani",
+        "ka": "მარანი ლაგვანი",
+        "ru": "Марани Лагвани"
+      },
+      "location": {
+        "en": "Akhmeta · approximate",
+        "ka": "ახმეტა · დაახლოებით",
+        "ru": "Ахмета · приблизительно"
+      },
+      "region": "kakheti",
+      "role": {
+        "en": "Host",
+        "ka": "მასპინძელი",
+        "ru": "Хозяйка"
+      },
+      "status": "draft",
+      "story": {
+        "en": "Sanata founded Lagvani in Akhmeta in 2018, drawing on her family’s vineyards. The WIWI Association lists both familiar Kakhetian grapes and Mtsvivani among the cellar’s wines.\n\nThe visit is planned around Tushetian cooking and the cellar’s wines. The particular grape Manana wants to introduce during this stop is still to be confirmed.",
+        "ka": "სანათამ „ლაგვანი“ 2018 წელს ახმეტაში დააარსა. საწყისი მისთვის ოჯახის ვენახები იყო. WIWI-ის პროფილში მარნის ღვინოებს შორის ცნობილი კახური ჯიშებიცაა და მცვივანიც.\n\nვიზიტი თუშურ სამზარეულოსა და მარნის ღვინოებს დაეთმობა. რომელი ჯიშის გაცნობას გვთავაზობს მანანა ამ სტუმრობისას, ჯერ დასაზუსტებელია.",
+        "ru": "Саната основала «Лагвани» в Ахмете в 2018 году. Отправной точкой стали семейные виноградники. В профиле WIWI среди вин хозяйства указаны как известные кахетинские сорта, так и мцвивани.\n\nВ программе визита — тушинская кухня и вина погреба. Какой именно сорт Манана предлагает представить гостям, ещё предстоит уточнить."
+      },
+      "cardStory": {
+        "en": "Sanata started her cellar in Akhmeta with grapes from the family vineyards",
+        "ka": "სანათამ ახმეტაში მარანი ოჯახის ვენახების საფუძველზე შექმნა",
+        "ru": "Саната открыла погреб в Ахмете, опираясь на семейные виноградники"
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/lagvani.marani",
+        "wiwi": "https://www.wiwi.ge/public/en/members_details/28/sanata-tsitsuashvili"
+      },
+      "wines": {
+        "en": "Rkatsiteli, Kakheti Mtsvane, Saperavi, Kisi, Khikhvi and Mtsvivani",
+        "ka": "რქაწითელი, კახური მწვანე, საფერავი, ქისი, ხიხვი და მცვივანი",
+        "ru": "Ркацители, кахури мцване, саперави, киси, хихви и мцвивани"
+      }
+    },
+    "babaneuris-marani": {
+      "name": {
+        "en": "Nino Ninua",
+        "ka": "ნინო ნინუა",
+        "ru": "Нино Нинуа"
+      },
+      "business": {"en":"Babaneuris Marani","ka":"ბაბანეურის მარანი","ru":"Марани Бабанеури"},
+      "location": {
+        "en": "Babaneuri, Akhmeta",
+        "ka": "ბაბანეური, ახმეტა",
+        "ru": "Бабанеури, Ахмета"
+      },
+      "region": "kakheti",
+      "role": {
+        "en": "Host",
+        "ka": "მასპინძელი",
+        "ru": "Хозяйка"
+      },
+      "status": "draft",
+      "story": {
+        "en": "Nino Ninua presents Babaneuris Marani through the WIWI Association. The Idoidze family began buying land on the slopes of Babaneuri in 2004. Today the vineyards surround a cellar and a small hotel at the foot of the Caucasus.\n\nThe winery makes qvevri wines from grapes grown beside the property. The programme ends here on the third day, with an overnight stay subject to availability.",
+        "ka": "ნინო ნინუა WIWI-ის ასოციაციაში „ბაბანეურის მარანს“ წარადგენს. იდოიძეების ოჯახმა ბაბანეურის ფერდობზე მიწის შეძენა 2004 წელს დაიწყო. დღეს კავკასიონის ძირში ვენახები მარანსა და პატარა სასტუმროს აკრავს.\n\nმარანი ქვევრის ღვინოს იქვე მოყვანილი ყურძნისგან ამზადებს. მესამე დღე აქ დასრულდება. ღამისთევა თავისუფალი ადგილების არსებობაზეა დამოკიდებული.",
+        "ru": "Нино Нинуа представляет Марани Бабанеури в ассоциации WIWI. Семья Идоидзе начала приобретать землю на склоне в Бабанеури в 2004 году. Сегодня у подножия Кавказа виноградники окружают погреб и небольшой отель.\n\nВина делают в квеври из винограда, который растёт рядом с хозяйством. Здесь заканчивается третий день, ночёвка зависит от наличия мест."
+      },
+      "cardStory": {
+        "en": "Qvevri wines and a small hotel among the family vineyards at the foot of the Caucasus",
+        "ka": "ქვევრის ღვინო და პატარა სასტუმრო საოჯახო ვენახებში, კავკასიონის ძირში",
+        "ru": "Вина из квеври и небольшой отель среди семейных виноградников у подножия Кавказа"
+      },
+      "links": {
+        "website": "https://www.babaneuri.com/",
+        "facebook": "https://www.facebook.com/BabaneurisMarani",
+        "wiwi": "https://www.wiwi.ge/ge/members_details/25/nino-ninua"
+      },
+      "wines": {
+        "en": "Saperavi, Mtsvane, Kisi and Rkatsiteli",
+        "ka": "საფერავი, მწვანე, ქისი და რქაწითელი",
+        "ru": "Саперави, мцване, киси и ркацители"
+      }
+    },
+    "brotseula-winery": {
+      "name": {
+        "en": "Host to be confirmed",
+        "ka": "მასპინძელი დასაზუსტებელია",
+        "ru": "Хозяйку уточняем"
+      },
+      "business": {
+        "en": "Winery in Brotseula",
+        "ka": "მარანი ბროწეულაში",
+        "ru": "Винодельня в Броцеуле"
+      },
+      "location": {
+        "en": "Brotseula, near Martkopi · approximate",
+        "ka": "ბროწეულა, მარტყოფთან · დაახლოებით",
+        "ru": "Броцеула, рядом с Марткопи · приблизительно"
+      },
+      "region": "kvemo-kartli",
+      "role": {
+        "en": "Host",
+        "ka": "მასპინძელი",
+        "ru": "Хозяйка"
+      },
+      "status": "to-confirm",
+      "story": {
+        "en": "The working itinerary includes a cellar visit in Brotseula on the way back to Tbilisi. The WIWI Association lists Château Demi in this locality and names Guliko Panchulidze as its founder. The host name in our itinerary differs, so the winery and host for this visit need confirmation.",
+        "ka": "სამუშაო მარშრუტში თბილისისკენ დაბრუნებისას ბროწეულაში ერთ მარანს ვესტუმრებით. WIWI-ის ასოციაცია ამ ადგილას „შატო დემი“-ს ასახელებს, დამფუძნებლად კი გულიკო ფანჩულიძეს უთითებს. ჩვენს პროგრამაში სხვა სახელია, ამიტომ მარანიც და მასპინძელიც დასაზუსტებელია.",
+        "ru": "На обратном пути в Тбилиси запланирован визит в винный погреб в Броцеуле. В этом посёлке ассоциация WIWI указывает «Шато Деми» и называет его основательницей Гулико Панчулидзе. В программе указано другое имя, поэтому винодельню и хозяйку визита ещё нужно подтвердить."
+      },
+      "cardStory": {
+        "en": "A proposed cellar visit on the way back to Tbilisi",
+        "ka": "თბილისისკენ დაბრუნებისას მარანში სტუმრობა იგეგმება",
+        "ru": "Возможный визит в винный погреб по дороге в Тбилиси"
+      },
+      "links": {}
+    },
     "maka-tedoradze": {
       "name": {
         "en": "Maka Tedoradze",
