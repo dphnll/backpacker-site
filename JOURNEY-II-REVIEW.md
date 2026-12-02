@@ -38,4 +38,4 @@ The published profile media are listed in the asset ledger. For UVAMO!, confirm 
 
 ## Clavelo handoff
 
-The existing Eastern QR share is still the four-day itinerary. Clavelo recovered that exact link in the existing trip’s share settings and the budget checkbox was off. The trip editor exposes calendar start/end dates but no way to add a numbered day to this existing undated trip. The website preview leaves the Eastern Clavelo button hidden until the public link is verified against this five-day programme.
+The Eastern website button opens the [five-day Clavelo programme](https://app.clavelo.cc/?share=cac4f0885ff23f5b3b2a5136eedca2eca00d8e32f54f3daf4094371afebd0a90). The public share was verified without sign-in: five numbered days, 19 cards and the budget hidden. The existing presentation QR still links to the earlier four-day programme. Clavelo’s editor does not expose a way to extend an existing undated trip, so the five-day programme has its own public link.

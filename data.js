@@ -309,6 +309,7 @@ window.WIWI_DATA = {
     {
       id: "east", status: "draft", mapColor: "#C68A43",
       coverPlace: "alaverdi", showSummary: true,
+      clavelo: { url: "https://app.clavelo.cc/?share=cac4f0885ff23f5b3b2a5136eedca2eca00d8e32f54f3daf4094371afebd0a90" },
       title: {
         en: "Visiting Women Winemakers · Eastern Georgia",
         ka: "ქალი მეღვინეების სტუმრად · აღმოსავლეთ საქართველო",
