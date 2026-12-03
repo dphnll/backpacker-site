@@ -1421,7 +1421,7 @@ window.WIWI_DATA = {
     },
     "babaneuris-marani": {
       uvamo: {
-        set: "https://app.uvamo.cc/tasting/113f2bfb-cd3b-431e-b413-2a78b374a8bc",
+        set: "https://app.uvamo.cc/tasting/f2ef08e8-4d9b-4192-950a-9d775ca824a5",
         wines: [
           {
             name: "Saperavi",
@@ -1430,16 +1430,18 @@ window.WIWI_DATA = {
             type: {"en":"Red","ka":"წითელი","ru":"Красное"},
             grapes: {"en":"Saperavi","ka":"საფერავი","ru":"саперави"},
             description: {"en":"Made in qvevri from grapes grown next to the winery in Babaneuri.","ka":"ბაბანეურში, მარნის გვერდით მოყვანილი ყურძნისგან ქვევრში დამზადებული ღვინო.","ru":"Вино из винограда с участков рядом с винодельней Бабанеури, сделанное в квеври."},
-            url: "https://app.uvamo.cc/tasting/113f2bfb-cd3b-431e-b413-2a78b374a8bc/wine/0",
+            url: "https://app.uvamo.cc/tasting/f2ef08e8-4d9b-4192-950a-9d775ca824a5/wine/0",
           },
           {
             name: "Mtsvane",
             producer: "Babaneuris Marani",
+            vintage: "2022",
+            type: {"en":"Dry amber","ka":"მშრალი ქარვისფერი","ru":"Сухое янтарное"},
             grapes: {"en":"Mtsvane","ka":"მწვანე","ru":"мцване"},
             description: {"en":"Made in qvevri from grapes grown next to the winery in Babaneuri.","ka":"ბაბანეურში, მარნის გვერდით მოყვანილი ყურძნისგან ქვევრში დამზადებული ღვინო.","ru":"Вино из винограда с участков рядом с винодельней Бабанеури, сделанное в квеври."},
             image: "./assets/wines/babaneuri-mtsvane.webp",
             imageAlt: {"en":"Babaneuris Marani Mtsvane label, 2022","ka":"ბაბანეურის მარნის მწვანეს ეტიკეტი, 2022","ru":"Этикетка мцване Марани Бабанеури, 2022"},
-            url: "https://app.uvamo.cc/tasting/113f2bfb-cd3b-431e-b413-2a78b374a8bc/wine/1",
+            url: "https://app.uvamo.cc/tasting/f2ef08e8-4d9b-4192-950a-9d775ca824a5/wine/1",
           },
           {
             name: "Kisi",
@@ -1448,16 +1450,18 @@ window.WIWI_DATA = {
             description: {"en":"Made in qvevri from grapes grown next to the winery in Babaneuri.","ka":"ბაბანეურში, მარნის გვერდით მოყვანილი ყურძნისგან ქვევრში დამზადებული ღვინო.","ru":"Вино из винограда с участков рядом с винодельней Бабанеури, сделанное в квеври."},
             image: "./assets/wines/babaneuri-kisi.webp",
             imageAlt: {"en":"Babaneuris Marani Kisi label","ka":"ბაბანეურის მარნის ქისის ეტიკეტი","ru":"Этикетка киси Марани Бабанеури"},
-            url: "https://app.uvamo.cc/tasting/113f2bfb-cd3b-431e-b413-2a78b374a8bc/wine/2",
+            url: "https://app.uvamo.cc/tasting/f2ef08e8-4d9b-4192-950a-9d775ca824a5/wine/2",
           },
           {
             name: "Rkatsiteli",
             producer: "Babaneuris Marani",
+            vintage: "2018",
+            type: {"en":"Dry amber","ka":"მშრალი ქარვისფერი","ru":"Сухое янтарное"},
             grapes: {"en":"Rkatsiteli","ka":"რქაწითელი","ru":"ркацители"},
             description: {"en":"Made in qvevri from grapes grown next to the winery in Babaneuri.","ka":"ბაბანეურში, მარნის გვერდით მოყვანილი ყურძნისგან ქვევრში დამზადებული ღვინო.","ru":"Вино из винограда с участков рядом с винодельней Бабанеури, сделанное в квеври."},
             image: "./assets/wines/babaneuri-rkatsiteli.webp",
             imageAlt: {"en":"Babaneuris Marani Rkatsiteli label, 2018","ka":"ბაბანეურის მარნის რქაწითლის ეტიკეტი, 2018","ru":"Этикетка ркацители Марани Бабанеури, 2018"},
-            url: "https://app.uvamo.cc/tasting/113f2bfb-cd3b-431e-b413-2a78b374a8bc/wine/3",
+            url: "https://app.uvamo.cc/tasting/f2ef08e8-4d9b-4192-950a-9d775ca824a5/wine/3",
           },
         ],
       },
@@ -1509,7 +1513,7 @@ window.WIWI_DATA = {
     },
     "brotseula-winery": {
       uvamo: {
-        set: "https://app.uvamo.cc/tasting/f4dfef39-95bf-4212-acb3-d8d41f3049dd",
+        set: "https://app.uvamo.cc/tasting/ae7b9aa4-7b94-44b6-b32b-f0ef4d7b6065",
         wines: [
           {
             name: "Chinuri",
@@ -1519,7 +1523,7 @@ window.WIWI_DATA = {
             description: {"en":"The bottle identifies a dry Chinuri. The producer’s display describes roughly 40 days of skin contact.","ka":"ეტიკეტზე მშრალი ჩინურია მითითებული. მარნის წარწერის მიხედვით, კანთან შეხება დაახლოებით 40 დღეს გაგრძელდა.","ru":"На этикетке указано сухое чинури. Стенд винодельни указывает около 40 дней контакта с кожицей."},
             image: "./assets/wines/demi-chinuri.webp",
             imageAlt: {"en":"Demi’s Marani Chinuri label","ka":"დემის მარნის ჩინურის ეტიკეტი","ru":"Этикетка чинури Марани Деми"},
-            url: "https://app.uvamo.cc/tasting/f4dfef39-95bf-4212-acb3-d8d41f3049dd/wine/0",
+            url: "https://app.uvamo.cc/tasting/ae7b9aa4-7b94-44b6-b32b-f0ef4d7b6065/wine/0",
           },
           {
             name: "Tavkveri",
@@ -1530,7 +1534,7 @@ window.WIWI_DATA = {
             description: {"en":"The 2018 dry Tavkveri shown by Demi’s Winery on its tasting stand.","ka":"დემის მარნის სადეგუსტაციო სტენდზე წარმოდგენილი 2018 წლის მშრალი თავკვერი.","ru":"Сухое тавквери урожая 2018 года со стенда винодельни Деми."},
             image: "./assets/wines/demi-tavkveri-2018.webp",
             imageAlt: {"en":"Demi’s Marani Tavkveri label, 2018","ka":"დემის მარნის თავკვერის ეტიკეტი, 2018","ru":"Этикетка тавквери Марани Деми, 2018"},
-            url: "https://app.uvamo.cc/tasting/f4dfef39-95bf-4212-acb3-d8d41f3049dd/wine/1",
+            url: "https://app.uvamo.cc/tasting/ae7b9aa4-7b94-44b6-b32b-f0ef4d7b6065/wine/1",
           },
           {
             name: "Saperavi",
@@ -1541,7 +1545,7 @@ window.WIWI_DATA = {
             description: {"en":"A dry Saperavi from Khashmi, documented by the winery’s bottle label and tasting stand.","ka":"ხაშმის მშრალი საფერავი, რომელიც ეტიკეტითა და მარნის სტენდის წარწერით დასტურდება.","ru":"Сухое саперави из Хашми, подтверждённое этикеткой и стендом винодельни."},
             image: "./assets/wines/demi-saperavi-2017.webp",
             imageAlt: {"en":"Demi’s Marani Saperavi label, 2017","ka":"დემის მარნის საფერავის ეტიკეტი, 2017","ru":"Этикетка саперави Марани Деми, 2017"},
-            url: "https://app.uvamo.cc/tasting/f4dfef39-95bf-4212-acb3-d8d41f3049dd/wine/2",
+            url: "https://app.uvamo.cc/tasting/ae7b9aa4-7b94-44b6-b32b-f0ef4d7b6065/wine/2",
           },
         ],
       },
@@ -1648,7 +1652,7 @@ window.WIWI_DATA = {
         "facebook": "https://www.facebook.com/profile.php?id=61556347416179"
       },
       uvamo: {
-        set: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0",
+        set: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3",
         wines: [
           {
             name: "Kisi",
@@ -1657,7 +1661,7 @@ window.WIWI_DATA = {
             type: {"en":"Dry amber","ka":"მშრალი ქარვისფერი","ru":"Сухое янтарное"},
             grapes: { en: "Kisi", ka: "ქისი", ru: "киси" },
             description: {"en":"Made with Kisi grapes harvested in Kakheti in 2024.","ka":"დამზადებულია კახეთში 2024 წელს მოკრეფილი ქისის ყურძნისგან.","ru":"Из винограда киси, собранного в Кахети в 2024 году."},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/0",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/0",
           },
           {
             name: "Tsolikouri",
@@ -1665,7 +1669,7 @@ window.WIWI_DATA = {
             type: {"en":"Dry white","ka":"მშრალი თეთრი","ru":"Сухое белое"},
             grapes: { en: "Tsolikouri", ka: "ცოლიკოური", ru: "цоликоури" },
             description: {"en":"From the family vineyard near Batumi.","ka":"ბათუმის მახლობლად მდებარე საოჯახო ვენახის ყურძნისგან.","ru":"Из винограда с семейного виноградника под Батуми."},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/1",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/1",
           },
           {
             name: "Saperavi",
@@ -1673,7 +1677,7 @@ window.WIWI_DATA = {
             type: {"en":"Dry red","ka":"მშრალი წითელი","ru":"Сухое красное"},
             grapes: { en: "Saperavi", ka: "საფერავი", ru: "саперави" },
             description: {"en":"Dry red Saperavi from the ChkhaValley family winery.","ka":"ChkhaValley-ის საოჯახო მარნის მშრალი წითელი საფერავი.","ru":"Красное сухое саперави семейной винодельни ChkhaValley."},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/2",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/2",
           },
           {
             name: "Saperavi Rosé",
@@ -1681,17 +1685,18 @@ window.WIWI_DATA = {
             type: {"en":"Dry rosé","ka":"მშრალი ვარდისფერი","ru":"Сухое розовое"},
             grapes: { en: "Saperavi", ka: "საფერავი", ru: "саперави" },
             description: {"en":"Made with Saperavi grown in Kakheti.","ka":"დამზადებულია კახეთში მოყვანილი საფერავისგან.","ru":"Из винограда саперави, выращенного в Кахети."},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/3",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/3",
           },
           {
             name: "Rkatsiteli",
             producer: "ChkhaValley Winery",
-            type: {"en":"White","ka":"თეთრი","ru":"Белое"},
+            vintage: "2025",
+            type: {"en":"Dry white","ka":"მშრალი თეთრი","ru":"Сухое белое"},
             grapes: { en: "Rkatsiteli", ka: "რქაწითელი", ru: "ркацители" },
             description: {"en":"Kakhetian Rkatsiteli fermented without skin contact using native yeasts.","ka":"კახური რქაწითელი დადუღებულია ჭაჭასთან შეხების გარეშე, ბუნებრივი საფუვრით.","ru":"Кахетинский ркацители, сброженный на диких дрожжах без контакта с кожицей."},
             image: "./assets/wines/chkha-rkatsiteli.webp",
             imageAlt: {"en":"ChkhaValley Rkatsiteli label, 2025","ka":"ChkhaValley-ის რქაწითლის ეტიკეტი, 2025","ru":"Этикетка ркацители ChkhaValley, 2025"},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/4",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/4",
           },
           {
             name: "Tvishi",
@@ -1699,17 +1704,18 @@ window.WIWI_DATA = {
             type: {"en":"Semi-sweet white","ka":"ნახევრად ტკბილი თეთრი","ru":"Полусладкое белое"},
             grapes: { en: "Tsolikouri", ka: "ცოლიკოური", ru: "цоликоури" },
             description: {"en":"An unfiltered Tvishi PDO from Tsolikouri grown near the village of Tvishi.","ka":"გაუფილტრავი ადგილწარმოშობის ღვინო ტვიში, სოფელ ტვიშთან მოყვანილი ცოლიკოურისგან.","ru":"Нефильтрованное твиши защищённого наименования из цоликоури, выращенного у села Твиши."},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/5",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/5",
           },
           {
             name: "Chkhaveri Rosé",
             producer: "ChkhaValley Winery",
-            type: {"en":"Rosé","ka":"ვარდისფერი","ru":"Розовое"},
+            vintage: "2025",
+            type: {"en":"Dry rosé","ka":"მშრალი ვარდისფერი","ru":"Сухое розовое"},
             grapes: { en: "Chkhaveri", ka: "ჩხავერი", ru: "чхавери" },
             description: {"en":"Rosé from Chkhaveri grown in the family vineyard in Adjara.","ka":"ვარდისფერი ღვინო აჭარაში საოჯახო ვენახში მოყვანილი ჩხავერისგან.","ru":"Розовое из чхавери с семейного виноградника Аджарии."},
             image: "./assets/wines/chkha-chkhaveri-rose.webp",
             imageAlt: {"en":"ChkhaValley Chkhaveri Rosé label, 2025","ka":"ChkhaValley-ის ჩხავერის ვარდისფერი ღვინის ეტიკეტი, 2025","ru":"Этикетка розового чхавери ChkhaValley, 2025"},
-            url: "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0/wine/6",
+            url: "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3/wine/6",
           },
         ],
       },

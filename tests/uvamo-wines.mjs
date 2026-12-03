@@ -48,7 +48,7 @@ try {
       page.on("pageerror", (error) => errors.push(error.message));
       await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
       await page.goto(`${base}?tour=west&lang=${lang}`, { waitUntil: "load" });
-      const realSet = "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0";
+      const realSet = "https://app.uvamo.cc/tasting/9dc4f91d-35f3-45bd-9772-3c61a5852bd3";
       const openActivity = page.locator("#activity-d2-chkhavalley .action-see-wine");
       const openProfile = page.locator('.profile-card[data-profile="maka-tedoradze"]');
       const section = page.locator("#detail .profile-uvamo");
