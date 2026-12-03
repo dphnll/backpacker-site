@@ -177,9 +177,15 @@ for (const [id, p] of Object.entries(D.people)) {
   const wineUrls = new Set();
   for (const [i, wine] of (p.uvamo?.wines || []).entries()) {
     const label = `${where} UVAMO! wine ${i + 1}`;
-    text(`${label} name`, wine.name);
+    for (const [key, value] of Object.entries({ name: wine.name, producer: wine.producer })) {
+      if (typeof value === "string" && value.trim()) continue;
+      text(`${label} ${key}`, value);
+      if (typeof value === "string" && !value.trim()) problems.push(`${label}: empty ${key}`);
+    }
     text(`${label} type`, wine.type, { optional: true });
-    if (!/^(?:19|20)\d{2}$|^NV$/.test(String(wine.vintage || ""))) problems.push(`${label}: vintage must be an exact year or NV`);
+    text(`${label} grapes`, wine.grapes, { optional: true });
+    text(`${label} description`, wine.description, { optional: true });
+    if (wine.vintage != null && !/^(?:19|20)\d{2}$|^NV$/.test(String(wine.vintage))) problems.push(`${label}: vintage must be an exact year, NV or omitted`);
     if (!UVAMO_WINE.test(wine.url || "")) problems.push(`${label}: url must be a public UVAMO! wine URL`);
     if (wineUrls.has(wine.url)) problems.push(`${label}: duplicate wine URL`);
     wineUrls.add(wine.url);

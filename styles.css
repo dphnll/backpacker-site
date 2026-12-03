@@ -355,8 +355,6 @@ h1, h2, h3, h4 { margin: 0; }
 .activity .action-strong.action-wine { color: var(--deep); background: transparent; }
 button.activity-tile { border: 0; padding: 0; width: 100%; font: inherit; cursor: pointer; }
 button.activity-tile:hover .icon { transform: scale(1.08); }
-.wine-frame { border-radius: 1px; overflow: hidden; border: 1px solid var(--line); background: #faf7f2; }
-.wine-frame iframe { display: block; width: 100%; height: min(440px, 55vh); border: 0; }
 .approx-tag { font-size: 11px; color: var(--muted); }
 .where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13.5px; }
 .where > .icon { width: 15px; height: 15px; color: var(--muted); }

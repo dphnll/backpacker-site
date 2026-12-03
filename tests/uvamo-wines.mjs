@@ -1,4 +1,4 @@
-// Test-only UVAMO! references. No sample wine is included in production data.js.
+// Cover the real pilot and failure paths for malformed references.
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
@@ -6,6 +6,23 @@ import { chromium } from "playwright";
 const base = process.argv[2] || "http://127.0.0.1:4300/";
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
 const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const routes = {
+  west: [
+    [2, "d2-chkhavalley", "maka-tedoradze", 7],
+    [2, "d2-sarishvili", "sarishvili", 1],
+    [3, "d3-argvani", "khatia-jakhua", 1],
+    [4, "d4-simonica", "nini-chkheidze", 5],
+    [5, "d5-exponati", "exponati-host", 1],
+  ],
+  east: [
+    [2, "east-kardanakhi-estate", "kardanakhi-estate", 14],
+    [2, "east-terrace-zinobiani", "terrace-zinobiani", 1],
+    [3, "east-lagvani-marani", "lagvani-marani", 7],
+    [3, "east-babaneuris-marani", "babaneuris-marani", 4],
+    [4, "east-brotseula-winery", "brotseula-winery", 3],
+    [5, "east-exponati", "exponati-host", 1],
+  ],
+};
 const fixture = `
   const people = window.WIWI_DATA.people;
   people["maka-tedoradze"].uvamo = { wines: [
@@ -26,18 +43,58 @@ try {
       page.on("pageerror", (error) => errors.push(error.message));
       await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
       await page.goto(`${base}?tour=west&lang=${lang}`, { waitUntil: "load" });
-      for (const profile of ["maka-tedoradze", "sarishvili", "khatia-jakhua", "nini-chkheidze", "exponati-host"]) {
-        await page.locator(`.profile-card[data-profile="${profile}"]`).click();
-        assert.equal(await page.locator("#detail .profile-uvamo").count(), 0, "no unverified wine section");
-        await page.keyboard.press("Escape");
+      const realSet = "https://app.uvamo.cc/tasting/44f71597-2ac5-4b6a-8851-8adb2e7e00d0";
+      const openActivity = page.locator("#activity-d2-chkhavalley .action-see-wine");
+      const openProfile = page.locator('.profile-card[data-profile="maka-tedoradze"]');
+      const section = page.locator("#detail .profile-uvamo");
+      const wineLinks = () => section.locator(".profile-uvamo-wine").evaluateAll((links) => links.map((a) => a.href));
+      await page.locator("#day-2 .day-toggle").click();
+      await openActivity.click();
+      const activityLinks = await wineLinks();
+      assert.equal(activityLinks.length, 7);
+      assert.ok(activityLinks.every((url) => url.startsWith(`${realSet}/wine/`)));
+      assert.equal(await section.locator(".profile-uvamo-set").getAttribute("href"), realSet);
+      assert.equal(await page.locator("#detail iframe").count(), 0);
+      if (process.env.CAPTURE && lang === "en") {
+        await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/chkhavalley-${width}.png` });
       }
+      await page.keyboard.press("Escape");
+      assert.ok(await openActivity.evaluate((button) => document.activeElement === button));
+      await openProfile.click();
+      assert.deepEqual(await wineLinks(), activityLinks);
+      await page.keyboard.press("Escape");
+      let sharedExponati;
+      for (const [tour, visits] of Object.entries(routes)) {
+        await page.goto(`${base}?tour=${tour}&lang=${lang}`);
+        for (const [day, activity, host, count] of visits) {
+          const toggle = page.locator(`#day-${day} .day-toggle`);
+          if (await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+          await page.locator(`#activity-${activity} .action-see-wine`).click();
+          const links = await wineLinks();
+          const set = await section.locator(".profile-uvamo-set").getAttribute("href");
+          assert.equal(links.length, count);
+          assert.ok(links.every((url) => url.startsWith(`${set}/wine/`)));
+          assert.equal(await page.locator("#detail iframe").count(), 0);
+          if (host === "exponati-host") {
+            if (sharedExponati) assert.equal(set, sharedExponati);
+            sharedExponati = set;
+          }
+          if (process.env.CAPTURE && lang === "en" && host === "kardanakhi-estate") {
+            await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/kardanakhi-${width}.png` });
+          }
+          await page.keyboard.press("Escape");
+          await page.locator(`.profile-card[data-profile="${host}"]`).click();
+          assert.deepEqual(await wineLinks(), links);
+          await page.keyboard.press("Escape");
+        }
+      }
+      await page.goto(`${base}?tour=west&lang=${lang}`);
       await page.route(/data\.js(?:\?.*)?$/, async (route) => {
         const response = await route.fetch();
         await route.fulfill({ response, body: `${await response.text()}\n${fixture}` });
       });
       await page.reload({ waitUntil: "load" });
       await page.locator('.profile-card[data-profile="maka-tedoradze"]').click();
-      const section = page.locator("#detail .profile-uvamo");
       assert.equal(await section.locator(".profile-uvamo-wine").count(), 2);
       assert.equal(await section.locator("img").count(), 0, "no invented bottle photo");
       assert.deepEqual(await section.locator(".profile-uvamo-wine").evaluateAll((links) => links.map((a) => a.getAttribute("href"))), [
@@ -59,7 +116,7 @@ try {
       await page.keyboard.press("Escape");
       await page.locator("#day-2 .day-toggle").click();
       await page.locator("#activity-d2-sarishvili .action-see-wine").click();
-      assert.equal(await page.locator("#detail .action-wine").getAttribute("href"), `https://app.uvamo.cc/tasting/${id}`, "the itinerary reuses the host's verified set");
+      assert.equal(await section.locator(".profile-uvamo-set").getAttribute("href"), `https://app.uvamo.cc/tasting/${id}`, "the itinerary reuses the host's verified set");
       await page.keyboard.press("Escape");
       await page.locator('.profile-card[data-profile="khatia-jakhua"]').click();
       assert.equal(await page.locator("#detail .profile-uvamo").count(), 0, "other hosts cannot inject links");
