@@ -48,9 +48,9 @@ const ALLOWED_LATIN = /Grenoble École de Management|WSET Level 3|MBA|WIWI|Tours
 const latinWords = (s) => (s.replace(ALLOWED_LATIN, "").match(/\b[A-Za-z]{3,}\b/g) || []);
 
 const EXPECT = {
-  en: { html: "en", west: "Visiting Women Winemakers · Western Georgia", east: "In development", maka: "Maka Tedoradze", argvani: "Family Winery Argvani", day: "Day 3", popup: "Approximate location", zoom: "Zoom in", wine: "Chkhaveri and Tsolikouri", seeWine: "See wine" },
-  ka: { html: "ka", west: "ქალი მეღვინეების სტუმრად · დასავლეთ საქართველო", east: "მზადდება", maka: "მაკა თედორაძე", argvani: "არგვანის საოჯახო მარანი", day: "დღე 3", popup: "მიახლოებითი ადგილი", zoom: "გადიდება", wine: "ჩხავერი და ცოლიკაური", seeWine: "ღვინის ნახვა" },
-  ru: { html: "ru", west: "В гостях у женщин-виноделов. Западная Грузия", east: "Готовится", maka: "Мака Тедорадзе", argvani: "Семейная винодельня Argvani", day: "День 3", popup: "Приблизительное место", zoom: "Приблизить", wine: "Чхавери и цоликоури", seeWine: "Смотреть вино" },
+  en: { html: "en", west: "Visiting Women Winemakers · Western Georgia", east: "In development", maka: "Maka Tedoradze", argvani: "Family Winery Argvani", day: "Day 3", popup: "Approximate location", zoom: "Zoom in", wine: "ChkhaValley Winery", seeWine: "See wines" },
+  ka: { html: "ka", west: "ქალი მეღვინეების სტუმრად · დასავლეთ საქართველო", east: "მზადდება", maka: "მაკა თედორაძე", argvani: "არგვანის საოჯახო მარანი", day: "დღე 3", popup: "მიახლოებითი ადგილი", zoom: "გადიდება", wine: "ChkhaValley Winery", seeWine: "ღვინოების ნახვა" },
+  ru: { html: "ru", west: "В гостях у женщин-виноделов. Западная Грузия", east: "Готовится", maka: "Мака Тедорадзе", argvani: "Семейная винодельня Argvani", day: "День 3", popup: "Приблизительное место", zoom: "Приблизить", wine: "ChkhaValley Winery", seeWine: "Смотреть вина" },
 };
 
 for (const [code, e] of Object.entries(EXPECT)) {
@@ -272,13 +272,20 @@ for (const [code, e] of Object.entries(EXPECT)) {
       assert.equal((await seeWine.innerText()).trim(), e.seeWine);
       await seeWine.click();
       assert.equal(await page.locator("#detail-title").innerText(), e.wine);
-      if (code !== "en") assert.deepEqual([...new Set(latinWords(await page.locator("#detail").innerText()))], []);
+      assert.equal(await page.locator("#detail .profile-uvamo-wine").count(), 7);
       assert.ok((await page.locator("#detail").boundingBox()).width <= w, "wine card fits");
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${code}-${vp}-wine.png` });
       await page.keyboard.press("Escape");
       await page.locator("#activity-d2-chkhavalley [data-person]").click();
       assert.equal(await page.locator("#detail .profile-host").innerText(), e.maka);
-      if (code !== "en") assert.deepEqual([...new Set(latinWords(await page.locator("#detail").innerText()))], []);
+      if (code !== "en") {
+        const profileCopy = await page.locator("#detail").evaluate((detail) => {
+          const clone = detail.cloneNode(true);
+          clone.querySelector(".profile-uvamo")?.remove();
+          return clone.textContent;
+        });
+        assert.deepEqual([...new Set(latinWords(profileCopy))], []);
+      }
       await page.keyboard.press("Escape");
       if (await page.locator("#day-3-body").isHidden()) await page.locator("#day-3 .day-toggle").click();
       await page.locator('#activity-d3-argvani [data-place="argvani"]').click();

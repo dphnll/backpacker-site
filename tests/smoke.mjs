@@ -258,7 +258,8 @@ async function tapPin(page, placeName) {
     assert.equal(await page.locator("#detail-title").innerText(), "ChkhaValley Winery");
     assert.equal(await page.locator("#detail .profile-host").innerText(), "Maka Tedoradze");
     assert.equal(await page.locator("#detail-title a").getAttribute("href"), "https://chkhavalley.com/");
-    assert.equal(await page.locator("#detail img").count(), 6, "portrait, logo, three gallery images and the orchard photo are shown");
+    assert.equal(await page.locator("#detail img:not(.profile-uvamo-wine img)").count(), 6, "portrait, logo, three gallery images and the orchard photo are shown");
+    assert.equal(await page.locator("#detail .profile-uvamo-wine img").count(), 2, "only the two verified ChkhaValley label photos are shown");
     assert.equal(await page.locator("#detail .profile-links a").count(), 3, "three official ChkhaValley links are visible");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#detail").getAttribute("open"), null);
@@ -278,7 +279,8 @@ async function tapPin(page, placeName) {
       assert.match(await link.getAttribute("rel"), /noreferrer/);
     }
     await page.keyboard.press("Escape");
-    assert.ok(await maka.evaluate((el) => el === document.activeElement));
+    await page.waitForFunction(() =>
+      document.activeElement === document.querySelector('.profile-card[data-profile="maka-tedoradze"]'));
     const sarishvili = page.locator('.profile-card[data-profile="sarishvili"]');
     assert.equal(await sarishvili.locator("img").count(), 1, "founder-supplied logo");
     await sarishvili.click();
@@ -350,21 +352,18 @@ async function tapPin(page, placeName) {
     assert.ok(await active.isVisible());
   });
 
-  await check("5. every wine has See wine; without a UVAMO! URL the card says so and links nowhere", async () => {
-    assert.equal(await page.locator(".action-see-wine").count(), 4);
-    assert.equal(await page.locator("button.activity-tile[data-wine]").count(), 4);
+  await check("5. winery activities open their public collections inside WIWI", async () => {
+    assert.equal(await page.locator(".action-see-wine").count(), 5);
+    assert.equal(await page.locator("button.activity-tile[data-wine]").count(), 5);
     assert.equal(await page.locator(".action-wine").count(), 0);
     if (await page.locator("#day-2-body").isHidden()) await page.locator("#day-2 .day-toggle").click();
     await page.locator("#activity-d2-chkhavalley .action-see-wine").click();
-    assert.equal(await page.locator("#detail-title").innerText(), "Chkhaveri and Tsolikouri");
-    const text = await page.locator("#detail").innerText();
-    assert.match(text, /Tasting notes aren’t available yet/);
-    assert.match(text, /ChkhaValley Winery/);
+    assert.equal(await page.locator("#detail-title").innerText(), "ChkhaValley Winery");
+    assert.equal(await page.locator("#detail .profile-uvamo-wine").count(), 7);
     assert.equal(await page.locator("#detail iframe").count(), 0);
-    assert.equal(await page.locator('#detail a[href*="tasting"]').count(), 0);
     await page.keyboard.press("Escape");
     await page.locator("#activity-d2-sarishvili button.activity-tile").click();
-    assert.equal(await page.locator("#detail-title").innerText(), "Chkhaveri");
+    assert.equal(await page.locator("#detail .profile-uvamo-wine").count(), 1);
     await page.keyboard.press("Escape");
   });
 
@@ -405,14 +404,15 @@ async function tapPin(page, placeName) {
   const patch = `
     const day2 = window.WIWI_DATA.tours[0].days[1].activities;
     const byId = (id) => day2.find((x) => x.id === id);
+    delete window.WIWI_DATA.people["maka-tedoradze"].uvamo;
+    delete window.WIWI_DATA.people.sarishvili.uvamo;
     byId("d2-chkhavalley").links = { uvamoWine: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2", uvamoSet: "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" };
     byId("d2-sarishvili").links = { uvamoWine: "https://uvamo.example/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/0", uvamoSet: "javascript:alert(1)" };`;
   const { page, context } = await open(1440, 900, { patchData: patch, query: "?tour=west" });
-  await check("5b. a valid UVAMO! URL shows the wine card from UVAMO!, an invalid one is dropped", async () => {
-    await page.route(/app\.uvamo\.cc\/tasting\//, (route) => route.fulfill({ contentType: "text/html", body: "<h1>UVAMO wine card</h1>" }));
+  await check("5b. legacy public links remain direct and invalid URLs are dropped", async () => {
     await page.locator("#day-2 .day-toggle").click();
     await page.locator("#activity-d2-chkhavalley .action-see-wine").click();
-    assert.equal(await page.locator("#detail iframe").getAttribute("src"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");
+    assert.equal(await page.locator("#detail iframe").count(), 0);
     const links = page.locator("#detail .action-wine");
     assert.equal(await links.count(), 2);
     assert.equal(await links.nth(0).getAttribute("href"), "https://app.uvamo.cc/tasting/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/wine/2");

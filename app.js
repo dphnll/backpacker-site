@@ -178,23 +178,28 @@
   // =====================================================================
   // Route of the selected tour.
   // =====================================================================
-  // UVAMO! links of an activity, kept only when they are complete public tasting URLs.
+  const activityWineHost = (a) => a.people?.length === 1 ? DATA.people[a.people[0]] : null;
+  const hasWineOverview = (a) => {
+    if (a.wine) return true;
+    if (a.type !== "wine") return false;
+    const collection = activityWineHost(a)?.uvamo;
+    return UVAMO_SET.test(collection?.set || "") || collection?.wines?.some((wine) => UVAMO_WINE.test(wine.url));
+  };
+
+  // Legacy activity links also require a complete public tasting URL.
   const uvamoLinks = (a) => {
     const links = a.links || {};
-    const host = a.people?.length === 1 ? DATA.people[a.people[0]] : null;
-    const hostSet = host?.uvamo?.set;
-    const set = [links.uvamoSet, hostSet].find((url) => url && UVAMO_SET.test(url));
+    const set = links.uvamoSet;
     return {
       wine: links.uvamoWine && UVAMO_WINE.test(links.uvamoWine) ? links.uvamoWine : null,
-      set: set || null,
+      set: set && UVAMO_SET.test(set) ? set : null,
     };
   };
 
-  // Every activity with a wine gets "See wine"; the card shows UVAMO! when its link exists.
   const seeWine = (a) =>
-    a.wine ? `<button type="button" class="action action-see-wine" data-wine="${esc(a.id)}">${icon("wine")}${esc(t("action.seeWine"))}</button>` : "";
+    hasWineOverview(a) ? `<button type="button" class="action action-see-wine" data-wine="${esc(a.id)}">${icon("wine")}${esc(t("action.seeWine"))}</button>` : "";
   const typeTile = (a) =>
-    a.wine
+    hasWineOverview(a)
       ? `<button type="button" class="activity-tile" data-wine="${esc(a.id)}" aria-label="${esc(t("action.seeWine"))}">${icon(a.type)}<small>${esc(t(`type.${a.type}`))}</small></button>`
       : `<div class="activity-tile" aria-hidden="true">${icon(a.type)}<small>${esc(t(`type.${a.type}`))}</small></div>`;
 
@@ -405,10 +410,16 @@
     if (!wines.length && !set) return "";
     return `<section class="profile-uvamo" aria-label="${esc(t("profile.uvamoTitle"))}">
       <h4 class="detail-sub">${esc(t("profile.uvamoTitle"))}</h4>
-      ${wines.length ? `<div class="profile-uvamo-grid">${wines.map((wine) => `<a class="profile-uvamo-wine" href="${esc(wine.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("profile.uvamoOpen", { wine: L(wine.name), vintage: wine.vintage }))}">
+      ${wines.length ? `<div class="profile-uvamo-grid">${wines.map((wine) => `<article class="profile-uvamo-wine">
         ${wine.image ? `<img src="${esc(wine.image)}" alt="${esc(L(wine.imageAlt || wine.name))}" loading="lazy" />` : ""}
-        <span class="profile-uvamo-copy"><strong>${esc(L(wine.name))}</strong><span>${esc(wine.vintage)}${wine.type ? ` · ${esc(L(wine.type))}` : ""}</span><span class="profile-uvamo-action">${esc(t("profile.uvamoAction"))} ↗</span></span>
-      </a>`).join("")}</div>` : `<a class="action profile-uvamo-set" href="${esc(set)}" target="_blank" rel="noopener noreferrer">${esc(t("profile.uvamoSet"))} ↗</a>`}
+        <div class="profile-uvamo-copy">
+          <h5>${esc(L(wine.name))}</h5>
+          <p>${esc([L(wine.producer), wine.vintage, L(wine.type), L(wine.grapes)].filter(Boolean).join(" · "))}</p>
+          ${wine.description ? `<p>${esc(L(wine.description))}</p>` : ""}
+        </div>
+        <a class="action action-strong action-wine profile-uvamo-action" href="${esc(wine.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("profile.uvamoOpen", { wine: [L(wine.name), wine.vintage].filter(Boolean).join(", ") }))}">${esc(t("profile.uvamoAction"))} <span aria-hidden="true">↗</span></a>
+      </article>`).join("")}</div>` : ""}
+      ${set ? `<a class="action profile-uvamo-set" href="${esc(set)}" target="_blank" rel="noopener noreferrer">${esc(t("profile.uvamoSet"))} ↗</a>` : ""}
     </section>`;
   }
 
@@ -886,7 +897,17 @@
   const photoDialog = $("#profile-photo-view");
   let returnFocus = null;
   let photoReturn = null;
-  $("#detail-close").addEventListener("click", () => dialog.close());
+  function closeDetail() {
+    const opener = returnFocus;
+    returnFocus = null;
+    dialog.close();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }
+  $("#detail-close").addEventListener("click", closeDetail);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDetail();
+  });
   $("#profile-photo-close").addEventListener("click", () => photoDialog.close());
   photoDialog.addEventListener("click", (event) => {
     if (event.target === photoDialog) photoDialog.close();
@@ -899,7 +920,7 @@
     photoReturn = null;
   });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeDetail();
     const photo = event.target.closest("[data-profile-photo]");
     if (photo) {
       const thumbnail = $("img", photo);
@@ -916,22 +937,20 @@
     const go = event.target.closest("[data-go]");
     if (go) {
       returnFocus = null;
-      dialog.close();
+      closeDetail();
       selectActivity(go.dataset.go);
     }
     const mapBtn = event.target.closest("[data-map-place]");
     if (mapBtn) {
-      returnFocus = $("#fullRoute");
-      dialog.close();
+      returnFocus = null;
+      closeDetail();
       showOnMap(mapBtn.dataset.mapPlace);
+      $("#fullRoute").focus({ preventScroll: true });
     }
     const placeBtn = event.target.closest("[data-place]");
     if (placeBtn) openPlace(placeBtn.dataset.place, returnFocus);
     const personBtn = event.target.closest("[data-person]");
     if (personBtn) openPerson(personBtn.dataset.person, returnFocus);
-  });
-  dialog.addEventListener("close", () => {
-    if (returnFocus && document.contains(returnFocus) && !dialog.open) returnFocus.focus({ preventScroll: true });
   });
 
   function showDialog(kicker, title, html, opener, { website, identity = "", logo = "" } = {}) {
@@ -1031,8 +1050,14 @@
 
   function openWine(activityId, opener) {
     const a = byId.get(activityId);
-    if (!a || !a.wine) return;
+    if (!a || !hasWineOverview(a)) return;
     const place = DATA.places[a.place];
+    const host = activityWineHost(a);
+    const collection = host ? profileUvamo(host) : "";
+    if (collection) {
+      showDialog(t("wine.kicker"), L(host.business || place?.name || a.wine), collection, opener);
+      return;
+    }
     const people = (a.people || []).map((id) => ({ id, ...DATA.people[id] }));
     const links = uvamoLinks(a);
     const facts = [];
@@ -1044,9 +1069,6 @@
       `${t("wine.kicker")} · UVAMO!`,
       L(a.wine),
       `
-      ${links.wine
-        ? `<div class="wine-frame"><iframe src="${esc(links.wine)}" title="${esc(t("wine.frame"))}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>`
-        : `<p class="detail-note">${esc(t("wine.pending"))}</p>`}
       <dl class="facts detail-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <h4 class="detail-sub">${esc(t("wine.when"))}</h4>
       ${activityLinks([a])}
