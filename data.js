@@ -549,7 +549,7 @@ window.WIWI_DATA = {
               type: "wine",
               place: "brotseula-winery",
               title: { en: "Demi’s Marani (Château Demi)", ka: "დემის მარანი (შატო დემი)", ru: "Марани Деми (Шато Деми)" },
-              summary: { en: "Take a break after the drive, taste wine with Guliko Panchulidze and meet Manana Akhvlediani, who will introduce Women in Wine Industry Georgia.", ka: "გზის შემდეგ დაისვენებთ, გულიკო ფანჩულიძესთან ღვინოს დააგემოვნებთ და შეხვდებით მანანა ახვლედიანს, რომელიც გაგაცნობთ ასოციაციას „ქალები ღვინის ინდუსტრიაში“.", ru: "После дороги отдохнём, попробуем вина Гулико Панчулидзе и познакомимся с Мананой Ахвледиани, которая представит ассоциацию «Женщины в винной индустрии Грузии»." },
+              summary: { en: "After the drive, unwind at Guliko Panchulidze’s family winery and discover her wines. Meet Manana Akhvlediani, who will introduce the Women in Wine Industry Georgia association, with the opportunity to meet fellow members.", ka: "გზის შემდეგ გულიკო ფანჩულიძის საოჯახო მარანში დაისვენებთ და მის ღვინოებს დააგემოვნებთ. შეხვდებით მანანა ახვლედიანს, რომელიც გაგაცნობთ ასოციაციას „ქალები ღვინის ინდუსტრიაში“, და შესაძლებლობა გექნებათ, მის სხვა წევრებსაც გაეცნოთ.", ru: "После дороги отдохнём в семейной винодельне Гулико Панчулидзе и познакомимся с её винами. Здесь нас ждёт встреча с Мананой Ахвледиани, которая расскажет об ассоциации «Женщины в винной индустрии Грузии». Будет возможность познакомиться и с другими участницами объединения." },
               topics: ["wine"],
               people: ["brotseula-winery"],
               flags: [{ en: "An optional joint tasting with other WIWI members can be arranged in advance.", ka: "WIWI-ის სხვა წევრებთან ერთად დეგუსტაცია სურვილისამებრ, წინასწარი შეთანხმებით იმართება.", ru: "По предварительной договорённости возможна совместная дегустация с другими участницами WIWI." }],
@@ -678,9 +678,9 @@ window.WIWI_DATA = {
       "name": {"en":"Babaneuris Marani","ka":"ბაბანეურის მარანი","ru":"Марани Бабанеури"},
       "region": "kakheti",
       "description": {
-        "en": "Qvevri wines and a small hotel among the family vineyards at the foot of the Caucasus",
-        "ka": "ქვევრის ღვინო და პატარა სასტუმრო საოჯახო ვენახებში, კავკასიონის ძირში",
-        "ru": "Вина из квеври и небольшой отель среди семейных виноградников у подножия Кавказа"
+        "en": "Qvevri wines and a boutique hotel near Babaneuri Nature Reserve, home to the rare Caucasian zelkova.",
+        "ka": "ქვევრის ღვინო და პატარა სასტუმრო ბაბანეურის ნაკრძალის მახლობლად, სადაც იშვიათი ძელქვა ხარობს.",
+        "ru": "Вина из квеври и небольшой отель рядом с Бабанеурским заповедником, где растёт редкая дзельква граболистная."
       },
       "locationLabel": {
         "en": "Babaneuri, Akhmeta",
@@ -1484,14 +1484,14 @@ window.WIWI_DATA = {
       },
       "status": "draft",
       "story": {
-        "en": "Nino Ninua presents Babaneuris Marani through the WIWI Association. The Idoidze family began buying land on the slopes of Babaneuri in 2004. Today the vineyards surround a cellar and a small hotel at the foot of the Caucasus.\n\nThe winery makes qvevri wines from grapes grown beside the property. The programme ends here on the third day, with an overnight stay subject to availability.",
-        "ka": "ნინო ნინუა WIWI-ის ასოციაციაში „ბაბანეურის მარანს“ წარადგენს. იდოიძეების ოჯახმა ბაბანეურის ფერდობზე მიწის შეძენა 2004 წელს დაიწყო. დღეს კავკასიონის ძირში ვენახები მარანსა და პატარა სასტუმროს აკრავს.\n\nმარანი ქვევრის ღვინოს იქვე მოყვანილი ყურძნისგან ამზადებს. მესამე დღე აქ დასრულდება. ღამისთევა თავისუფალი ადგილების არსებობაზეა დამოკიდებული.",
-        "ru": "Нино Нинуа представляет Марани Бабанеури в ассоциации WIWI. Семья Идоидзе начала приобретать землю на склоне в Бабанеури в 2004 году. Сегодня у подножия Кавказа виноградники окружают погреб и небольшой отель.\n\nВина делают в квеври из винограда, который растёт рядом с хозяйством. Здесь заканчивается третий день, ночёвка зависит от наличия мест."
+        "en": "Nino Ninua presents Babaneuris Marani through the WIWI Association. The Idoidze family began buying land on the slopes of Babaneuri in 2004. Today the vineyards surround a cellar and a boutique hotel at the foot of the Caucasus, near Babaneuri Nature Reserve. The reserve was established to protect the rare relict Caucasian zelkova (Zelkova carpinifolia).\n\nThe winery makes qvevri wines from grapes grown beside the property. The programme ends here on the third day, with an overnight stay subject to availability.",
+        "ka": "ნინო ნინუა WIWI-ის ასოციაციაში „ბაბანეურის მარანს“ წარადგენს. იდოიძეების ოჯახმა ბაბანეურის ფერდობზე მიწის შეძენა 2004 წელს დაიწყო. დღეს კავკასიონის ძირში, ბაბანეურის ნაკრძალის მახლობლად, ვენახები მარანსა და პატარა სასტუმროს აკრავს. ნაკრძალი იშვიათი რელიქტური ძელქვის (Zelkova carpinifolia) დასაცავად შეიქმნა.\n\nმარანი ქვევრის ღვინოს იქვე მოყვანილი ყურძნისგან ამზადებს. მესამე დღე აქ დასრულდება. ღამისთევა თავისუფალი ადგილების არსებობაზეა დამოკიდებული.",
+        "ru": "Нино Нинуа представляет Марани Бабанеури в ассоциации WIWI. Семья Идоидзе начала приобретать землю на склоне в Бабанеури в 2004 году. Сегодня у подножия Кавказа, рядом с Бабанеурским заповедником, виноградники окружают винодельню и небольшой отель. Заповедник создан для охраны редкого реликтового дерева — дзельквы граболистной (Zelkova carpinifolia).\n\nВина делают в квеври из винограда, который растёт рядом с хозяйством. Здесь заканчивается третий день, ночёвка зависит от наличия мест."
       },
       "cardStory": {
-        "en": "Qvevri wines and a small hotel among the family vineyards at the foot of the Caucasus",
-        "ka": "ქვევრის ღვინო და პატარა სასტუმრო საოჯახო ვენახებში, კავკასიონის ძირში",
-        "ru": "Вина из квеври и небольшой отель среди семейных виноградников у подножия Кавказа"
+        "en": "Qvevri wines and a boutique hotel near Babaneuri Nature Reserve, home to the rare Caucasian zelkova.",
+        "ka": "ქვევრის ღვინო და პატარა სასტუმრო ბაბანეურის ნაკრძალის მახლობლად, სადაც იშვიათი ძელქვა ხარობს.",
+        "ru": "Вина из квеври и небольшой отель рядом с Бабанеурским заповедником, где растёт редкая дзельква граболистная."
       },
       "photo": "./assets/hosts/babaneuris-marani-portrait.webp",
       "logo": "./assets/hosts/babaneuris-marani-logo.webp",
@@ -1556,14 +1556,14 @@ window.WIWI_DATA = {
       role: { en: "Winemaker", ka: "მეღვინე", ru: "Винодел" },
       status: "confirmed",
       story: {
-        en: "Guliko founded Château Demi in Brotseula. She and her husband have made wine from the family vineyards since 2015. At their cellar, Georgian qvevri are used for varieties such as Chinuri, Tavkveri and Shavkapito.",
-        ka: "გულიკომ შატო დემი ბროწეულაში დააარსა. 2015 წლიდან ის და მისი მეუღლე საოჯახო ვენახის ყურძნისგან ღვინოს ამზადებენ. მარანში ქართულ ქვევრებში აყენებენ ღვინოს ისეთი ჯიშებისგან, როგორებიცაა ჩინური, თავკვერი და შავკაპიტო.",
-        ru: "Гулико основала Шато Деми в Броцеула. С 2015 года она и её муж делают вино из винограда с семейных участков. В погребе в грузинских квеври выдерживают вина из таких сортов, как чинури, тавквери и шавкапито.",
+        en: "Leaving the comforts of city life behind, Guliko moved to the village of Brotseula, where she founded Château Demi. Alongside winemaking, she works the land and takes part in other agricultural activities. She and her husband have made wine from the family vineyards since 2015. At their cellar, Georgian qvevri are used for varieties such as Chinuri, Tavkveri and Shavkapito.",
+        ka: "გულიკომ ქალაქის კომფორტული ცხოვრება დატოვა და სოფელ ბროწეულაში გადავიდა, სადაც შატო დემი დააარსა. მეღვინეობასთან ერთად ის სოფლის მეურნეობის სხვა საქმიანობითაც არის დაკავებული. 2015 წლიდან ის და მისი მეუღლე საოჯახო ვენახის ყურძნისგან ღვინოს ამზადებენ. მარანში ქართულ ქვევრებში აყენებენ ღვინოს ისეთი ჯიშებისგან, როგორებიცაა ჩინური, თავკვერი და შავკაპიტო.",
+        ru: "Гулико оставила комфорт городской жизни и переехала в село Броцеула, где основала Шато Деми. Помимо виноделия, она трудится на земле и занимается другими сельскохозяйственными работами. С 2015 года она и её муж делают вино из винограда с семейных участков. В погребе в грузинских квеври выдерживают вина из таких сортов, как чинури, тавквери и шавкапито.",
       },
       cardStory: {
-        en: "Guliko makes qvevri wine from the family vineyards in Brotseula",
-        ka: "გულიკო ბროწეულაში საოჯახო ვენახის ყურძნისგან ქვევრის ღვინოს ამზადებს",
-        ru: "Гулико делает вина в квеври из винограда с семейных участков в Броцеула",
+        en: "From city life to the village of Brotseula, where Guliko combines farming with family winemaking",
+        ka: "ქალაქიდან სოფელ ბროწეულაში — გულიკო მეღვინეობას სოფლის მეურნეობას უთავსებს",
+        ru: "Из города в село Броцеула, где Гулико сочетает семейное виноделие с сельским хозяйством",
       },
       links: { wiwi: "https://www.wiwi.ge/en/members_details/16/gogona-fanchulidze" },
       photo: "./assets/hosts/demis-marani-portrait.webp",
