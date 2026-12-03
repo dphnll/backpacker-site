@@ -473,7 +473,7 @@ for (const w of [1440, 390, 320]) {
     const brand = page.locator(".footer-uvamo-link");
     assert.deepEqual(await links.allInnerTexts(), ["WIWI Association"]);
     assert.equal(await links.first().getAttribute("href"), "https://wiwi.ge/en");
-    assert.equal(await brand.getAttribute("href"), "https://app.uvamo.cc/");
+    assert.equal(await brand.getAttribute("href"), "https://uvamo.cc/");
     assert.equal(await brand.getAttribute("target"), "_blank");
     assert.equal(await brand.getAttribute("aria-label"), "UVAMO! — Your personal wine memory");
     assert.equal(await page.locator(".footer-uvamo [data-i18n='footer.uvamoIntro']").innerText(), "Keep your Georgian wine discoveries");
@@ -505,13 +505,13 @@ for (const w of [1440, 390, 320]) {
   });
   if (w === 1440) await check("footer: UVAMO! link opens with keyboard", async () => {
     const brand = page.locator(".footer-uvamo-link");
-    await context.route("https://app.uvamo.cc/", (route) => route.fulfill({ body: "UVAMO destination" }));
+    await context.route("https://uvamo.cc/", (route) => route.fulfill({ body: "UVAMO website" }));
     await brand.focus();
     assert.ok(await brand.evaluate((el) => el === document.activeElement));
     const popup = page.waitForEvent("popup");
     await brand.press("Enter");
     const opened = await popup;
-    await opened.waitForURL("https://app.uvamo.cc/");
+    await opened.waitForURL("https://uvamo.cc/");
     await opened.close();
   });
   await context.close();
