@@ -433,12 +433,14 @@ button.activity-tile:hover .icon { transform: scale(1.08); }
 .profile-wines strong { margin-inline-end: 6px; }
 .profile-uvamo { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .profile-uvamo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 9px; }
-.profile-uvamo-wine { min-width: 0; min-height: 100px; display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.profile-uvamo-wine:hover, .profile-uvamo-wine:focus-visible { border-color: var(--deep); background: var(--cream); }
-.profile-uvamo-wine img { flex: 0 0 68px; width: 68px; height: 76px; object-fit: contain; }
-.profile-uvamo-copy { min-width: 0; display: grid; align-content: center; gap: 3px; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
-.profile-uvamo-copy strong { font-size: 15px; }
-.profile-uvamo-action { margin-top: 4px; color: var(--deep); font-weight: 650; }
+.profile-uvamo-wine { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; gap: 10px 12px; padding: 12px; border: 1px solid var(--line); }
+.profile-uvamo-wine img { grid-column: 1; grid-row: 1; width: 74px; height: 98px; object-fit: contain; }
+.profile-uvamo-copy { grid-column: 1 / -1; grid-row: 1; min-width: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.profile-uvamo-wine img + .profile-uvamo-copy { grid-column: 2; }
+.profile-uvamo-copy h5 { margin: 0; font-size: 15px; }
+.profile-uvamo-copy p { margin: 0; }
+.profile-uvamo-action { grid-column: 1 / -1; grid-row: 2; justify-self: start; min-height: 36px; white-space: normal; }
+.profile-uvamo-action:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
 .profile-uvamo-set { justify-self: start; }
 .profile-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .profile-gallery-slot, .profile-gallery-photo { min-width: 0; aspect-ratio: 4 / 3; }

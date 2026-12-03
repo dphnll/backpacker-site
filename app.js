@@ -410,15 +410,15 @@
     if (!wines.length && !set) return "";
     return `<section class="profile-uvamo" aria-label="${esc(t("profile.uvamoTitle"))}">
       <h4 class="detail-sub">${esc(t("profile.uvamoTitle"))}</h4>
-      ${wines.length ? `<div class="profile-uvamo-grid">${wines.map((wine) => `<a class="profile-uvamo-wine" href="${esc(wine.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("profile.uvamoOpen", { wine: [L(wine.name), wine.vintage].filter(Boolean).join(", ") }))}">
+      ${wines.length ? `<div class="profile-uvamo-grid">${wines.map((wine) => `<article class="profile-uvamo-wine">
         ${wine.image ? `<img src="${esc(wine.image)}" alt="${esc(L(wine.imageAlt || wine.name))}" loading="lazy" />` : ""}
-        <span class="profile-uvamo-copy">
-          <strong>${esc(L(wine.name))}</strong>
-          <span>${esc([L(wine.producer), wine.vintage, L(wine.type), L(wine.grapes)].filter(Boolean).join(" · "))}</span>
-          ${wine.description ? `<span>${esc(L(wine.description))}</span>` : ""}
-          <span class="profile-uvamo-action">${esc(t("profile.uvamoAction"))} ↗</span>
-        </span>
-      </a>`).join("")}</div>` : ""}
+        <div class="profile-uvamo-copy">
+          <h5>${esc(L(wine.name))}</h5>
+          <p>${esc([L(wine.producer), wine.vintage, L(wine.type), L(wine.grapes)].filter(Boolean).join(" · "))}</p>
+          ${wine.description ? `<p>${esc(L(wine.description))}</p>` : ""}
+        </div>
+        <a class="action action-strong action-wine profile-uvamo-action" href="${esc(wine.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("profile.uvamoOpen", { wine: [L(wine.name), wine.vintage].filter(Boolean).join(", ") }))}">${esc(t("profile.uvamoAction"))} <span aria-hidden="true">↗</span></a>
+      </article>`).join("")}</div>` : ""}
       ${set ? `<a class="action profile-uvamo-set" href="${esc(set)}" target="_blank" rel="noopener noreferrer">${esc(t("profile.uvamoSet"))} ↗</a>` : ""}
     </section>`;
   }
@@ -1061,7 +1061,6 @@
       `${t("wine.kicker")} · UVAMO!`,
       L(a.wine),
       `
-      ${links.wine || links.set ? "" : `<p class="detail-note">${esc(t("wine.pending"))}</p>`}
       <dl class="facts detail-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <h4 class="detail-sub">${esc(t("wine.when"))}</h4>
       ${activityLinks([a])}

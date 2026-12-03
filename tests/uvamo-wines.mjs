@@ -6,6 +6,11 @@ import { chromium } from "playwright";
 const base = process.argv[2] || "http://127.0.0.1:4300/";
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
 const id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const actionLabels = {
+  en: "View wine in UVAMO!",
+  ka: "ღვინის ნახვა UVAMO!-ში",
+  ru: "Посмотреть вино в UVAMO!",
+};
 const routes = {
   west: [
     [2, "d2-chkhavalley", "maka-tedoradze", 7],
@@ -47,7 +52,8 @@ try {
       const openActivity = page.locator("#activity-d2-chkhavalley .action-see-wine");
       const openProfile = page.locator('.profile-card[data-profile="maka-tedoradze"]');
       const section = page.locator("#detail .profile-uvamo");
-      const wineLinks = () => section.locator(".profile-uvamo-wine").evaluateAll((links) => links.map((a) => a.href));
+      const wineActions = section.locator(".profile-uvamo-wine .profile-uvamo-action");
+      const wineLinks = () => wineActions.evaluateAll((links) => links.map((a) => a.href));
       await page.locator("#day-2 .day-toggle").click();
       await openActivity.click();
       const activityLinks = await wineLinks();
@@ -55,6 +61,24 @@ try {
       assert.ok(activityLinks.every((url) => url.startsWith(`${realSet}/wine/`)));
       assert.equal(await section.locator(".profile-uvamo-set").getAttribute("href"), realSet);
       assert.equal(await page.locator("#detail iframe").count(), 0);
+      const card = section.locator("article.profile-uvamo-wine").first();
+      const action = card.locator(".action-strong.action-wine");
+      assert.equal(await action.getAttribute("target"), "_blank");
+      assert.ok((await action.innerText()).startsWith(actionLabels[lang]));
+      assert.equal(await card.locator("a, button, [tabindex]").count(), 1);
+      const urlBefore = page.url();
+      await card.locator("h5").click();
+      assert.equal(page.url(), urlBefore);
+      assert.equal(context.pages().length, 1);
+      await context.route(activityLinks[0], (route) => route.fulfill({ body: "Public wine card" }));
+      await action.focus();
+      assert.ok(await action.evaluate((link) => link === document.activeElement));
+      const popup = page.waitForEvent("popup");
+      await page.keyboard.press("Enter");
+      const opened = await popup;
+      await opened.waitForURL(activityLinks[0]);
+      await opened.close();
+      assert.equal(page.url(), urlBefore);
       if (process.env.CAPTURE && lang === "en") {
         await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/chkhavalley-${width}.png` });
       }
@@ -79,10 +103,16 @@ try {
             if (sharedExponati) assert.equal(set, sharedExponati);
             sharedExponati = set;
           }
-          if (process.env.CAPTURE && lang === "en" && host === "kardanakhi-estate") {
-            await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/kardanakhi-${width}.png` });
+          if (process.env.CAPTURE && lang === "en" && host === "brotseula-winery") {
+            await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/demi-final-${width}.png` });
           }
           await page.keyboard.press("Escape");
+          const icon = page.locator(`#activity-${activity} button.activity-tile[data-wine]`);
+          await icon.focus();
+          await page.keyboard.press("Enter");
+          assert.deepEqual(await wineLinks(), links);
+          await page.keyboard.press("Escape");
+          assert.ok(await icon.evaluate((button) => document.activeElement === button));
           await page.locator(`.profile-card[data-profile="${host}"]`).click();
           assert.deepEqual(await wineLinks(), links);
           await page.keyboard.press("Escape");
@@ -97,7 +127,7 @@ try {
       await page.locator('.profile-card[data-profile="maka-tedoradze"]').click();
       assert.equal(await section.locator(".profile-uvamo-wine").count(), 2);
       assert.equal(await section.locator("img").count(), 0, "no invented bottle photo");
-      assert.deepEqual(await section.locator(".profile-uvamo-wine").evaluateAll((links) => links.map((a) => a.getAttribute("href"))), [
+      assert.deepEqual(await wineLinks(), [
         `https://app.uvamo.cc/tasting/${id}/wine/0`, `https://app.uvamo.cc/tasting/${id}/wine/1`,
       ]);
       assert.match(await section.innerText(), /2024/);
