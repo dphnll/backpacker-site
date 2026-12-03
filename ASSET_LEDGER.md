@@ -70,3 +70,7 @@ On 2 December 2026, Irina supplied images and requested public release for the e
 | Babaneuris Marani | Portrait, logo, winery, wine and landscape |
 | Demi’s Marani | Irina supplied Guliko’s portrait, the logo, and photographs of the winery, wine and harvest for the site. The preview uses resized WebP copies with metadata removed. |
 | Exponati | Both journeys use the portrait of Gvantsa Bochorishvili supplied by Irina on 2 December 2026, resized to WebP with metadata removed, alongside the existing logo and gallery photos. |
+
+### 3 December 2026 — Sarishvili portrait
+
+Founder supplied Manana’s approved vineyard portrait for the Sarishvili family profile. `assets/hosts/sarishvili-manana-20261203.webp` is resized from that original image, without generative changes or metadata. Retain family-level wording; no additional personal biography.

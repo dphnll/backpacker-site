@@ -1777,7 +1777,7 @@ window.WIWI_DATA = {
         "ka": "იშვიათი ვარდისფერი ჩხავერი და საოჯახო სტუმართმოყვარეობა — საერთო სუფრა ხეხილის ბაღში",
         "ru": "Редкое розовое чхавери и семейное гостеприимство за столом среди фруктовых деревьев"
       },
-      "photo": "./assets/hosts/sarishvili-portrait.webp",
+      "photo": "./assets/hosts/sarishvili-manana-20261203.webp",
       "logo": "./assets/hosts/sarishvili-logo.webp",
       "gallery": [
         {
