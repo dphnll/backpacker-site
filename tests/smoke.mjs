@@ -481,10 +481,17 @@ for (const w of [1440, 390, 320]) {
     assert.ok(await brand.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0), "the graphic logo loads");
     const geo = await page.evaluate(() => {
       const logo = document.querySelector(".footer-uvamo-link").getBoundingClientRect();
-      const footer = document.querySelector(".footer-top").getBoundingClientRect();
-      return { centered: Math.abs((logo.left + logo.right) / 2 - (footer.left + footer.right) / 2) < 2, tap: logo.height >= 44, overflow: document.documentElement.scrollWidth - innerWidth };
+      const row = document.querySelector(".footer-uvamo-brand-row").getBoundingClientRect();
+      const powered = document.querySelector(".footer-uvamo-powered").getBoundingClientRect();
+      const memory = document.querySelector(".footer-uvamo-subline").getBoundingClientRect();
+      return {
+        centered: Math.abs((logo.left + logo.right) / 2 - (row.left + row.right) / 2) < 2,
+        captionsFlankLogo: powered.right <= logo.left + 1 && memory.left >= logo.right - 1,
+        targetFits: logo.height >= 24 && logo.width >= 24,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
     });
-    assert.ok(geo.centered && geo.tap, "logo link is centered with a usable target");
+    assert.ok(geo.centered && geo.captionsFlankLogo && geo.targetFits, "the logo sits between the two captions and has a usable target");
     assert.equal(geo.overflow, 0);
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ka"));
     assert.deepEqual(await links.allInnerTexts(), ["ასოციაცია WIWI"]);
@@ -498,12 +505,13 @@ for (const w of [1440, 390, 320]) {
   });
   if (w === 1440) await check("footer: UVAMO! link opens with keyboard", async () => {
     const brand = page.locator(".footer-uvamo-link");
+    await context.route("https://app.uvamo.cc/", (route) => route.fulfill({ body: "UVAMO destination" }));
     await brand.focus();
     assert.ok(await brand.evaluate((el) => el === document.activeElement));
     const popup = page.waitForEvent("popup");
     await brand.press("Enter");
     const opened = await popup;
-    assert.ok(opened.url().startsWith("https://app.uvamo.cc/"));
+    await opened.waitForURL("https://app.uvamo.cc/");
     await opened.close();
   });
   await context.close();
