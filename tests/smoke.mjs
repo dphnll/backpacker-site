@@ -258,7 +258,8 @@ async function tapPin(page, placeName) {
     assert.equal(await page.locator("#detail-title").innerText(), "ChkhaValley Winery");
     assert.equal(await page.locator("#detail .profile-host").innerText(), "Maka Tedoradze");
     assert.equal(await page.locator("#detail-title a").getAttribute("href"), "https://chkhavalley.com/");
-    assert.equal(await page.locator("#detail img").count(), 6, "portrait, logo, three gallery images and the orchard photo are shown");
+    assert.equal(await page.locator("#detail img:not(.profile-uvamo-wine img)").count(), 6, "portrait, logo, three gallery images and the orchard photo are shown");
+    assert.equal(await page.locator("#detail .profile-uvamo-wine img").count(), 2, "only the two verified ChkhaValley label photos are shown");
     assert.equal(await page.locator("#detail .profile-links a").count(), 3, "three official ChkhaValley links are visible");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#detail").getAttribute("open"), null);
@@ -278,7 +279,8 @@ async function tapPin(page, placeName) {
       assert.match(await link.getAttribute("rel"), /noreferrer/);
     }
     await page.keyboard.press("Escape");
-    assert.ok(await maka.evaluate((el) => el === document.activeElement));
+    await page.waitForFunction(() =>
+      document.activeElement === document.querySelector('.profile-card[data-profile="maka-tedoradze"]'));
     const sarishvili = page.locator('.profile-card[data-profile="sarishvili"]');
     assert.equal(await sarishvili.locator("img").count(), 1, "founder-supplied logo");
     await sarishvili.click();

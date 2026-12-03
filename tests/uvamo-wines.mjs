@@ -52,6 +52,10 @@ try {
       const openActivity = page.locator("#activity-d2-chkhavalley .action-see-wine");
       const openProfile = page.locator('.profile-card[data-profile="maka-tedoradze"]');
       const section = page.locator("#detail .profile-uvamo");
+      const closeDetail = async () => {
+        await page.keyboard.press("Escape");
+        await page.locator("#detail[open]").waitFor({ state: "hidden", timeout: 5000 });
+      };
       const wineActions = section.locator(".profile-uvamo-wine .profile-uvamo-action");
       const wineLinks = () => wineActions.evaluateAll((links) => links.map((a) => a.href));
       await page.locator("#day-2 .day-toggle").click();
@@ -80,13 +84,13 @@ try {
       await opened.close();
       assert.equal(page.url(), urlBefore);
       if (process.env.CAPTURE && lang === "en") {
-        await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/chkhavalley-${width}.png` });
+        await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/chkhavalley-final-${width}.png` });
       }
-      await page.keyboard.press("Escape");
+      await closeDetail();
       assert.ok(await openActivity.evaluate((button) => document.activeElement === button));
       await openProfile.click();
       assert.deepEqual(await wineLinks(), activityLinks);
-      await page.keyboard.press("Escape");
+      await closeDetail();
       let sharedExponati;
       for (const [tour, visits] of Object.entries(routes)) {
         await page.goto(`${base}?tour=${tour}&lang=${lang}`);
@@ -106,16 +110,20 @@ try {
           if (process.env.CAPTURE && lang === "en" && host === "brotseula-winery") {
             await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/demi-final-${width}.png` });
           }
-          await page.keyboard.press("Escape");
+          await closeDetail();
           const icon = page.locator(`#activity-${activity} button.activity-tile[data-wine]`);
-          await icon.focus();
-          await page.keyboard.press("Enter");
+          await icon.press("Enter");
+          await page.locator("#detail[open]").waitFor();
           assert.deepEqual(await wineLinks(), links);
-          await page.keyboard.press("Escape");
-          assert.ok(await icon.evaluate((button) => document.activeElement === button));
+          await closeDetail();
+          const activeTile = page.locator(`#activity-${activity} button.activity-tile[data-wine]:focus`);
+          await activeTile.waitFor({ state: "attached", timeout: 5000 }).catch(async (error) => {
+            const active = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 160));
+            throw new Error(`Focus after closing ${activity} (${lang}, ${width}): ${active}`, { cause: error });
+          });
           await page.locator(`.profile-card[data-profile="${host}"]`).click();
           assert.deepEqual(await wineLinks(), links);
-          await page.keyboard.press("Escape");
+          await closeDetail();
         }
       }
       await page.goto(`${base}?tour=west&lang=${lang}`);
@@ -137,7 +145,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "no horizontal overflow");
       if (process.env.CAPTURE && lang === "en") {
         await section.scrollIntoViewIfNeeded();
-        await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/fixture-en-${width}.png` });
+        await page.locator("#detail").screenshot({ path: `artifacts/uvamo-wines/fixture-final-en-${width}.png` });
       }
       await page.keyboard.press("Escape");
       await page.locator('.profile-card[data-profile="sarishvili"]').click();

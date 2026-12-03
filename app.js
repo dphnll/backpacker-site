@@ -897,7 +897,17 @@
   const photoDialog = $("#profile-photo-view");
   let returnFocus = null;
   let photoReturn = null;
-  $("#detail-close").addEventListener("click", () => dialog.close());
+  function closeDetail() {
+    const opener = returnFocus;
+    returnFocus = null;
+    dialog.close();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }
+  $("#detail-close").addEventListener("click", closeDetail);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDetail();
+  });
   $("#profile-photo-close").addEventListener("click", () => photoDialog.close());
   photoDialog.addEventListener("click", (event) => {
     if (event.target === photoDialog) photoDialog.close();
@@ -910,7 +920,7 @@
     photoReturn = null;
   });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeDetail();
     const photo = event.target.closest("[data-profile-photo]");
     if (photo) {
       const thumbnail = $("img", photo);
@@ -927,22 +937,20 @@
     const go = event.target.closest("[data-go]");
     if (go) {
       returnFocus = null;
-      dialog.close();
+      closeDetail();
       selectActivity(go.dataset.go);
     }
     const mapBtn = event.target.closest("[data-map-place]");
     if (mapBtn) {
-      returnFocus = $("#fullRoute");
-      dialog.close();
+      returnFocus = null;
+      closeDetail();
       showOnMap(mapBtn.dataset.mapPlace);
+      $("#fullRoute").focus({ preventScroll: true });
     }
     const placeBtn = event.target.closest("[data-place]");
     if (placeBtn) openPlace(placeBtn.dataset.place, returnFocus);
     const personBtn = event.target.closest("[data-person]");
     if (personBtn) openPerson(personBtn.dataset.person, returnFocus);
-  });
-  dialog.addEventListener("close", () => {
-    if (returnFocus && document.contains(returnFocus) && !dialog.open) returnFocus.focus({ preventScroll: true });
   });
 
   function showDialog(kicker, title, html, opener, { website, identity = "", logo = "" } = {}) {
