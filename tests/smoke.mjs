@@ -522,8 +522,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const { page, context } = await open(w, h);
   await check(`footer: Datum Space credit on the right of the bottom row, localized, ${w}px`, async () => {
     const credit = page.locator("#footerCredit a");
+    const datumSpaceUrl = "https://datumspace.cc/en/";
     assert.equal(await credit.count(), 1);
-    assert.equal(await credit.getAttribute("href"), "https://digital.datumspace.cc/");
+    assert.equal(await credit.getAttribute("href"), datumSpaceUrl);
     assert.equal(await credit.getAttribute("target"), "_blank");
     assert.equal(await credit.innerText(), "Designed & developed by Datum Space");
     const geo = await page.evaluate(() => {
@@ -538,8 +539,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     assert.equal(geo.overflow, 0);
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ka"));
     assert.equal(await credit.innerText(), "დიზაინი და შემუშავება – Datum Space");
+    assert.equal(await credit.getAttribute("href"), datumSpaceUrl);
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ru"));
     assert.equal(await credit.innerText(), "Дизайн и разработка – Datum Space");
+    assert.equal(await credit.getAttribute("href"), datumSpaceUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   });
   await context.close();
