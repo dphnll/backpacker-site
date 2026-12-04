@@ -81,7 +81,7 @@ async function tapPin(page, placeName) {
     assert.match(await page.locator(".tour-west").innerText(), /From Batumi to Tbilisi/);
     assert.equal(await page.locator(".tour-east [data-tour]").count(), 1);
     assert.equal(await page.locator(".hero-notice").count(), 0);
-    assert.match(await page.locator('[data-i18n="footer.note"]').innerText(), /Preliminary itinerary/);
+    assert.equal(await page.locator('[data-i18n="footer.note"]').count(), 0);
   });
 
   await check("home has no day-by-day route; a tour card opens the tour page; back returns home", async () => {
@@ -529,13 +529,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     assert.equal(await credit.innerText(), "Designed & developed by Datum Space");
     const geo = await page.evaluate(() => {
       const c = document.querySelector("#footerCredit").getBoundingClientRect();
-      const note = document.querySelector(".footer-bottom [data-i18n='footer.note']").getBoundingClientRect();
       const row = document.querySelector(".footer-bottom").getBoundingClientRect();
-      return { right: row.right - c.right, sameRow: Math.abs(c.top - note.top) < 6, under: c.top >= note.bottom - 2, overflow: document.documentElement.scrollWidth - innerWidth };
+      return { right: Math.abs(row.right - c.right), overflow: document.documentElement.scrollWidth - innerWidth };
     });
-    // Desktop: same row as the note, on the right. Phone: may wrap under the note.
-    if (w >= 900) assert.ok(geo.sameRow && geo.right < 2, "credit is on the right of the note row");
-    else assert.ok((geo.sameRow && geo.right < 2) || geo.under, "credit is on the right or under the note");
+    assert.ok(geo.right < 2, "credit is on the right of the bottom row");
     assert.equal(geo.overflow, 0);
     await page.evaluate(() => window.WIWI_PROTOTYPE.setLanguage("ka"));
     assert.equal(await credit.innerText(), "დიზაინი და შემუშავება – Datum Space");
